@@ -1,19 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <title>Battlezone: Game status buffer</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Game status buffer" />
+<meta property="og:description" content="Battlezone: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Game status buffer",
+"name": "Battlezone: Game status buffer",
+"description": "Battlezone: Game status buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-75RERFCHBG');
-</script>
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
@@ -30,6 +90,42 @@ gtag('config', 'G-75RERFCHBG');
 <th>Description</th>
 </tr>
 <tr>
+<td class="map-g"><span id="65074"></span><a href="../asm/65074.html">65074</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65074.html">Game status buffer entry at FE32</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65078"></span><a href="../asm/65078.html">65078</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65078.html">Game status buffer entry at FE36</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65080"></span><a href="../asm/65080.html">65080</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65080.html">Game status buffer entry at FE38</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65088"></span><a href="../asm/65088.html">65088</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65088.html">Game status buffer entry at FE40</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
 <td class="map-g"><span id="65090"></span><a href="../asm/65090.html">65090</a></td>
 <td class="map-length">4</td>
 <td class="map-g-desc">
@@ -40,9 +136,27 @@ gtag('config', 'G-75RERFCHBG');
 </tr>
 <tr>
 <td class="map-g"><span id="65094"></span><a href="../asm/65094.html">65094</a></td>
-<td class="map-length">24</td>
+<td class="map-length">8</td>
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65094.html">Game status buffer entry at FE46</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65102"></span><a href="../asm/65102.html">65102</a></td>
+<td class="map-length">12</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65102.html">Game status buffer entry at FE4E</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65114"></span><a href="../asm/65114.html">65114</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65114.html">Game status buffer entry at FE5A</a></div>
 <div class="map-entry-desc">
 </div>
 </td>
@@ -76,9 +190,18 @@ gtag('config', 'G-75RERFCHBG');
 </tr>
 <tr>
 <td class="map-g"><span id="65128"></span><a href="../asm/65128.html">65128</a></td>
-<td class="map-length">14</td>
+<td class="map-length">12</td>
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65128.html">Game status buffer entry at FE68</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65140"></span><a href="../asm/65140.html">65140</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65140.html">Game status buffer entry at FE74</a></div>
 <div class="map-entry-desc">
 </div>
 </td>
@@ -114,7 +237,7 @@ gtag('config', 'G-75RERFCHBG');
 <footer>
 <div class="release"></div>
 <div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../../buffers/gbuffer.html">Switch to hexadecimal</a>.</div>
 </footer>
