@@ -18,6 +18,9 @@ Game=Battlezone
 Logo=#SCR$02,$09,$00,$0E,$05,$4000,$5800{$08,$08}(/images/logo)
 Copyright=&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/battlezone/
+Canonical=https://skoolkit.arcadegeek.co.uk/battlezone/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/battlezone/
+OgImage=https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 

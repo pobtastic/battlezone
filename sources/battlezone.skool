@@ -1410,67 +1410,67 @@ b$4000 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
 
 ; Routine at 8000
 ;
-; Used by the routines at #R$94EC and #R$B1F4.
-c$8000 LD HL,$F97F   ;
- $8003 LD B,$00      ;
-*$8005 LD D,$00      ;
-*$8007 LD C,$00      ;
-*$8009 LD E,D        ;
- $800A RRC E         ;
- $800C RRC E         ;
- $800E RRC E         ;
- $8010 LD (HL),E     ;
- $8011 DEC HL        ;
- $8012 LD A,B        ;
- $8013 RLCA          ;
- $8014 RLCA          ;
- $8015 RLCA          ;
- $8016 OR C          ;
- $8017 ADD A,$DF     ;
- $8019 LD (HL),A     ;
- $801A DEC HL        ;
- $801B INC C         ;
- $801C LD A,C        ;
- $801D CP $08        ;
- $801F JR NZ,$8009   ;
- $8021 INC D         ;
- $8022 LD A,D        ;
- $8023 CP $08        ;
- $8025 JR NZ,$8007   ;
- $8027 INC B         ;
- $8028 LD A,B        ;
- $8029 CP $03        ;
- $802B JR NZ,$8005   ;
- $802D LD D,$20      ;
- $802F LD HL,$FA00   ;
- $8032 LD B,$00      ;
- $8034 LD A,$80      ;
-*$8036 LD C,$08      ;
-*$8038 LD (HL),B     ;
- $8039 INC HL        ;
- $803A LD (HL),A     ;
- $803B INC HL        ;
- $803C RRCA          ;
- $803D DEC C         ;
- $803E JR NZ,$8038   ;
- $8040 INC B         ;
- $8041 DEC D         ;
- $8042 JR NZ,$8036   ;
- $8044 LD D,$20      ;
- $8046 LD HL,$FC00   ;
- $8049 LD B,$00      ;
- $804B LD A,$80      ;
-*$804D LD C,$08      ;
-*$804F LD (HL),A     ;
- $8050 INC HL        ;
- $8051 LD (HL),B     ;
- $8052 INC HL        ;
- $8053 RRCA          ;
- $8054 DEC C         ;
- $8055 JR NZ,$804F   ;
- $8057 INC B         ;
- $8058 DEC D         ;
- $8059 JR NZ,$804D   ;
+; Used by the routines at #R$956A and #R$B1F4.
+c$8000 LD HL,$F97F   ; #REGhl=#R$F97F.
+ $8003 LD B,$00      ; #REGb=#N$00.
+*$8005 LD D,$00      ; #REGd=#N$00.
+*$8007 LD C,$00      ; #REGc=#N$00.
+*$8009 LD E,D        ; #REGe=#REGd.
+ $800A RRC E         ; Rotate #REGe right (with carry).
+ $800C RRC E         ; Rotate #REGe right (with carry).
+ $800E RRC E         ; Rotate #REGe right (with carry).
+ $8010 LD (HL),E     ; Write #REGe to *#REGhl.
+ $8011 DEC HL        ; Decrease #REGhl by one.
+ $8012 LD A,B        ; #REGa=#REGb.
+ $8013 RLCA          ; RLCA.
+ $8014 RLCA          ; RLCA.
+ $8015 RLCA          ; RLCA.
+ $8016 OR C          ; Set the bits from #REGc.
+ $8017 ADD A,$DF     ; #REGa+=#N$DF.
+ $8019 LD (HL),A     ; Write #REGa to *#REGhl.
+ $801A DEC HL        ; Decrease #REGhl by one.
+ $801B INC C         ; Increment #REGc by one.
+ $801C LD A,C        ; #REGa=#REGc.
+ $801D CP $08        ; Compare #REGa with #N$08.
+ $801F JR NZ,$8009   ; Jump to #R$8009 if #REGa is not zero.
+ $8021 INC D         ; Increment #REGd by one.
+ $8022 LD A,D        ; #REGa=#REGd.
+ $8023 CP $08        ; Compare #REGa with #N$08.
+ $8025 JR NZ,$8007   ; Jump to #R$8007 if #REGa is not zero.
+ $8027 INC B         ; Increment #REGb by one.
+ $8028 LD A,B        ; #REGa=#REGb.
+ $8029 CP $03        ; Compare #REGa with #N$03.
+ $802B JR NZ,$8005   ; Jump to #R$8005 if #REGa is not zero.
+ $802D LD D,$20      ; #REGd=#N$20.
+ $802F LD HL,$FA00   ; #REGhl=#R$FA00.
+ $8032 LD B,$00      ; #REGb=#N$00.
+ $8034 LD A,$80      ; #REGa=#N$80.
+*$8036 LD C,$08      ; #REGc=#N$08.
+*$8038 LD (HL),B     ; Write #REGb to *#REGhl.
+ $8039 INC HL        ; Increment #REGhl by one.
+ $803A LD (HL),A     ; Write #REGa to *#REGhl.
+ $803B INC HL        ; Increment #REGhl by one.
+ $803C RRCA          ; RRCA.
+ $803D DEC C         ; Decrease #REGc by one.
+ $803E JR NZ,$8038   ; Jump to #R$8038 if #REGc is not zero.
+ $8040 INC B         ; Increment #REGb by one.
+ $8041 DEC D         ; Decrease #REGd by one.
+ $8042 JR NZ,$8036   ; Jump to #R$8036 if #REGd is not zero.
+ $8044 LD D,$20      ; #REGd=#N$20.
+ $8046 LD HL,$FC00   ; #REGhl=#R$FC00.
+ $8049 LD B,$00      ; #REGb=#N$00.
+ $804B LD A,$80      ; #REGa=#N$80.
+*$804D LD C,$08      ; #REGc=#N$08.
+*$804F LD (HL),A     ; Write #REGa to *#REGhl.
+ $8050 INC HL        ; Increment #REGhl by one.
+ $8051 LD (HL),B     ; Write #REGb to *#REGhl.
+ $8052 INC HL        ; Increment #REGhl by one.
+ $8053 RRCA          ; RRCA.
+ $8054 DEC C         ; Decrease #REGc by one.
+ $8055 JR NZ,$804F   ; Jump to #R$804F if #REGc is not zero.
+ $8057 INC B         ; Increment #REGb by one.
+ $8058 DEC D         ; Decrease #REGd by one.
+ $8059 JR NZ,$804D   ; Jump to #R$804D if #REGd is not zero.
  $805B RET           ; Return.
 
 ; Routine at 805C
@@ -2486,25 +2486,28 @@ c$805C LD HL,($FE02) ;
 ; Routine at 8660
 ;
 ; Used by the routines at #R$977E, #R$B1F4 and #R$B2F5.
-c$8660 LD ($FE00),SP ;
- $8664 LD ($FE40),A  ;
- $8667 LD SP,($FE38) ;
- $866B EXX           ;
- $866C LD HL,($FE32) ;
- $866F LD DE,($FE36) ;
- $8673 LD B,$84      ;
- $8675 EXX           ;
-*$8676 EXX           ;
-*$8677 LD A,(DE)     ;
- $8678 INC DE        ;
- $8679 EX AF,AF'     ;
- $867A LD A,(DE)     ;
- $867B INC DE        ;
- $867C CP $01        ;
- $867E JP P,$8688    ;
- $8681 LD C,$01      ;
- $8683 LD SP,($FE00) ;
- $8687 RET           ;
+;
+; A Number of vectors to transform
+c$8660 LD ($FE00),SP ; Stash the current stack pointer at *#R$FE00.
+ $8664 LD ($FE40),A  ; Write #REGa to *#R$FE40.
+ $8667 LD SP,($FE38) ; #REGsp=*#R$FE38.
+ $866B EXX           ; Switch to the shadow registers.
+ $866C LD HL,($FE32) ; #REGhl=*#R$FE32.
+ $866F LD DE,($FE36) ; #REGde=*#R$FE36.
+ $8673 LD B,$84      ; Initialise the vector counter in #REGb.
+ $8675 EXX           ; Switch back to the normal registers.
+*$8676 EXX           ; Switch to the shadow registers.
+*$8677 LD A,(DE)     ; #REGa=*#REGde.
+ $8678 INC DE        ; Increment #REGde by one.
+ $8679 EX AF,AF'     ; Exchange the shadow #REGaf register with the #REGaf
+                     ; register.
+ $867A LD A,(DE)     ; #REGa=*#REGde.
+ $867B INC DE        ; Increment #REGde by one.
+ $867C CP $01        ; {Jump to #R$8688 if #REGa is greater than or equal to
+ $867E JP P,$8688    ; #N$01.}
+ $8681 LD C,$01      ; #REGc=#N$01.
+ $8683 LD SP,($FE00) ; #REGsp=*#R$FE00.
+ $8687 RET           ; Return.
 *$8688 EXX           ;
  $8689 EX AF,AF'     ;
  $868A LD C,A        ;
@@ -2893,16 +2896,16 @@ c$8660 LD ($FE00),SP ;
 ;
 ; Used by the routines at #R$977E, #R$B1F4 and #R$B2F5.
 c$88EA LD ($FE00),SP ;
- $88EE LD ($FE4E),A  ;
- $88F1 LD H,$00      ;
- $88F3 ADD HL,HL     ;
- $88F4 ADD HL,HL     ;
- $88F5 EXX           ;
- $88F6 LD B,A        ;
- $88F7 LD DE,($FE42) ;
- $88FB LD C,$00      ;
- $88FD EXX           ;
- $88FE LD A,($FE74)  ;
+ $88EE LD ($FE4E),A  ; Write #REGa to *#R$FE4E.
+ $88F1 LD H,$00      ; #REGh=#N$00.
+ $88F3 ADD HL,HL     ; #REGhl+=#REGhl.
+ $88F4 ADD HL,HL     ; #REGhl+=#REGhl.
+ $88F5 EXX           ; Switch to the shadow registers.
+ $88F6 LD B,A        ; #REGb=#REGa.
+ $88F7 LD DE,($FE42) ; #REGde=*#R$FE42.
+ $88FB LD C,$00      ; #REGc=#N$00.
+ $88FD EXX           ; Switch back to the normal registers.
+ $88FE LD A,($FE74)  ; #REGa=*#R$FE74.
  $8901 OUT ($FE),A   ;
  $8903 LD A,$03      ;
  $8905 AND H         ;
@@ -3870,8 +3873,11 @@ c$94EC LD ($FE76),HL ;
  $9567 NOP           ;
  $9568 NOP           ;
  $9569 NOP           ;
-; This entry point is used by the routines at #R$AD3E and #R$B2F5.
-*$956A LD HL,$0000   ;
+
+; Routine at 956A
+;
+; Used by the routines at #R$AD3E and #R$B2F5.
+c$956A LD HL,$0000   ;
  $956D LD ($FE6A),HL ;
  $9570 LD ($FE6C),HL ;
  $9573 LD ($FE76),HL ;
@@ -3939,11 +3945,11 @@ c$94EC LD ($FE76),HL ;
 *$95FF INC L         ;
  $9600 LD (HL),A     ;
  $9601 DJNZ $95FF    ;
- $9603 LD BC,$00A0   ;
- $9606 LD HL,$5800   ;
+ $9603 LD BC,$00A0   ; {Copy #COLOUR$43 #N($00A0,$04,$04) times starting at
+ $9606 LD HL,$5800   ; #N$5800.
  $9609 LD DE,$5801   ;
  $960C LD (HL),$43   ;
- $960E LDIR          ;
+ $960E LDIR          ; }
  $9610 INC (HL)      ;
  $9611 LD BC,$025F   ;
  $9614 LDIR          ;
@@ -4118,7 +4124,7 @@ c$94EC LD ($FE76),HL ;
 
 ; Routine at 977E
 ;
-; Used by the routines at #R$94EC and #R$B55D.
+; Used by the routines at #R$956A and #R$B55D.
 c$977E LD HL,($FE70) ;
  $9781 LD A,$18      ;
  $9783 OUT ($FE),A   ;
@@ -9862,24 +9868,29 @@ b$F700 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $F960 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $F968 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $F970 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F978 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F980 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F988 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F990 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F998 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9A0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9A8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9B0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9B8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9C0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9C8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9D0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9D8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9E0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9E8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9F0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $F9F8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FA00 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F978 DEFB $00,$00,$00,$00,$00,$00,$00
+
+; Data block at F97F
+b$F97F DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F987 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F98F DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F997 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F99F DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9A7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9AF DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9B7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9BF DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9C7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9CF DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9D7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9DF DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9E7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9EF DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9F7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9FF DEFB $00
+
+; Data block at FA00
+b$FA00 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FA08 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FA10 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FA18 DEFB $00,$00,$00,$00,$00,$00,$00,$00
@@ -9943,7 +9954,9 @@ b$F700 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FBE8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FBF0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FBF8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FC00 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+
+; Data block at FC00
+b$FC00 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FC08 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FC10 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FC18 DEFB $00,$00,$00,$00,$00,$00,$00,$00
@@ -10015,9 +10028,19 @@ b$FE00 DEFB $08,$00,$00,$37,$C9,$00,$00,$00
  $FE18 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FE20 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $FE28 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FE30 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FE38 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FE40 DEFB $00,$00
+ $FE30 DEFB $00,$00
+
+; Game status buffer entry at FE32
+g$FE32 DEFB $00,$00,$00,$00
+
+; Game status buffer entry at FE36
+g$FE36 DEFB $00,$00
+
+; Game status buffer entry at FE38
+g$FE38 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+
+; Game status buffer entry at FE40
+g$FE40 DEFB $00,$00
 
 ; Game status buffer entry at FE42
 g$FE42 DEFW $0000
@@ -10025,9 +10048,14 @@ g$FE42 DEFW $0000
 
 ; Game status buffer entry at FE46
 g$FE46 DEFW $0000
- $FE48 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FE50 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FE58 DEFB $00,$00,$00,$00,$00,$00
+ $FE48 DEFB $00,$00,$00,$00,$00,$00
+
+; Game status buffer entry at FE4E
+g$FE4E DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE56 DEFB $00,$00,$00,$00
+
+; Game status buffer entry at FE5A
+g$FE5A DEFB $00,$00,$00,$00
 
 ; Game status buffer entry at FE5E
 g$FE5E DEFB $00,$00
@@ -10040,7 +10068,10 @@ g$FE62 DEFB $00,$00,$00,$00,$00,$00
 
 ; Game status buffer entry at FE68
 g$FE68 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $FE70 DEFB $00,$00,$00,$00,$00,$00
+ $FE70 DEFB $00,$00,$00,$00
+
+; Game status buffer entry at FE74
+g$FE74 DEFB $00,$00
 
 ; Game status buffer entry at FE76
 g$FE76 DEFB $00,$00,$00,$00,$00,$00,$00,$00
