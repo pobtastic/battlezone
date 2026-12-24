@@ -17,4 +17,18 @@ DHOME=$(cd "$(dirname "$0")/.." && pwd)
 
 . $SKOOLKIT_HOME/tools/drelease-functions
 
+# SkoolKit's mkdtarball doesn't copy PNG files from the sources directory, so
+# use a copy of it which does. The drawings on the Graphics page need them.
+TOOLS=$(cd "$SKOOLKIT_TOOLS" && pwd)
+SKOOLKIT_TOOLS=$(mktemp -d)
+trap 'rm -rf "$SKOOLKIT_TOOLS"' EXIT
+ln -s "$TOOLS"/* "$SKOOLKIT_TOOLS"
+rm "$SKOOLKIT_TOOLS/mkdtarball"
+sed "s/-name '\*\.js'/& -o -name '*.png'/" "$TOOLS/mkdtarball" > "$SKOOLKIT_TOOLS/mkdtarball"
+chmod +x "$SKOOLKIT_TOOLS/mkdtarball"
+if ! grep -q "'\*\.png'" "$SKOOLKIT_TOOLS/mkdtarball"; then
+  echo "Error: could not make mkdtarball copy PNG files."
+  exit 1
+fi
+
 parse_args $*
