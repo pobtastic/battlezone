@@ -5054,11 +5054,11 @@ B $C315,$01 Newline.
 B $C323,$02 Newlines.
   $C325,$0B "#STR(#PC,$04,$0B)".
 B $C330,$02 Newlines.
-  $C332,$09 "#STR(#PC,$04,$09)".
+  $C332,$09 "#STR(#PC,$04,$04)#CHR$26#STR(#PC+$05,$04,$04)".
 B $C33B,$01 Move to the next half of the screen.
   $C33C,$0B "#STR(#PC,$04,$0B)".
 B $C347,$01 Newline.
-  $C348,$06 "#STR(#PC,$04,$06)".
+  $C348,$06 "#STR(#PC,$04,$04)#CHR$26#STR(#PC+$05,$04,$01)".
 B $C34E,$02 INVERSE: ON.
   $C350,$04 "#STR(#PC,$04,$04)".
 B $C354,$02 INVERSE: OFF.
@@ -5068,7 +5068,7 @@ B $C358,$01 Move to the next half of the screen.
 B $C364,$03 Newlines.
   $C367,$0C "#STR(#PC,$04,$0C)".
 B $C373,$02 Newlines.
-  $C375,$09 "#STR(#PC,$04,$09)".
+  $C375,$09 "#STR(#PC,$04,$04)#CHR$26#STR(#PC+$05,$04,$04)".
 B $C37E,$01 Move to the next half of the screen.
   $C37F,$0B "#STR(#PC,$04,$0B)".
 B $C38A,$01 Newline.
@@ -5076,7 +5076,7 @@ B $C38A,$01 Newline.
 B $C38D,$02 INVERSE: ON.
   $C38F,$05 "#STR(#PC,$04,$05)".
 B $C394,$02 INVERSE: OFF.
-  $C396,$05 "#STR(#PC,$04,$05)".
+  $C396,$05 "#STR(#PC,$04,$01)#CHR$26#STR(#PC+$02,$04,$03)".
 B $C39B,$02 INVERSE: ON.
   $C39D,$03 "#STR(#PC,$04,$03)".
 B $C3A0,$02 INVERSE: OFF.

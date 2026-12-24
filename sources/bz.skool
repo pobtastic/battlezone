@@ -10576,12 +10576,12 @@ t$C2C9 DEFB $16,$00,$00                       ; PRINT AT (#PEEK(#PC+$01),
  $C323 DEFB $0D,$0D                           ; Newlines.
  $C325 DEFM "LEFT TRACK:"                     ; "#STR(#PC,$04,$0B)".
  $C330 DEFB $0D,$0D                           ; Newlines.
- $C332 DEFM "1-5 & Q-T"                       ; "#STR(#PC,$04,$09)".
+ $C332 DEFM "1-5 & Q-T"                       ; "#STR(#PC,$04,$04)#CHR$26#STR(#PC+$05,$04,$04)".
  $C33B DEFB $06                               ; Move to the next half of the
                                               ; screen.
  $C33C DEFM "  = FORWARD"                     ; "#STR(#PC,$04,$0B)".
  $C347 DEFB $0D                               ; Newline.
- $C348 DEFM "A-G & "                          ; "#STR(#PC,$04,$06)".
+ $C348 DEFM "A-G & "                          ; "#STR(#PC,$04,$04)#CHR$26#STR(#PC+$05,$04,$01)".
  $C34E DEFB $14,$01                           ; INVERSE: ON.
  $C350 DEFM "CAPS"                            ; "#STR(#PC,$04,$04)".
  $C354 DEFB $14,$00                           ; INVERSE: OFF.
@@ -10592,7 +10592,7 @@ t$C2C9 DEFB $16,$00,$00                       ; PRINT AT (#PEEK(#PC+$01),
  $C364 DEFB $0D,$0D,$0D                       ; Newlines.
  $C367 DEFM "RIGHT TRACK:"                    ; "#STR(#PC,$04,$0C)".
  $C373 DEFB $0D,$0D                           ; Newlines.
- $C375 DEFM "6-9 & Y-P"                       ; "#STR(#PC,$04,$09)".
+ $C375 DEFM "6-9 & Y-P"                       ; "#STR(#PC,$04,$04)#CHR$26#STR(#PC+$05,$04,$04)".
  $C37E DEFB $06                               ; Move to the next half of the
                                               ; screen.
  $C37F DEFM "  = FORWARD"                     ; "#STR(#PC,$04,$0B)".
@@ -10601,7 +10601,7 @@ t$C2C9 DEFB $16,$00,$00                       ; PRINT AT (#PEEK(#PC+$01),
  $C38D DEFB $14,$01                           ; INVERSE: ON.
  $C38F DEFM "ENTER"                           ; "#STR(#PC,$04,$05)".
  $C394 DEFB $14,$00                           ; INVERSE: OFF.
- $C396 DEFM " & B-"                           ; "#STR(#PC,$04,$05)".
+ $C396 DEFM " & B-"                           ; "#STR(#PC,$04,$01)#CHR$26#STR(#PC+$02,$04,$03)".
  $C39B DEFB $14,$01                           ; INVERSE: ON.
  $C39D DEFM "SPC"                             ; "#STR(#PC,$04,$03)".
  $C3A0 DEFB $14,$00                           ; INVERSE: OFF.
