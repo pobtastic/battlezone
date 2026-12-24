@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at CF64</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at CF64. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at CF64" />
+<meta property="og:description" content="Battlezone: Data at CF64. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CF64.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CF64.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at CF64",
+"name": "Battlezone: Data at CF64",
+"description": "Battlezone: Data at CF64. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CF64.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CF64"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CF64.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF2A.html">CF2A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf64">Map</a></td>
+<td class="next">
+Next: <a href="CF9E.html">CF9E</a>
+</td>
+</tr>
+</table>
+<div class="description">CF64: Graphics: Enemy To Rear</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_EnemyToRear</td>
+<td class="address-1"><span id="cf64"></span>CF64</td>
+<td class="instruction">DEFW <a href="4000.html#4080">$4080</a></td>
+<td class="comment-1" rowspan="1">Screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf66"></span>CF66</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf67"></span>CF67</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Width in columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf68"></span>CF68</td>
+<td class="instruction">DEFB $FA,$2F,$A2,$88,$3E,$F8,$7D,$F1,$1F</td>
+<td class="comment-1" rowspan="6"><img alt="enemy-to-rear" src="../images/udgs/enemy-to-rear.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf71"></span>CF71</td>
+<td class="instruction">DEFB $83,$28,$36,$50,$08,$88,$45,$02,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf7a"></span>CF7A</td>
+<td class="instruction">DEFB $F2,$AF,$2A,$20,$08,$88,$7D,$E4,$5F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf83"></span>CF83</td>
+<td class="instruction">DEFB $82,$A8,$2A,$20,$08,$88,$49,$07,$D2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf8c"></span>CF8C</td>
+<td class="instruction">DEFB $82,$68,$22,$20,$08,$88,$45,$04,$51</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf95"></span>CF95</td>
+<td class="instruction">DEFB $FA,$2F,$A2,$20,$08,$F8,$45,$F4,$51</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF2A.html">CF2A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf64">Map</a></td>
+<td class="next">
+Next: <a href="CF9E.html">CF9E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/53092.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

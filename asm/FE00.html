@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Battlezone: Data at FE00</title>
+<title>Battlezone: Game status buffer entry at FE00</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Battlezone: Data at FE00. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Battlezone: Data at FE00" />
-<meta property="og:description" content="Battlezone: Data at FE00. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Battlezone: Game status buffer entry at FE00. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Game status buffer entry at FE00" />
+<meta property="og:description" content="Battlezone: Game status buffer entry at FE00. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/FE00.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Battlezone: Data at FE00",
-"name": "Battlezone: Data at FE00",
-"description": "Battlezone: Data at FE00. Complete ZX Spectrum RAM disassembly.",
+"headline": "Battlezone: Game status buffer entry at FE00",
+"name": "Battlezone: Game status buffer entry at FE00",
+"description": "Battlezone: Game status buffer entry at FE00. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at FE00"
+"name": "Game status buffer entry at FE00"
 ,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/FE00.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-g">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Game status buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -89,51 +89,25 @@ Prev: <a href="FC00.html">FC00</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe00">Map</a></td>
 <td class="next">
-Next: <a href="FE32.html">FE32</a>
+Next: <a href="FE02.html">FE02</a>
 </td>
 </tr>
 </table>
-<div class="description">FE00: Data block at FE00</div>
+<div class="description">FE00: Stored Stack Pointer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Keeps the stack pointer safe while it's being used to read or write data.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Stored_StackPointer</td>
 <td class="address-1"><span id="fe00"></span>FE00</td>
-<td class="instruction">DEFB $08,$00,$00,$37,$C9,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="fe08"></span>FE08</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="fe10"></span>FE10</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="fe18"></span>FE18</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="fe20"></span>FE20</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="fe28"></span>FE28</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="fe30"></span>FE30</td>
-<td class="instruction">DEFB $00,$00</td>
+<td class="instruction">DEFW $0008</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -144,13 +118,13 @@ Prev: <a href="FC00.html">FC00</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe00">Map</a></td>
 <td class="next">
-Next: <a href="FE32.html">FE32</a>
+Next: <a href="FE02.html">FE02</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/65024.html">Switch to decimal</a>.</div>

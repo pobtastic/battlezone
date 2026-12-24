@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Sounds" />
+<meta property="og:description" content="Battlezone: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Sounds",
+"name": "Battlezone: Sounds",
+"description": "Battlezone: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#tune">Tune</a></li>
+<li><a href="#firing">Firing</a></li>
+<li><a href="#saucer">Saucer</a></li>
+<li><a href="#radar">Radar</a></li>
+<li><a href="#gameplay">Gameplay</a></li>
+</ul>
+<div><span id="tune"></span></div>
+<div class="box box-1">
+<div class="box-title">Tune</div>
+<div class="paragraph">
+The theme from Tchaikovsky's "1812 Overture", which <a href="../asm/ADD4.html#b0ef">Play_Tune</a> plays before a game.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="firing"></span></div>
+<div class="box box-2">
+<div class="box-title">Firing</div>
+<div class="paragraph">
+Played by <a href="../asm/A0B0.html">Play_FiringSound</a> when the player or an enemy fires a shell. Everything else
+stops until it's finished.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/firing.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/firing.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="saucer"></span></div>
+<div class="box box-1">
+<div class="box-title">Saucer</div>
+<div class="paragraph">
+Played by <a href="../asm/A0C3.html">Play_SaucerSound</a> while the saucer can be seen. It's played twice each time
+around the main loop: once before the saucer is drawn, and once after.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/saucer.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/saucer.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="radar"></span></div>
+<div class="box box-2">
+<div class="box-title">Radar</div>
+<div class="paragraph">
+The blip when the radar's sweep passes over the enemy. This doesn't have its own
+routine. <a href="../asm/805C.html">Draw_Lines</a> sends *<a href="../asm/FE74.html">Radar_Sound</a> to the speaker before each line and turns it off
+again afterwards, so this is the sound of the lines being drawn.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/radar.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/radar.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="gameplay"></span></div>
+<div class="box box-1">
+<div class="box-title">Gameplay</div>
+<div class="paragraph">
+The main loop turns the speaker on and off between some of its steps, which
+makes a rumble whenever nothing else is playing. How fast it is depends on how
+much there is to draw.
+</div>
+<div class="paragraph">
+This is the sound of the game being played in the first animation on the
+<a href="../graphics/graphics.html#gameplay">graphics page</a>, with the shell being fired near the
+start.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/gameplay.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/gameplay.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/sound/sounds.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

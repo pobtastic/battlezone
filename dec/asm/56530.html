@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Game status buffer entry at 56530</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Game status buffer entry at 56530. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Game status buffer entry at 56530" />
+<meta property="og:description" content="Battlezone: Game status buffer entry at 56530. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/56530.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/56530.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Game status buffer entry at 56530",
+"name": "Battlezone: Game status buffer entry at 56530",
+"description": "Battlezone: Game status buffer entry at 56530. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/56530.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 56530"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/56530.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56518.html">56518</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56530">Map</a></td>
+<td class="next">
+Next: <a href="56706.html">56706</a>
+</td>
+</tr>
+</table>
+<div class="description">56530: Sideways Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Holds the sideways position of every point which is being drawn. Each kind of object has its own part of this, and some of the positions are kept for the next time around the main loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways</td>
+<td class="address-1"><span id="56530"></span>56530</td>
+<td class="instruction">DEFW 19,0,0,0</td>
+<td class="comment-1" rowspan="4">The tank. The super tank only uses the first 24 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56538"></span>56538</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56546"></span>56546</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56554"></span>56554</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_LogoAndTitle</td>
+<td class="address-1"><span id="56562"></span>56562</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+<td class="comment-1" rowspan="3">Only used by the logo and the title, which start at <a href="56530.html">Workspace_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56570"></span>56570</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56578"></span>56578</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_Missile</td>
+<td class="address-1"><span id="56586"></span>56586</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+<td class="comment-1" rowspan="2">The missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56594"></span>56594</td>
+<td class="instruction">DEFW 0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_PlayerShell</td>
+<td class="address-1"><span id="56600"></span>56600</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="4">The player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56602"></span>56602</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56604"></span>56604</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56606"></span>56606</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_EnemyShell</td>
+<td class="address-1"><span id="56608"></span>56608</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="4">The enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56610"></span>56610</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56612"></span>56612</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56614"></span>56614</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_Obstacle</td>
+<td class="address-1"><span id="56616"></span>56616</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+<td class="comment-1" rowspan="2">The nearest obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56624"></span>56624</td>
+<td class="instruction">DEFW 0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_Wreckage</td>
+<td class="address-1"><span id="56630"></span>56630</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+<td class="comment-1" rowspan="7">The wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56638"></span>56638</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56646"></span>56646</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56654"></span>56654</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56662"></span>56662</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56670"></span>56670</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56678"></span>56678</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_ShellBurst</td>
+<td class="address-1"><span id="56686"></span>56686</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+<td class="comment-1" rowspan="3">A shell which has just burst.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56694"></span>56694</td>
+<td class="instruction">DEFW 0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56702"></span>56702</td>
+<td class="instruction">DEFW 0,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56518.html">56518</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56530">Map</a></td>
+<td class="next">
+Next: <a href="56706.html">56706</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/DCD2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

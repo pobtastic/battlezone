@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Text at CB9C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Text at CB9C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Text at CB9C" />
+<meta property="og:description" content="Battlezone: Text at CB9C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CB9C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CB9C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Text at CB9C",
+"name": "Battlezone: Text at CB9C",
+"description": "Battlezone: Text at CB9C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CB9C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at CB9C"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CB9C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CABC.html">CABC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cb9c">Map</a></td>
+<td class="next">
+Next: <a href="CC4F.html">CC4F</a>
+</td>
+</tr>
+</table>
+<div class="description">CB9C: Messaging: Congratulations</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Printed one letter at a time when the player gets onto the high score table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Congratulations</td>
+<td class="address-1"><span id="cb9c"></span>CB9C</td>
+<td class="instruction">DEFB $16,$01,$08</td>
+<td class="comment-1" rowspan="1">PRINT AT (1, 8).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9f"></span>CB9F</td>
+<td class="instruction">DEFB $10,$04</td>
+<td class="comment-1" rowspan="1">INK: GREEN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba1"></span>CBA1</td>
+<td class="instruction">DEFB $13,$01</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba3"></span>CBA3</td>
+<td class="instruction">DEFB $11,$00</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba5"></span>CBA5</td>
+<td class="instruction">DEFM "CONGRATULATIONS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-1" src="../images/font/congratulations-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb4"></span>CBB4</td>
+<td class="instruction">DEFB $16,$03,$01</td>
+<td class="comment-1" rowspan="1">PRINT AT (3, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb7"></span>CBB7</td>
+<td class="instruction">DEFM "YOU[HAVE[REACHED[ONE[OF[TODAYS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-2" src="../images/font/congratulations-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd5"></span>CBD5</td>
+<td class="instruction">DEFB $16,$05,$01</td>
+<td class="comment-1" rowspan="1">PRINT AT (5, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd8"></span>CBD8</td>
+<td class="instruction">DEFM "HIGHEST[SCORES"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-3" src="../images/font/congratulations-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe6"></span>CBE6</td>
+<td class="instruction">DEFB $16,$07,$01</td>
+<td class="comment-1" rowspan="1">PRINT AT (7, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe9"></span>CBE9</td>
+<td class="instruction">DEFM "PLEASE[ENTER[YOUR[INITIALS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-4" src="../images/font/congratulations-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc03"></span>CC03</td>
+<td class="instruction">DEFB $16,$09,$01</td>
+<td class="comment-1" rowspan="1">PRINT AT (9, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc06"></span>CC06</td>
+<td class="instruction">DEFM "USING[FORWARD[AND[BACKWARDS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-5" src="../images/font/congratulations-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc21"></span>CC21</td>
+<td class="instruction">DEFB $16,$0B,$01</td>
+<td class="comment-1" rowspan="1">PRINT AT (11, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc24"></span>CC24</td>
+<td class="instruction">DEFM "TO[SELECT[CORRECT[LETTER[[THEN"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-6" src="../images/font/congratulations-6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc42"></span>CC42</td>
+<td class="instruction">DEFB $16,$0D,$01</td>
+<td class="comment-1" rowspan="1">PRINT AT (13, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc45"></span>CC45</td>
+<td class="instruction">DEFM "PRESS[FIRE"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-7" src="../images/font/congratulations-7.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CABC.html">CABC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cb9c">Map</a></td>
+<td class="next">
+Next: <a href="CC4F.html">CC4F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/52124.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

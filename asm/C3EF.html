@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Text at C3EF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Text at C3EF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Text at C3EF" />
+<meta property="og:description" content="Battlezone: Text at C3EF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/C3EF.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/C3EF.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Text at C3EF",
+"name": "Battlezone: Text at C3EF",
+"description": "Battlezone: Text at C3EF. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/C3EF.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at C3EF"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/C3EF.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C2C9.html">C2C9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c3ef">Map</a></td>
+<td class="next">
+Next: <a href="C5D1.html">C5D1</a>
+</td>
+</tr>
+</table>
+<div class="description">C3EF: Messaging: Advice</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The second page of instructions. The bytes from A5 upwards are keywords, which the ROM prints in full.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Advice</td>
+<td class="address-1"><span id="c3ef"></span>C3EF</td>
+<td class="instruction">DEFB $16,$00,$00</td>
+<td class="comment-1" rowspan="1">PRINT AT (0, 0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f2"></span>C3F2</td>
+<td class="instruction">DEFM "THESE CONTROLS ARE EASIER"</td>
+<td class="comment-1" rowspan="1">"THESE CONTROLS ARE EASIER".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40b"></span>C40B</td>
+<td class="instruction">DEFB $CC</td>
+<td class="comment-1" rowspan="1">"TO" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40c"></span>C40C</td>
+<td class="instruction">DEFM "USEBY CONSIDERING THE KEYBOARD"</td>
+<td class="comment-1" rowspan="1">"USEBY CONSIDERING THE KEYBOARD".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42a"></span>C42A</td>
+<td class="instruction">DEFB $CC</td>
+<td class="comment-1" rowspan="1">"TO" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42b"></span>C42B</td>
+<td class="instruction">DEFM " BE QUARTERED. THE QUARTER ON THETOP LEFT (1-5,Q-T) WILL MAKE TH"</td>
+<td class="comment-1" rowspan="1">" BE QUARTERED. THE QUARTER ON THETOP LEFT (1-5,Q-T) WILL MAKE TH".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46b"></span>C46B</td>
+<td class="instruction">DEFM "ELEFT TRACK DRIVE FORWARDS,"</td>
+<td class="comment-1" rowspan="1">"ELEFT TRACK DRIVE FORWARDS,".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c486"></span>C486</td>
+<td class="instruction">DEFB $C6</td>
+<td class="comment-1" rowspan="1">"AND" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c487"></span>C487</td>
+<td class="instruction">DEFM " THE TANK WILL"</td>
+<td class="comment-1" rowspan="1">" THE TANK WILL".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c495"></span>C495</td>
+<td class="instruction">DEFB $D1</td>
+<td class="comment-1" rowspan="1">"MOVE" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c496"></span>C496</td>
+<td class="instruction">DEFM "FORWARDS"</td>
+<td class="comment-1" rowspan="1">"FORWARDS".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c49e"></span>C49E</td>
+<td class="instruction">DEFB $C6</td>
+<td class="comment-1" rowspan="1">"AND" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c49f"></span>C49F</td>
+<td class="instruction">DEFB $CC</td>
+<td class="comment-1" rowspan="1">"TO" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4a0"></span>C4A0</td>
+<td class="instruction">DEFM "THE RIGHT."</td>
+<td class="comment-1" rowspan="1">"THE RIGHT.".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4aa"></span>C4AA</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4ab"></span>C4AB</td>
+<td class="instruction">DEFM "TO"</td>
+<td class="comment-1" rowspan="1">"TO".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4ad"></span>C4AD</td>
+<td class="instruction">DEFB $D1</td>
+<td class="comment-1" rowspan="1">"MOVE" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4ae"></span>C4AE</td>
+<td class="instruction">DEFM "FORWARDS, MAKE BOTH"</td>
+<td class="comment-1" rowspan="1">"FORWARDS, MAKE BOTH".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4c1"></span>C4C1</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4c2"></span>C4C2</td>
+<td class="instruction">DEFM "TRACKS GO FORWARDS."</td>
+<td class="comment-1" rowspan="1">"TRACKS GO FORWARDS.".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4d5"></span>C4D5</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4d6"></span>C4D6</td>
+<td class="instruction">DEFM "BY MOVING ONE TRACK FORWARD "</td>
+<td class="comment-1" rowspan="1">"BY MOVING ONE TRACK FORWARD ".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4f2"></span>C4F2</td>
+<td class="instruction">DEFB $C6</td>
+<td class="comment-1" rowspan="1">"AND" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c4f3"></span>C4F3</td>
+<td class="instruction">DEFM "THE OTHER BACK, THE TANK CAN BE TURNED "</td>
+<td class="comment-1" rowspan="1">"THE OTHER BACK, THE TANK CAN BE TURNED ".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c51a"></span>C51A</td>
+<td class="instruction">DEFB $AC</td>
+<td class="comment-1" rowspan="1">"AT" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c51b"></span>C51B</td>
+<td class="instruction">DEFM "DOUBLE SPEED ON THE   SPOT."</td>
+<td class="comment-1" rowspan="1">"DOUBLE SPEED ON THE&#160;&#160;&#160;SPOT.".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c536"></span>C536</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c537"></span>C537</td>
+<td class="instruction">DEFM "(THIS GAME IS KEMPSTON JOYSTICK  COMPATABLE)"</td>
+<td class="comment-1" rowspan="1">"(THIS GAME IS KEMPSTON JOYSTICK&#160;&#160;COMPATABLE)".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c563"></span>C563</td>
+<td class="instruction">DEFB $0D,$0D</td>
+<td class="comment-1" rowspan="1">Newlines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c565"></span>C565</td>
+<td class="instruction">DEFM "USE OBJECTS (CUBES"</td>
+<td class="comment-1" rowspan="1">"USE OBJECTS (CUBES".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c577"></span>C577</td>
+<td class="instruction">DEFB $C6</td>
+<td class="comment-1" rowspan="1">"AND" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c578"></span>C578</td>
+<td class="instruction">DEFM "PYRAMIDS)AS SHIELDS,"</td>
+<td class="comment-1" rowspan="1">"PYRAMIDS)AS SHIELDS,".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c58c"></span>C58C</td>
+<td class="instruction">DEFB $C6</td>
+<td class="comment-1" rowspan="1">"AND" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c58d"></span>C58D</td>
+<td class="instruction">DEFM "USE THE RADAR TOFIND THE ENEMY. DO "</td>
+<td class="comment-1" rowspan="1">"USE THE RADAR TOFIND THE ENEMY. DO ".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c5b0"></span>C5B0</td>
+<td class="instruction">DEFB $C3</td>
+<td class="comment-1" rowspan="1">"NOT" keyword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c5b1"></span>C5B1</td>
+<td class="instruction">DEFM "STAY IN  ONE PLACE FOR TOO LONG."</td>
+<td class="comment-1" rowspan="1">"STAY IN&#160;&#160;ONE PLACE FOR TOO LONG.".</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C2C9.html">C2C9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c3ef">Map</a></td>
+<td class="next">
+Next: <a href="C5D1.html">C5D1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/50159.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

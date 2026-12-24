@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at D2D6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at D2D6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at D2D6" />
+<meta property="og:description" content="Battlezone: Data at D2D6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/D2D6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/D2D6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at D2D6",
+"name": "Battlezone: Data at D2D6",
+"description": "Battlezone: Data at D2D6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/D2D6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D2D6"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/D2D6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D274.html">D274</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d2d6">Map</a></td>
+<td class="next">
+Next: <a href="D338.html">D338</a>
+</td>
+</tr>
+</table>
+<div class="description">D2D6: Model: Super Tank Lines (Left)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The lines for a super tank which is facing to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2d6"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="super-tank-left" src="../images/scr/super-tank-left.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Model_SuperTank_Lines_Left</td>
+<td class="address-1"><span id="d2d6"></span>D2D6</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Number of lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d7"></span>D2D7</td>
+<td class="instruction">DEFW $DED4,$DED6,$DE9C,$DE9E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2df"></span>D2DF</td>
+<td class="instruction">DEFW <a href="DEC8.html">Workspace_ScreenRows</a>,$DECA,$DE90,$DE92</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e7"></span>D2E7</td>
+<td class="instruction">DEFW <a href="DEC8.html">Workspace_ScreenRows</a>,$DECC,$DE90,$DE94</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ef"></span>D2EF</td>
+<td class="instruction">DEFW <a href="DEC8.html">Workspace_ScreenRows</a>,$DECE,$DE90,$DE96</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f7"></span>D2F7</td>
+<td class="instruction">DEFW $DECA,$DED0,$DE92,$DE98</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ff"></span>D2FF</td>
+<td class="instruction">DEFW $DECC,$DED8,$DE94,$DEA0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d307"></span>D307</td>
+<td class="instruction">DEFW $DECC,$DECE,$DE94,$DE96</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d30f"></span>D30F</td>
+<td class="instruction">DEFW $DECE,$DED0,$DE96,$DE98</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d317"></span>D317</td>
+<td class="instruction">DEFW <a href="DEC8.html#ded0">$DED0</a>,$DEDC,$DE98,$DEA4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d31f"></span>D31F</td>
+<td class="instruction">DEFW <a href="DEC8.html#ded8">$DED8</a>,$DEDA,$DEA0,$DEA2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d327"></span>D327</td>
+<td class="instruction">DEFW $DECE,$DEDA,$DE96,$DEA2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d32f"></span>D32F</td>
+<td class="instruction">DEFW $DEDA,$DEDC,$DEA2,$DEA4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d337"></span>D337</td>
+<td class="instruction">DEFB $DA</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D274.html">D274</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d2d6">Map</a></td>
+<td class="next">
+Next: <a href="D338.html">D338</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/53974.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

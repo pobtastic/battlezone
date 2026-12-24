@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at CABC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at CABC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at CABC" />
+<meta property="og:description" content="Battlezone: Data at CABC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CABC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CABC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at CABC",
+"name": "Battlezone: Data at CABC",
+"description": "Battlezone: Data at CABC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CABC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CABC"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CABC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA94.html">CA94</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cabc">Map</a></td>
+<td class="next">
+Next: <a href="CB9C.html">CB9C</a>
+</td>
+</tr>
+</table>
+<div class="description">CABC: Font</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+There are only letters, a space and a copyright symbol, so <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a> is set to 0208 bytes before this. The space is stored as "[".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Font</td>
+<td class="address-1"><span id="cabc"></span>CABC</td>
+<td class="instruction">DEFB $10,$28,$44,$7C,$44,$44,$44,$00</td>
+<td class="comment-1" rowspan="1">41: <img alt="udg51900_56x4" src="../images/udgs/udg51900_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac4"></span>CAC4</td>
+<td class="instruction">DEFB $78,$44,$44,$78,$44,$44,$78,$00</td>
+<td class="comment-1" rowspan="1">42: <img alt="udg51908_56x4" src="../images/udgs/udg51908_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cacc"></span>CACC</td>
+<td class="instruction">DEFB $7C,$40,$40,$40,$40,$40,$7C,$00</td>
+<td class="comment-1" rowspan="1">43: <img alt="udg51916_56x4" src="../images/udgs/udg51916_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad4"></span>CAD4</td>
+<td class="instruction">DEFB $70,$48,$44,$44,$44,$48,$70,$00</td>
+<td class="comment-1" rowspan="1">44: <img alt="udg51924_56x4" src="../images/udgs/udg51924_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cadc"></span>CADC</td>
+<td class="instruction">DEFB $7C,$40,$40,$78,$40,$40,$7C,$00</td>
+<td class="comment-1" rowspan="1">45: <img alt="udg51932_56x4" src="../images/udgs/udg51932_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae4"></span>CAE4</td>
+<td class="instruction">DEFB $7C,$40,$40,$78,$40,$40,$40,$00</td>
+<td class="comment-1" rowspan="1">46: <img alt="udg51940_56x4" src="../images/udgs/udg51940_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caec"></span>CAEC</td>
+<td class="instruction">DEFB $7C,$40,$40,$40,$5C,$44,$78,$00</td>
+<td class="comment-1" rowspan="1">47: <img alt="udg51948_56x4" src="../images/udgs/udg51948_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf4"></span>CAF4</td>
+<td class="instruction">DEFB $44,$44,$44,$7C,$44,$44,$44,$00</td>
+<td class="comment-1" rowspan="1">48: <img alt="udg51956_56x4" src="../images/udgs/udg51956_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cafc"></span>CAFC</td>
+<td class="instruction">DEFB $7C,$10,$10,$10,$10,$10,$7C,$00</td>
+<td class="comment-1" rowspan="1">49: <img alt="udg51964_56x4" src="../images/udgs/udg51964_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb04"></span>CB04</td>
+<td class="instruction">DEFB $7C,$10,$10,$10,$10,$50,$30,$00</td>
+<td class="comment-1" rowspan="1">4A: <img alt="udg51972_56x4" src="../images/udgs/udg51972_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb0c"></span>CB0C</td>
+<td class="instruction">DEFB $44,$48,$50,$70,$48,$44,$44,$00</td>
+<td class="comment-1" rowspan="1">4B: <img alt="udg51980_56x4" src="../images/udgs/udg51980_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb14"></span>CB14</td>
+<td class="instruction">DEFB $40,$40,$40,$40,$40,$40,$7C,$00</td>
+<td class="comment-1" rowspan="1">4C: <img alt="udg51988_56x4" src="../images/udgs/udg51988_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb1c"></span>CB1C</td>
+<td class="instruction">DEFB $44,$6C,$54,$54,$44,$44,$44,$00</td>
+<td class="comment-1" rowspan="1">4D: <img alt="udg51996_56x4" src="../images/udgs/udg51996_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb24"></span>CB24</td>
+<td class="instruction">DEFB $44,$64,$64,$54,$4C,$4C,$44,$00</td>
+<td class="comment-1" rowspan="1">4E: <img alt="udg52004_56x4" src="../images/udgs/udg52004_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb2c"></span>CB2C</td>
+<td class="instruction">DEFB $7C,$44,$44,$44,$44,$44,$7C,$00</td>
+<td class="comment-1" rowspan="1">4F: <img alt="udg52012_56x4" src="../images/udgs/udg52012_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb34"></span>CB34</td>
+<td class="instruction">DEFB $7C,$44,$44,$7C,$40,$40,$40,$00</td>
+<td class="comment-1" rowspan="1">50: <img alt="udg52020_56x4" src="../images/udgs/udg52020_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb3c"></span>CB3C</td>
+<td class="instruction">DEFB $7C,$44,$44,$44,$54,$48,$74,$00</td>
+<td class="comment-1" rowspan="1">51: <img alt="udg52028_56x4" src="../images/udgs/udg52028_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb44"></span>CB44</td>
+<td class="instruction">DEFB $78,$44,$44,$78,$50,$48,$44,$00</td>
+<td class="comment-1" rowspan="1">52: <img alt="udg52036_56x4" src="../images/udgs/udg52036_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb4c"></span>CB4C</td>
+<td class="instruction">DEFB $3C,$40,$40,$38,$04,$04,$78,$00</td>
+<td class="comment-1" rowspan="1">53: <img alt="udg52044_56x4" src="../images/udgs/udg52044_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb54"></span>CB54</td>
+<td class="instruction">DEFB $7C,$10,$10,$10,$10,$10,$10,$00</td>
+<td class="comment-1" rowspan="1">54: <img alt="udg52052_56x4" src="../images/udgs/udg52052_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb5c"></span>CB5C</td>
+<td class="instruction">DEFB $44,$44,$44,$44,$44,$44,$7C,$00</td>
+<td class="comment-1" rowspan="1">55: <img alt="udg52060_56x4" src="../images/udgs/udg52060_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb64"></span>CB64</td>
+<td class="instruction">DEFB $44,$44,$44,$28,$28,$28,$10,$00</td>
+<td class="comment-1" rowspan="1">56: <img alt="udg52068_56x4" src="../images/udgs/udg52068_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6c"></span>CB6C</td>
+<td class="instruction">DEFB $44,$54,$54,$54,$54,$54,$28,$00</td>
+<td class="comment-1" rowspan="1">57: <img alt="udg52076_56x4" src="../images/udgs/udg52076_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb74"></span>CB74</td>
+<td class="instruction">DEFB $44,$44,$28,$10,$28,$44,$44,$00</td>
+<td class="comment-1" rowspan="1">58: <img alt="udg52084_56x4" src="../images/udgs/udg52084_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7c"></span>CB7C</td>
+<td class="instruction">DEFB $44,$44,$28,$38,$10,$10,$10,$00</td>
+<td class="comment-1" rowspan="1">59: <img alt="udg52092_56x4" src="../images/udgs/udg52092_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb84"></span>CB84</td>
+<td class="instruction">DEFB $7C,$04,$08,$10,$20,$40,$7C,$00</td>
+<td class="comment-1" rowspan="1">5A: <img alt="udg52100_56x4" src="../images/udgs/udg52100_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8c"></span>CB8C</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">5B: <img alt="udg52108_56x4" src="../images/udgs/udg52108_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb94"></span>CB94</td>
+<td class="instruction">DEFB $3C,$42,$99,$A1,$A1,$99,$42,$3C</td>
+<td class="comment-1" rowspan="1">5C: <img alt="udg52116_56x4" src="../images/udgs/udg52116_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA94.html">CA94</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cabc">Map</a></td>
+<td class="next">
+Next: <a href="CB9C.html">CB9C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/51900.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

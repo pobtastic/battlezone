@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="16384.html">16384</a>
+Prev: <a href="31744.html">31744</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#32768">Map</a></td>
 <td class="next">
@@ -93,318 +93,395 @@ Next: <a href="32860.html">32860</a>
 </td>
 </tr>
 </table>
-<div class="description">32768: Routine at 8000</div>
+<div class="description">32768: Create Lookup Tables</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="38250.html">38250</a> and <a href="45556.html">45556</a>.
+Used by the routines at <a href="38250.html">Initialise_NewGame</a> and <a href="45556.html">Display_TitleScreen</a>.
+</div>
+<div class="paragraph">
+Creates the tables which the line drawing uses to turn a position into a screen buffer address and a pixel.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Create_LookupTables</td>
 <td class="address-2"><span id="32768"></span>32768</td>
 <td class="instruction">LD HL,63871</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="63871.html">63871</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the end of <a href="63488.html">Table_RowAddresses</a>, as this table is filled in backwards.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32771"></span>32771</td>
 <td class="instruction">LD B,0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0.</td>
+<td class="comment-1" rowspan="1">Start with the first of the three thirds of the screen.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="32773"></span>
+<div class="comments">
+<div class="paragraph">
+Each third has eight character rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_LookupTables_Third_Loop</td>
 <td class="address-2"><span id="32773"></span>32773</td>
 <td class="instruction">LD D,0</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=0.</td>
+<td class="comment-1" rowspan="1">Start with the first character row.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="32775"></span>
+<div class="comments">
+<div class="paragraph">
+Each character row has eight pixel rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_LookupTables_CharacterRow_Loop</td>
 <td class="address-2"><span id="32775"></span>32775</td>
 <td class="instruction">LD C,0</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=0.</td>
+<td class="comment-1" rowspan="1">Start with the first pixel row.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="32777"></span>
+<div class="comments">
+<div class="paragraph">
+The low byte is the character row multiplied by 32.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_LookupTables_PixelRow_Loop</td>
 <td class="address-2"><span id="32777"></span>32777</td>
 <td class="instruction">LD E,D</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="6">Store the low byte of the address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32778"></span>32778</td>
 <td class="instruction">RRC E</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">E</span> right (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32780"></span>32780</td>
 <td class="instruction">RRC E</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">E</span> right (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32782"></span>32782</td>
 <td class="instruction">RRC E</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">E</span> right (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32784"></span>32784</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32785"></span>32785</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32786"></span>32786</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="8">Store the high byte, which is for <a href="57088.html">Buffer_View</a> rather than for the screen itself.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32787"></span>32787</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32788"></span>32788</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32789"></span>32789</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32790"></span>32790</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32791"></span>32791</td>
 <td class="instruction">ADD A,223</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=223.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32793"></span>32793</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32794"></span>32794</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32795"></span>32795</td>
 <td class="instruction">INC C</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="4">Move on to the next pixel row, and jump back to <a href="32768.html#32777">Create_LookupTables_PixelRow_Loop</a> until all 8 are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32796"></span>32796</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32797"></span>32797</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 8.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32799"></span>32799</td>
-<td class="instruction">JR NZ,<a href="32768.html#32777">32777</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32777">32777</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32777">Create_LookupTables_PixelRow_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32801"></span>32801</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="4">Move on to the next character row, and jump back to <a href="32768.html#32775">Create_LookupTables_CharacterRow_Loop</a> until all 8 are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32802"></span>32802</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32803"></span>32803</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 8.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32805"></span>32805</td>
-<td class="instruction">JR NZ,<a href="32768.html#32775">32775</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32775">32775</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32775">Create_LookupTables_CharacterRow_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32807"></span>32807</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="4">Move on to the next third, and jump back to <a href="32768.html#32773">Create_LookupTables_Third_Loop</a> until all 3 are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32808"></span>32808</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32809"></span>32809</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 3.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32811"></span>32811</td>
-<td class="instruction">JR NZ,<a href="32768.html#32773">32773</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32773">32773</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32773">Create_LookupTables_Third_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="32813"></span>
+<div class="comments">
+<div class="paragraph">
+Next, the table of columns and pixels for lines which go to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32813"></span>32813</td>
 <td class="instruction">LD D,32</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=32.</td>
+<td class="comment-1" rowspan="1">Set a counter for the 32 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32815"></span>32815</td>
 <td class="instruction">LD HL,64000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="64000.html">64000</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="64000.html">Table_Columns_Right</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32818"></span>32818</td>
 <td class="instruction">LD B,0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0.</td>
+<td class="comment-1" rowspan="2">Start at the leftmost pixel of the first column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32820"></span>32820</td>
 <td class="instruction">LD A,128</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=128.</td>
 </tr>
 <tr>
+<td class="asm-label">Create_LookupTables_Rightwards_Column_Loop</td>
 <td class="address-2"><span id="32822"></span>32822</td>
 <td class="instruction">LD C,8</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter for the 8 pixels in each column.</td>
 </tr>
 <tr>
+<td class="asm-label">Create_LookupTables_Rightwards_Pixel_Loop</td>
 <td class="address-2"><span id="32824"></span>32824</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Store the column, followed by the pixel.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32825"></span>32825</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32826"></span>32826</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32827"></span>32827</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32828"></span>32828</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Move one pixel to the right, and jump back to <a href="32768.html#32824">Create_LookupTables_Rightwards_Pixel_Loop</a> until the column is finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32829"></span>32829</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32830"></span>32830</td>
-<td class="instruction">JR NZ,<a href="32768.html#32824">32824</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32824">32824</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32824">Create_LookupTables_Rightwards_Pixel_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32832"></span>32832</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="3">Move on to the next column, and jump back to <a href="32768.html#32822">Create_LookupTables_Rightwards_Column_Loop</a> until they're all done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32833"></span>32833</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32834"></span>32834</td>
-<td class="instruction">JR NZ,<a href="32768.html#32822">32822</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32822">32822</a> if <span class="register">D</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32822">Create_LookupTables_Rightwards_Column_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="32836"></span>
+<div class="comments">
+<div class="paragraph">
+The last table is the same, but with each pair of bytes swapped. It's for lines which go to the left, as these read the table backwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32836"></span>32836</td>
 <td class="instruction">LD D,32</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=32.</td>
+<td class="comment-1" rowspan="1">Set a counter for the 32 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32838"></span>32838</td>
 <td class="instruction">LD HL,64512</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="64512.html">64512</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="64512.html">Table_Columns_Left</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32841"></span>32841</td>
 <td class="instruction">LD B,0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0.</td>
+<td class="comment-1" rowspan="2">Start at the leftmost pixel of the first column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32843"></span>32843</td>
 <td class="instruction">LD A,128</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=128.</td>
 </tr>
 <tr>
+<td class="asm-label">Create_LookupTables_Leftwards_Column_Loop</td>
 <td class="address-2"><span id="32845"></span>32845</td>
 <td class="instruction">LD C,8</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter for the 8 pixels in each column.</td>
 </tr>
 <tr>
+<td class="asm-label">Create_LookupTables_Leftwards_Pixel_Loop</td>
 <td class="address-2"><span id="32847"></span>32847</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Store the pixel, followed by the column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32848"></span>32848</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32849"></span>32849</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32850"></span>32850</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32851"></span>32851</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Move one pixel to the right, and jump back to <a href="32768.html#32847">Create_LookupTables_Leftwards_Pixel_Loop</a> until the column is finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32852"></span>32852</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32853"></span>32853</td>
-<td class="instruction">JR NZ,<a href="32768.html#32847">32847</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32847">32847</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32847">Create_LookupTables_Leftwards_Pixel_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32855"></span>32855</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="3">Move on to the next column, and jump back to <a href="32768.html#32845">Create_LookupTables_Leftwards_Column_Loop</a> until they're all done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32856"></span>32856</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32857"></span>32857</td>
-<td class="instruction">JR NZ,<a href="32768.html#32845">32845</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32768.html#32845">32845</a> if <span class="register">D</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="32768.html#32845">Create_LookupTables_Leftwards_Column_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="32859"></span>32859</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -413,7 +490,7 @@ Used by the routines at <a href="38250.html">38250</a> and <a href="45556.html">
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="16384.html">16384</a>
+Prev: <a href="31744.html">31744</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#32768">Map</a></td>
 <td class="next">
@@ -422,8 +499,8 @@ Next: <a href="32860.html">32860</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../../asm/8000.html">Switch to hexadecimal</a>.</div>

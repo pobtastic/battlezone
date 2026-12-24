@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 37050</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 37050. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 37050" />
+<meta property="og:description" content="Battlezone: Routine at 37050. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/37050.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/37050.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 37050",
+"name": "Battlezone: Routine at 37050",
+"description": "Battlezone: Routine at 37050. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/37050.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37050"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/37050.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37016.html">37016</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37050">Map</a></td>
+<td class="next">
+Next: <a href="37155.html">37155</a>
+</td>
+</tr>
+</table>
+<div class="description">37050: Update Radar</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38782.html">Play_Game</a>, <a href="43613.html">Draw_Explosions</a> and <a href="44500.html">Destroy_Player</a>.
+</div>
+<div class="paragraph">
+Moves the radar's sweep on by one frame, and plots the enemy.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Sideways position of the enemy</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Distance to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37050"></span>
+<div class="comments">
+<div class="paragraph">
+One full turn of the sweep, with an enemy getting closer: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="radar-enemy-animation" src="../../images/udgs/radar-enemy-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Radar</td>
+<td class="address-2"><span id="37050"></span>37050</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">HL</span> and <span class="register">DE</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37051"></span>37051</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37052"></span>37052</td>
+<td class="instruction">LD HL,(65104)</td>
+<td class="comment-1" rowspan="2">Remove the enemy from where it was last plotted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37055"></span>37055</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37057"></span>37057</td>
+<td class="instruction">LD (65024),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer at *<a href="65024.html">Stored_StackPointer</a>, as <span class="register">SP</span> is about to be used for something else.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37061"></span>37061</td>
+<td class="instruction">LD SP,(65106)</td>
+<td class="comment-1" rowspan="3">Fetch the angle and the size of the current frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37065"></span>37065</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37066"></span>37066</td>
+<td class="instruction">SUB A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37067"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the old sweep.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Radar_Clear_Loop</td>
+<td class="address-2"><span id="37067"></span>37067</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="4">Clear each byte of the current frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37068"></span>37068</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37069"></span>37069</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37070"></span>37070</td>
+<td class="instruction">DJNZ <a href="37050.html#37067">Update_Radar_Clear_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37072"></span>37072</td>
+<td class="instruction">LD (65106),SP</td>
+<td class="comment-1" rowspan="1">Remember where the next frame is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37076"></span>37076</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37050.html#37089">Update_Radar_Draw_Loop</a> unless this is the end of the frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37077"></span>37077</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37078"></span>37078</td>
+<td class="instruction">JP NZ,<a href="37050.html#37089">Update_Radar_Draw_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37081"></span>37081</td>
+<td class="instruction">LD SP,25344</td>
+<td class="comment-1" rowspan="3">Go back to the first frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37084"></span>37084</td>
+<td class="instruction">LD (65106),SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37088"></span>37088</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37089"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the new sweep.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Radar_Draw_Loop</td>
+<td class="address-2"><span id="37089"></span>37089</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="4">Copy each byte of the frame to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37090"></span>37090</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37091"></span>37091</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37092"></span>37092</td>
+<td class="instruction">DJNZ <a href="37050.html#37089">Update_Radar_Draw_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37094"></span>37094</td>
+<td class="instruction">LD SP,(65024)</td>
+<td class="comment-1" rowspan="1">Restore the real stack pointer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37098"></span>
+<div class="comments">
+<div class="paragraph">
+Scale the enemy's position down to fit on the radar.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37098"></span>37098</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="15">Work out the row from the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37099"></span>37099</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37100"></span>37100</td>
+<td class="instruction">ADD A,110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37102"></span>37102</td>
+<td class="instruction">AND %11111100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37104"></span>37104</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37105"></span>37105</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37106"></span>37106</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37107"></span>37107</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37108"></span>37108</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37109"></span>37109</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37110"></span>37110</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37111"></span>37111</td>
+<td class="instruction">ADD A,152</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37113"></span>37113</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37114"></span>37114</td>
+<td class="instruction">LD H,124</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37116"></span>37116</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37117"></span>37117</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Fetch the address of this row from <a href="63488.html">Table_RowAddresses</a>, and change it from the buffer to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37118"></span>37118</td>
+<td class="instruction">SUB 159</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37120"></span>37120</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37121"></span>37121</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37122"></span>37122</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37123"></span>37123</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37124"></span>37124</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="19">Fetch the column and pixel from <a href="64000.html">Table_Columns_Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37125"></span>37125</td>
+<td class="instruction">ADD A,110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37127"></span>37127</td>
+<td class="instruction">AND %11111100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37129"></span>37129</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37130"></span>37130</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37131"></span>37131</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37132"></span>37132</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37133"></span>37133</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37134"></span>37134</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37135"></span>37135</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37136"></span>37136</td>
+<td class="instruction">ADD A,108</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37138"></span>37138</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37139"></span>37139</td>
+<td class="instruction">LD H,125</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37141"></span>37141</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37142"></span>37142</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37143"></span>37143</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37144"></span>37144</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37145"></span>37145</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37146"></span>37146</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37147"></span>37147</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Merge the pixel onto the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37148"></span>37148</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37149"></span>37149</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37150"></span>37150</td>
+<td class="instruction">LD (65104),HL</td>
+<td class="comment-1" rowspan="1">Remember where it was plotted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37153"></span>37153</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Plot it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37154"></span>37154</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37016.html">37016</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37050">Map</a></td>
+<td class="next">
+Next: <a href="37155.html">37155</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/90BA.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

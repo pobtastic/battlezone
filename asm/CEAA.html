@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at CEAA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at CEAA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at CEAA" />
+<meta property="og:description" content="Battlezone: Data at CEAA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CEAA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CEAA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at CEAA",
+"name": "Battlezone: Data at CEAA",
+"description": "Battlezone: Data at CEAA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CEAA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CEAA"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CEAA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CE5E.html">CE5E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ceaa">Map</a></td>
+<td class="next">
+Next: <a href="CEEA.html">CEEA</a>
+</td>
+</tr>
+</table>
+<div class="description">CEAA: Graphics: Enemy In Range</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_EnemyInRange</td>
+<td class="address-1"><span id="ceaa"></span>CEAA</td>
+<td class="instruction">DEFW <a href="4000.html">Loading</a></td>
+<td class="comment-1" rowspan="1">Screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceac"></span>CEAC</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cead"></span>CEAD</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1">Width in columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceae"></span>CEAE</td>
+<td class="instruction">DEFB $FA,$2F,$A2,$88,$28,$83,$E2,$22,$FB,$E0</td>
+<td class="comment-1" rowspan="6"><img alt="enemy-in-range" src="../images/udgs/enemy-in-range.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb8"></span>CEB8</td>
+<td class="instruction">DEFB $83,$28,$36,$50,$2C,$82,$25,$32,$82,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cec2"></span>CEC2</td>
+<td class="instruction">DEFB $F2,$AF,$2A,$20,$2A,$83,$E8,$AA,$83,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cecc"></span>CECC</td>
+<td class="instruction">DEFB $82,$A8,$2A,$20,$2A,$82,$4F,$AA,$8A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ced6"></span>CED6</td>
+<td class="instruction">DEFB $82,$68,$22,$20,$29,$82,$28,$A6,$8A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cee0"></span>CEE0</td>
+<td class="instruction">DEFB $FA,$2F,$A2,$20,$28,$82,$28,$A2,$FB,$E0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CE5E.html">CE5E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ceaa">Map</a></td>
+<td class="next">
+Next: <a href="CEEA.html">CEEA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/52906.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

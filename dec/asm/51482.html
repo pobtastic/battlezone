@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at 51482</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at 51482. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at 51482" />
+<meta property="og:description" content="Battlezone: Data at 51482. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/51482.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/51482.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at 51482",
+"name": "Battlezone: Data at 51482",
+"description": "Battlezone: Data at 51482. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/51482.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 51482"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/51482.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51318.html">51318</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51482">Map</a></td>
+<td class="next">
+Next: <a href="51691.html">51691</a>
+</td>
+</tr>
+</table>
+<div class="description">51482: Model: Logo Lines</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The lines which make up the "QS" logo.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51482"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="logo-qs" src="../../images/scr/logo-qs.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Model_Logo_Lines</td>
+<td class="address-1"><span id="51482"></span>51482</td>
+<td class="instruction">DEFB 26</td>
+<td class="comment-1" rowspan="1">Number of lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51483"></span>51483</td>
+<td class="instruction">DEFW <a href="57032.html">Workspace_ScreenRows</a>,57034,56976,56978</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51491"></span>51491</td>
+<td class="instruction">DEFW 57034,57036,56978,56980</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51499"></span>51499</td>
+<td class="instruction">DEFW 57036,57038,56980,56982</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51507"></span>51507</td>
+<td class="instruction">DEFW 57038,57040,56982,56984</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51515"></span>51515</td>
+<td class="instruction">DEFW <a href="57032.html#57040">57040</a>,57042,56984,56986</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51523"></span>51523</td>
+<td class="instruction">DEFW 57042,57044,56986,56988</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51531"></span>51531</td>
+<td class="instruction">DEFW 57044,57032,56988,56976</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51539"></span>51539</td>
+<td class="instruction">DEFW 57046,57048,56990,56992</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51547"></span>51547</td>
+<td class="instruction">DEFW <a href="57032.html#57048">57048</a>,57050,56992,56994</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51555"></span>51555</td>
+<td class="instruction">DEFW 57050,57052,56994,56996</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51563"></span>51563</td>
+<td class="instruction">DEFW 57052,57054,56996,56998</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51571"></span>51571</td>
+<td class="instruction">DEFW 57054,57056,56998,57000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51579"></span>51579</td>
+<td class="instruction">DEFW <a href="57032.html#57056">57056</a>,57058,57000,57002</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51587"></span>51587</td>
+<td class="instruction">DEFW 57058,57046,57002,56990</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51595"></span>51595</td>
+<td class="instruction">DEFW 57060,57062,57004,57006</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51603"></span>51603</td>
+<td class="instruction">DEFW 57062,57064,57006,57008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51611"></span>51611</td>
+<td class="instruction">DEFW <a href="57032.html#57064">57064</a>,57066,57008,57010</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51619"></span>51619</td>
+<td class="instruction">DEFW 57066,57068,57010,57012</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51627"></span>51627</td>
+<td class="instruction">DEFW 57068,57070,57012,57014</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51635"></span>51635</td>
+<td class="instruction">DEFW 57070,57072,57014,57016</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51643"></span>51643</td>
+<td class="instruction">DEFW <a href="57032.html#57072">57072</a>,57074,57016,57018</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51651"></span>51651</td>
+<td class="instruction">DEFW 57074,57076,57018,57020</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51659"></span>51659</td>
+<td class="instruction">DEFW 57076,57078,57020,57022</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51667"></span>51667</td>
+<td class="instruction">DEFW 57078,57080,57022,57024</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51675"></span>51675</td>
+<td class="instruction">DEFW <a href="57032.html#57080">57080</a>,57082,57024,57026</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51683"></span>51683</td>
+<td class="instruction">DEFW 57082,57060,57026,57004</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51318.html">51318</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51482">Map</a></td>
+<td class="next">
+Next: <a href="51691.html">51691</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/C91A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

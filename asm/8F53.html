@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 8F53</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 8F53. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 8F53" />
+<meta property="og:description" content="Battlezone: Routine at 8F53. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/8F53.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/8F53.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 8F53",
+"name": "Battlezone: Routine at 8F53",
+"description": "Battlezone: Routine at 8F53. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/8F53.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8F53"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/8F53.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8E38.html">8E38</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8f53">Map</a></td>
+<td class="next">
+Next: <a href="9098.html">9098</a>
+</td>
+</tr>
+</table>
+<div class="description">8F53: Draw Landscape Behind Objects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A122.html">Play_Game_Shells</a> and <a href="ADD4.html">Destroy_Player</a>.
+</div>
+<div class="paragraph">
+Draws the landscape behind the objects, for the sections found by <a href="8E08.html">Find_Landscape_BehindObjects</a>. Objects are only outlines, so each column is drawn downwards until it meets one, to leave the inside of the object empty.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f53"></span>
+<div class="comments">
+<div class="paragraph">
+In each of these pictures, the part which has just been drawn is YELLOW.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">The first section</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-first-section" src="../images/scr/landscape-first-section.png" /></td>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">The second section</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-second-section" src="../images/scr/landscape-second-section.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects</td>
+<td class="address-2"><span id="8f53"></span>8F53</td>
+<td class="instruction">CALL <a href="8F53.html#8f61">Draw_Landscape_BehindObjects_Start</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F53.html#8f61">Draw_Landscape_BehindObjects_Start</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f56"></span>8F56</td>
+<td class="instruction">LD BC,($FE28)</td>
+<td class="comment-1" rowspan="2">Set the second section as the one to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f5a"></span>8F5A</td>
+<td class="instruction">LD ($FE30),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f5e"></span>8F5E</td>
+<td class="instruction">JP <a href="8F53.html#8f69">Draw_Landscape_BehindObjects_Section</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8F53.html#8f69">Draw_Landscape_BehindObjects_Section</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f61"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the first section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_Start</td>
+<td class="address-2"><span id="8f61"></span>8F61</td>
+<td class="instruction">LD BC,($FE2A)</td>
+<td class="comment-1" rowspan="2">Set the first section as the one to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f65"></span>8F65</td>
+<td class="instruction">LD ($FE30),BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f69"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the section at *<a href="FE30.html">ObjectSections_Current</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_Section</td>
+<td class="address-2"><span id="8f69"></span>8F69</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Keep the first column of the section in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f6a"></span>8F6A</td>
+<td class="instruction">LD ($FE00),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer at *<a href="FE00.html">Stored_StackPointer</a>, as <span class="register">SP</span> is about to be used for something else.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f6e"></span>8F6E</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="12">Point <span class="register">SP</span> at the landscape for this section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f6f"></span>8F6F</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f70"></span>8F70</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f71"></span>8F71</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f72"></span>8F72</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f73"></span>8F73</td>
+<td class="instruction">RES 0,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f75"></span>8F75</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f77"></span>8F77</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f79"></span>8F79</td>
+<td class="instruction">LD HL,($FE2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7c"></span>8F7C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7d"></span>8F7D</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7e"></span>8F7E</td>
+<td class="instruction">INC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7f"></span>8F7F</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Move the width into <span class="register">B</span>, and jump to <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a> if there's nothing to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f80"></span>8F80</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f81"></span>8F81</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f82"></span>8F82</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f83"></span>8F83</td>
+<td class="instruction">JP Z,<a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f86"></span>8F86</td>
+<td class="instruction">SET 6,L</td>
+<td class="comment-1" rowspan="1">Point <span class="register">L</span> at the first column of this section.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f88"></span>
+<div class="comments">
+<div class="paragraph">
+Work across from the left of the section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft</td>
+<td class="address-2"><span id="8f88"></span>8F88</td>
+<td class="instruction">LD H,$E7</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the top of the column in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f8a"></span>8F8A</td>
+<td class="instruction">RES 5,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f8c"></span>8F8C</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8F53.html#8ffb">Draw_Landscape_BehindObjects_SwitchSides</a> if an object already covers the top of this column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f8d"></span>8F8D</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f8e"></span>8F8E</td>
+<td class="instruction">JP NZ,<a href="8F53.html#8ffb">Draw_Landscape_BehindObjects_SwitchSides</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f91"></span>
+<div class="comments">
+<div class="paragraph">
+Copy one row at a time, and stop as soon as there's something in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f91"></span>8F91</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="33">Copy the top tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f92"></span>8F92</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f93"></span>8F93</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f94"></span>8F94</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f95"></span>8F95</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8fee">Draw_Landscape_BehindObjects_FromLeft_DiscardSeven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f97"></span>8F97</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f98"></span>8F98</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f99"></span>8F99</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9a"></span>8F9A</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8fee">Draw_Landscape_BehindObjects_FromLeft_DiscardSeven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9c"></span>8F9C</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9d"></span>8F9D</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9e"></span>8F9E</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9f"></span>8F9F</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa0"></span>8FA0</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8fef">Draw_Landscape_BehindObjects_FromLeft_DiscardSix</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa2"></span>8FA2</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa3"></span>8FA3</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa4"></span>8FA4</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa5"></span>8FA5</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8fef">Draw_Landscape_BehindObjects_FromLeft_DiscardSix</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa7"></span>8FA7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa8"></span>8FA8</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa9"></span>8FA9</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8faa"></span>8FAA</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fab"></span>8FAB</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff0">Draw_Landscape_BehindObjects_FromLeft_DiscardFive</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fad"></span>8FAD</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fae"></span>8FAE</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8faf"></span>8FAF</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb0"></span>8FB0</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff0">Draw_Landscape_BehindObjects_FromLeft_DiscardFive</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb2"></span>8FB2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb3"></span>8FB3</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb4"></span>8FB4</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb5"></span>8FB5</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb6"></span>8FB6</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff1">Draw_Landscape_BehindObjects_FromLeft_DiscardFour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb8"></span>8FB8</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb9"></span>8FB9</td>
+<td class="instruction">LD H,$E7</td>
+<td class="comment-1" rowspan="4">Move down to the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbb"></span>8FBB</td>
+<td class="instruction">SET 5,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbd"></span>8FBD</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbe"></span>8FBE</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff1">Draw_Landscape_BehindObjects_FromLeft_DiscardFour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc0"></span>8FC0</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="33">Copy the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc1"></span>8FC1</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc2"></span>8FC2</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc3"></span>8FC3</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc4"></span>8FC4</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff2">Draw_Landscape_BehindObjects_FromLeft_DiscardThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc6"></span>8FC6</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc7"></span>8FC7</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc8"></span>8FC8</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc9"></span>8FC9</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff2">Draw_Landscape_BehindObjects_FromLeft_DiscardThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcb"></span>8FCB</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcc"></span>8FCC</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcd"></span>8FCD</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fce"></span>8FCE</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcf"></span>8FCF</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff3">Draw_Landscape_BehindObjects_FromLeft_DiscardTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd1"></span>8FD1</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd2"></span>8FD2</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd3"></span>8FD3</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd4"></span>8FD4</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff3">Draw_Landscape_BehindObjects_FromLeft_DiscardTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd6"></span>8FD6</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd7"></span>8FD7</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd8"></span>8FD8</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd9"></span>8FD9</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fda"></span>8FDA</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8ff4">Draw_Landscape_BehindObjects_FromLeft_DiscardOne</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdc"></span>8FDC</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdd"></span>8FDD</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fde"></span>8FDE</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdf"></span>8FDF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe0"></span>8FE0</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8fe8">Draw_Landscape_BehindObjects_FromLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe2"></span>8FE2</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe3"></span>8FE3</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe4"></span>8FE4</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe5"></span>8FE5</td>
+<td class="instruction">JR NZ,<a href="8F53.html#8fe8">Draw_Landscape_BehindObjects_FromLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe7"></span>8FE7</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_Next</td>
+<td class="address-2"><span id="8fe8"></span>8FE8</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move on to the next column, and jump back to <a href="8F53.html#8f88">Draw_Landscape_BehindObjects_FromLeft</a> until they're all done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe9"></span>8FE9</td>
+<td class="instruction">DJNZ <a href="8F53.html#8f88">Draw_Landscape_BehindObjects_FromLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8feb"></span>
+<div class="comments">
+<div class="paragraph">
+The whole section has been drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8feb"></span>8FEB</td>
+<td class="instruction">JP <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8fee"></span>
+<div class="comments">
+<div class="paragraph">
+There was something in the way, so skip the rest of this column's landscape. Where this starts depends on how many rows were copied.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardSeven</td>
+<td class="address-2"><span id="8fee"></span>8FEE</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="7">Discard the remaining rows.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardSix</td>
+<td class="address-2"><span id="8fef"></span>8FEF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardFive</td>
+<td class="address-2"><span id="8ff0"></span>8FF0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardFour</td>
+<td class="address-2"><span id="8ff1"></span>8FF1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardThree</td>
+<td class="address-2"><span id="8ff2"></span>8FF2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardTwo</td>
+<td class="address-2"><span id="8ff3"></span>8FF3</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromLeft_DiscardOne</td>
+<td class="address-2"><span id="8ff4"></span>8FF4</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff5"></span>8FF5</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move on to the next column, and jump back to <a href="8F53.html#8f88">Draw_Landscape_BehindObjects_FromLeft</a> until they're all done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff6"></span>8FF6</td>
+<td class="instruction">DJNZ <a href="8F53.html#8f88">Draw_Landscape_BehindObjects_FromLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ff8"></span>
+<div class="comments">
+<div class="paragraph">
+The whole section has been drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff8"></span>8FF8</td>
+<td class="instruction">JP <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ffb"></span>
+<div class="comments">
+<div class="paragraph">
+An object reaches the top of the landscape. Carry on from the other end of the section, moving left until the object is reached again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_SwitchSides</td>
+<td class="address-2"><span id="8ffb"></span>8FFB</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Count this column, and jump to <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a> if it was the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ffc"></span>8FFC</td>
+<td class="instruction">JP Z,<a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fff"></span>8FFF</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="20">Point <span class="register">SP</span> at the landscape for the last column of the section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9000"></span>9000</td>
+<td class="instruction">LD BC,($FE30)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9004"></span>9004</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9005"></span>9005</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9006"></span>9006</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9007"></span>9007</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9008"></span>9008</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9009"></span>9009</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900a"></span>900A</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900b"></span>900B</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900c"></span>900C</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900d"></span>900D</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900f"></span>900F</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9011"></span>9011</td>
+<td class="instruction">RES 0,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9013"></span>9013</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9014"></span>9014</td>
+<td class="instruction">LD HL,($FE2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9017"></span>9017</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9018"></span>9018</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9019"></span>9019</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901a"></span>901A</td>
+<td class="instruction">LD ($FE2E),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901d"></span>901D</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="2">Point <span class="register">L</span> at the last column of the section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901e"></span>901E</td>
+<td class="instruction">SET 6,L</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9020"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the next column to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromRight</td>
+<td class="address-2"><span id="9020"></span>9020</td>
+<td class="instruction">LD H,$E7</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the top of the column in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9022"></span>9022</td>
+<td class="instruction">RES 5,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9024"></span>9024</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a> if the object has been reached.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9025"></span>9025</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9026"></span>9026</td>
+<td class="instruction">JP NZ,<a href="8F53.html#9093">Draw_Landscape_BehindObjects_SectionDone</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9029"></span>
+<div class="comments">
+<div class="paragraph">
+Copy one row at a time, and stop as soon as there's something in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9029"></span>9029</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="33">Copy the top tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902a"></span>902A</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902b"></span>902B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902c"></span>902C</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902d"></span>902D</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902f"></span>902F</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9030"></span>9030</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9031"></span>9031</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9032"></span>9032</td>
+<td class="instruction">JP NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9035"></span>9035</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9036"></span>9036</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9037"></span>9037</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9038"></span>9038</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9039"></span>9039</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903b"></span>903B</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903c"></span>903C</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903d"></span>903D</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903e"></span>903E</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9040"></span>9040</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9041"></span>9041</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9042"></span>9042</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9043"></span>9043</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9044"></span>9044</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9046"></span>9046</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9047"></span>9047</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9048"></span>9048</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9049"></span>9049</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904b"></span>904B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904c"></span>904C</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904d"></span>904D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904e"></span>904E</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904f"></span>904F</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9051"></span>9051</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9052"></span>9052</td>
+<td class="instruction">SET 5,L</td>
+<td class="comment-1" rowspan="4">Move down to the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9054"></span>9054</td>
+<td class="instruction">LD H,$E7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9056"></span>9056</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9057"></span>9057</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9059"></span>9059</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="33">Copy the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905a"></span>905A</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905b"></span>905B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905c"></span>905C</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905d"></span>905D</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905f"></span>905F</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9060"></span>9060</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9061"></span>9061</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9062"></span>9062</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9064"></span>9064</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9065"></span>9065</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9066"></span>9066</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9067"></span>9067</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9068"></span>9068</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906a"></span>906A</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906b"></span>906B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906c"></span>906C</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906d"></span>906D</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906f"></span>906F</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9070"></span>9070</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9071"></span>9071</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9072"></span>9072</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9073"></span>9073</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9075"></span>9075</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9076"></span>9076</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9077"></span>9077</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9078"></span>9078</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907a"></span>907A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907b"></span>907B</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907c"></span>907C</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907d"></span>907D</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907e"></span>907E</td>
+<td class="instruction">JR NZ,<a href="8F53.html#9081">Draw_Landscape_BehindObjects_FromRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9080"></span>9080</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9081"></span>
+<div class="comments">
+<div class="paragraph">
+Move back to the previous column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_FromRight_Next</td>
+<td class="address-2"><span id="9081"></span>9081</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="10">Move the landscape pointer back by 10 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9082"></span>9082</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9083"></span>9083</td>
+<td class="instruction">LD HL,($FE2E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9086"></span>9086</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9087"></span>9087</td>
+<td class="instruction">LD BC,$FFF0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908a"></span>908A</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908b"></span>908B</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908c"></span>908C</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908d"></span>908D</td>
+<td class="instruction">LD ($FE2E),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9090"></span>9090</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9091"></span>9091</td>
+<td class="instruction">DJNZ <a href="8F53.html#9020">Draw_Landscape_BehindObjects_FromRight</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="8F53.html#9020">Draw_Landscape_BehindObjects_FromRight</a> until the section is finished.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9093"></span>
+<div class="comments">
+<div class="paragraph">
+This section is done.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_BehindObjects_SectionDone</td>
+<td class="address-2"><span id="9093"></span>9093</td>
+<td class="instruction">LD SP,($FE00)</td>
+<td class="comment-1" rowspan="1">Restore the real stack pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9097"></span>9097</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8E38.html">8E38</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8f53">Map</a></td>
+<td class="next">
+Next: <a href="9098.html">9098</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/36691.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="46710.html">46710</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="46429.html">46429</a> and <a href="46710.html">46710</a>.
+Used by the routines at <a href="46429.html">Display_DemoFrame</a> and <a href="46710.html">Print_Instructions</a>.
+</div>
+<div class="paragraph">
+Prints a string using the ROM.
 </div>
 </div>
 <table class="input">
@@ -108,26 +111,26 @@ Used by the routines at <a href="46429.html">46429</a> and <a href="46710.html">
 </tr>
 <tr>
 <td class="register">HL</td>
-<td class="register-desc">Address of text</td>
+<td class="register-desc">Address of the text</td>
 </tr>
 <tr>
 <td class="register">B</td>
-<td class="register-desc">Number of characters to print</td>
+<td class="register-desc">Number of characters to print, or 0 for 256 of them</td>
 </tr>
 </table>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintCharacters</td>
+<td class="asm-label">Print_Characters</td>
 <td class="address-2"><span id="46700"></span>46700</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1">Load the character from *<span class="register">HL</span> into <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the next character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46701"></span>46701</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2">Stash the string pointer and character counter on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the message pointer and the counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -138,13 +141,13 @@ Used by the routines at <a href="46429.html">46429</a> and <a href="46710.html">
 <td class="asm-label"></td>
 <td class="address-1"><span id="46703"></span>46703</td>
 <td class="instruction">RST 16</td>
-<td class="comment-1" rowspan="1">Print the character to the screen.</td>
+<td class="comment-1" rowspan="1">Print the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46704"></span>46704</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="2">Restore the character counter and string pointer from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the counter and the message pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,13 +158,12 @@ Used by the routines at <a href="46429.html">46429</a> and <a href="46710.html">
 <td class="asm-label"></td>
 <td class="address-1"><span id="46706"></span>46706</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the string pointer by one to point to the next character.</td>
+<td class="comment-1" rowspan="2">Move on to the next character, and jump back to <a href="46700.html">Print_Characters</a> until they've all been printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46707"></span>46707</td>
-<td class="instruction">DJNZ <a href="46700.html#46700">PrintCharacters</a></td>
-<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="46700.html">PrintCharacters</a> until all characters have been printed.</td>
+<td class="instruction">DJNZ <a href="46700.html#46700">Print_Characters</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,8 +184,8 @@ Next: <a href="46710.html">46710</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../../asm/B66C.html">Switch to hexadecimal</a>.</div>

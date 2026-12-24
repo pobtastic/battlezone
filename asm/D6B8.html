@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at D6B8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at D6B8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at D6B8" />
+<meta property="og:description" content="Battlezone: Data at D6B8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/D6B8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/D6B8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at D6B8",
+"name": "Battlezone: Data at D6B8",
+"description": "Battlezone: Data at D6B8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/D6B8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D6B8"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/D6B8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D5F6.html">D5F6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6b8">Map</a></td>
+<td class="next">
+Next: <a href="D7CC.html">D7CC</a>
+</td>
+</tr>
+</table>
+<div class="description">D6B8: Model: Tank Wreckage Lines</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The lines for the four pieces of a tank, or of a super tank, after it's been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6b8"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="tank-wreckage-animation" src="../images/udgs/tank-wreckage-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Model_TankWreckage_Lines</td>
+<td class="address-1"><span id="d6b8"></span>D6B8</td>
+<td class="instruction">DEFB $22</td>
+<td class="comment-1" rowspan="1">Number of lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b9"></span>D6B9</td>
+<td class="instruction">DEFW $DEFE,$DEFC,$DEC6,$DEC4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c1"></span>D6C1</td>
+<td class="instruction">DEFW $DEFC,$DEFA,$DEC4,$DEC2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c9"></span>D6C9</td>
+<td class="instruction">DEFW $DEFA,$DEF8,$DEC2,$DEC0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d1"></span>D6D1</td>
+<td class="instruction">DEFW <a href="DEC8.html#def8">$DEF8</a>,$DEFE,$DEC0,$DEC6</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d9"></span>D6D9</td>
+<td class="instruction">DEFW $DEFE,$DEF6,$DEC6,$DEBE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e1"></span>D6E1</td>
+<td class="instruction">DEFW $DEFC,$DEF4,$DEC4,$DEBC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e9"></span>D6E9</td>
+<td class="instruction">DEFW $DEFA,$DEF2,$DEC2,$DEBA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f1"></span>D6F1</td>
+<td class="instruction">DEFW <a href="DEC8.html#def8">$DEF8</a>,$DEF0,$DEC0,$DEB8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f9"></span>D6F9</td>
+<td class="instruction">DEFW <a href="DEC8.html#def0">$DEF0</a>,$DEF2,$DEB8,$DEBA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d701"></span>D701</td>
+<td class="instruction">DEFW $DEF2,$DEF4,$DEBA,$DEBC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d709"></span>D709</td>
+<td class="instruction">DEFW $DEF4,$DEF6,$DEBC,$DEBE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d711"></span>D711</td>
+<td class="instruction">DEFW $DEF6,$DEF0,$DEBE,$DEB8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d719"></span>D719</td>
+<td class="instruction">DEFW $DEEE,$DEEC,$DEB6,$DEB4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d721"></span>D721</td>
+<td class="instruction">DEFW $DEEA,$DEEC,$DEB2,$DEB4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d729"></span>D729</td>
+<td class="instruction">DEFW $DEEE,$DEE8,$DEB6,$DEB0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d731"></span>D731</td>
+<td class="instruction">DEFW $DEEC,$DEE6,$DEB4,$DEAE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d739"></span>D739</td>
+<td class="instruction">DEFW $DEEA,$DEE4,$DEB2,$DEAC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d741"></span>D741</td>
+<td class="instruction">DEFW <a href="DEC8.html#dee8">$DEE8</a>,$DEE6,$DEB0,$DEAE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d749"></span>D749</td>
+<td class="instruction">DEFW $DEE6,$DEE4,$DEAE,$DEAC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d751"></span>D751</td>
+<td class="instruction">DEFW $DEE2,$DEE0,$DEAA,$DEA8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d759"></span>D759</td>
+<td class="instruction">DEFW <a href="DEC8.html#dee0">$DEE0</a>,$DEDE,$DEA8,$DEA6</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d761"></span>D761</td>
+<td class="instruction">DEFW $DEDC,$DEDA,$DEA4,$DEA2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d769"></span>D769</td>
+<td class="instruction">DEFW $DEDA,$DED8,$DEA2,$DEA0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d771"></span>D771</td>
+<td class="instruction">DEFW $DEE2,$DEDC,$DEAA,$DEA4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d779"></span>D779</td>
+<td class="instruction">DEFW <a href="DEC8.html#dee0">$DEE0</a>,$DEDA,$DEA8,$DEA2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d781"></span>D781</td>
+<td class="instruction">DEFW $DEDE,$DED8,$DEA6,$DEA0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d789"></span>D789</td>
+<td class="instruction">DEFW $DED6,$DED4,$DE9E,$DE9C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d791"></span>D791</td>
+<td class="instruction">DEFW $DECA,$DED0,$DE92,$DE98</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d799"></span>D799</td>
+<td class="instruction">DEFW <a href="DEC8.html#ded0">$DED0</a>,$DECE,$DE98,$DE96</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a1"></span>D7A1</td>
+<td class="instruction">DEFW $DECE,$DEC8,$DE96,$DE90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a9"></span>D7A9</td>
+<td class="instruction">DEFW $DECC,$DED2,$DE94,$DE9A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b1"></span>D7B1</td>
+<td class="instruction">DEFW $DECA,$DEC8,$DE92,$DE90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b9"></span>D7B9</td>
+<td class="instruction">DEFW <a href="DEC8.html">Workspace_ScreenRows</a>,$DECC,$DE90,$DE94</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c1"></span>D7C1</td>
+<td class="instruction">DEFW $DECA,$DED2,$DE92,$DE9A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c9"></span>D7C9</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D5F6.html">D5F6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6b8">Map</a></td>
+<td class="next">
+Next: <a href="D7CC.html">D7CC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/54968.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

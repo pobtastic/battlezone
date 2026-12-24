@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 64995</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 64995. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 64995" />
+<meta property="og:description" content="Battlezone: Routine at 64995. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/loader/64995.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/loader/64995.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 64995",
+"name": "Battlezone: Routine at 64995",
+"description": "Battlezone: Routine at 64995. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/loader/64995.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 64995"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/loader/64995.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="loader-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64854.html">64854</a>
+</td>
+<td class="up">Up: <a href="loader.html#64995">Map</a></td>
+<td class="next">
+Next: <a href="65280.html">65280</a>
+</td>
+</tr>
+</table>
+<div class="description">64995: Find Tape Edges</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="64854.html">Load_Block</a>.
+</div>
+<div class="paragraph">
+Waits for two edges on the tape, which are where the signal changes level. This is a copy of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/1507.html">LD-EDGE-2</a> from the ROM.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Timing constant</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Tape level (bit 5) and border colour (bits 0-2)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Time taken, counting up from the timing constant</td>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the edges were found, or reset if time ran out</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdges</td>
+<td class="address-2"><span id="64995"></span>64995</td>
+<td class="instruction">CALL <a href="64995.html#64999">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="64995.html#64999">Find_TapeEdge</a> for the first edge, and return if it wasn't found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64998"></span>64998</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64999"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="64854.html">Load_Block</a>.
+</div>
+<div class="paragraph">
+Wait for one edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge</td>
+<td class="address-2"><span id="64999"></span>64999</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="1">Set the delay counter to 22.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge_Delay</td>
+<td class="address-2"><span id="65001"></span>65001</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the delay counter by one, and loop until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65002"></span>65002</td>
+<td class="instruction">JR NZ,<a href="64995.html#65001">Find_TapeEdge_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65004"></span>65004</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Reset the carry flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65005"></span>
+<div class="comments">
+<div class="paragraph">
+Read the tape until its level changes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge_Sample</td>
+<td class="address-2"><span id="65005"></span>65005</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="2">Add one to the time taken, and return if time has run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65006"></span>65006</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65007"></span>65007</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="4">Read the tape input, and move it to bit 5. The ROM tests for BREAK here too.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65009"></span>65009</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65011"></span>65011</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65012"></span>65012</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65013"></span>65013</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="1">Compare it with the last level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65014"></span>65014</td>
+<td class="instruction">AND %00100000</td>
+<td class="comment-1" rowspan="1">Keep only bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65016"></span>65016</td>
+<td class="instruction">JR Z,<a href="64995.html#65005">Find_TapeEdge_Sample</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="64995.html#65005">Find_TapeEdge_Sample</a> if the level hasn't changed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65018"></span>
+<div class="comments">
+<div class="paragraph">
+Record the new level. The ROM uses this to make the border stripes too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65018"></span>65018</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Flip the tape level and the border colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65019"></span>65019</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65020"></span>65020</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65021"></span>65021</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only the border colour (bits 0-2).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65023"></span>65023</td>
+<td class="instruction">OR %00001000</td>
+<td class="comment-1" rowspan="1">Set bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65025"></span>65025</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">Do nothing, so that the border stays as it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65026"></span>65026</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65027"></span>65027</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, as an edge was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65028"></span>65028</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64854.html">64854</a>
+</td>
+<td class="up">Up: <a href="loader.html#64995">Map</a></td>
+<td class="next">
+Next: <a href="65280.html">65280</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../loader/FDE3.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

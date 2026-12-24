@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at 6300</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at 6300. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at 6300" />
+<meta property="og:description" content="Battlezone: Data at 6300. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/6300.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/6300.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at 6300",
+"name": "Battlezone: Data at 6300",
+"description": "Battlezone: Data at 6300. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/6300.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 6300"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/6300.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="4000.html">4000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6300">Map</a></td>
+<td class="next">
+Next: <a href="68FA.html">68FA</a>
+</td>
+</tr>
+</table>
+<div class="description">6300: Graphics: Radar Sweep</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The 18 frames of the radar's sweeping line, as used by <a href="90BA.html">Update_Radar</a>. Each frame starts with the angle of the sweep and the number of bytes to draw, followed by the screen address and the pixels for each of those bytes. The frames end with a zero word.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6300"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_RadarSweep</td>
+<td class="address-1"><span id="6300"></span>6300</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6301"></span>6301</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6302"></span>6302</td>
+<td class="instruction">DEFB $10,$40,$00,$80</td>
+<td class="comment-1" rowspan="19">  <img alt="radar-1" src="../images/scr/radar-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6306"></span>6306</td>
+<td class="instruction">DEFB $30,$40,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="630a"></span>630A</td>
+<td class="instruction">DEFB $50,$40,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="630e"></span>630E</td>
+<td class="instruction">DEFB $10,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6312"></span>6312</td>
+<td class="instruction">DEFB $30,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6316"></span>6316</td>
+<td class="instruction">DEFB $50,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="631a"></span>631A</td>
+<td class="instruction">DEFB $10,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="631e"></span>631E</td>
+<td class="instruction">DEFB $30,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6322"></span>6322</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6326"></span>6326</td>
+<td class="instruction">DEFB $10,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="632a"></span>632A</td>
+<td class="instruction">DEFB $30,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="632e"></span>632E</td>
+<td class="instruction">DEFB $10,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6332"></span>6332</td>
+<td class="instruction">DEFB $30,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6336"></span>6336</td>
+<td class="instruction">DEFB $10,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="633a"></span>633A</td>
+<td class="instruction">DEFB $30,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="633e"></span>633E</td>
+<td class="instruction">DEFB $10,$46,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6342"></span>6342</td>
+<td class="instruction">DEFB $30,$46,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6346"></span>6346</td>
+<td class="instruction">DEFB $10,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="634a"></span>634A</td>
+<td class="instruction">DEFB $30,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="634e"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="634e"></span>634E</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="634f"></span>634F</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6350"></span>6350</td>
+<td class="instruction">DEFB $10,$40,$00,$04</td>
+<td class="comment-1" rowspan="19">  <img alt="radar-2" src="../images/scr/radar-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6354"></span>6354</td>
+<td class="instruction">DEFB $30,$40,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6358"></span>6358</td>
+<td class="instruction">DEFB $50,$40,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="635c"></span>635C</td>
+<td class="instruction">DEFB $10,$41,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6360"></span>6360</td>
+<td class="instruction">DEFB $30,$41,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6364"></span>6364</td>
+<td class="instruction">DEFB $50,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6368"></span>6368</td>
+<td class="instruction">DEFB $10,$42,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="636c"></span>636C</td>
+<td class="instruction">DEFB $30,$42,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6370"></span>6370</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6374"></span>6374</td>
+<td class="instruction">DEFB $10,$43,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6378"></span>6378</td>
+<td class="instruction">DEFB $30,$43,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="637c"></span>637C</td>
+<td class="instruction">DEFB $10,$44,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6380"></span>6380</td>
+<td class="instruction">DEFB $30,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6384"></span>6384</td>
+<td class="instruction">DEFB $10,$45,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6388"></span>6388</td>
+<td class="instruction">DEFB $30,$45,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="638c"></span>638C</td>
+<td class="instruction">DEFB $10,$46,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6390"></span>6390</td>
+<td class="instruction">DEFB $30,$46,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6394"></span>6394</td>
+<td class="instruction">DEFB $10,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6398"></span>6398</td>
+<td class="instruction">DEFB $30,$47,$00,$40</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="639c"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="639c"></span>639C</td>
+<td class="instruction">DEFB $15</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="639d"></span>639D</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="639e"></span>639E</td>
+<td class="instruction">DEFB $30,$40,$00,$02</td>
+<td class="comment-1" rowspan="18">  <img alt="radar-3" src="../images/scr/radar-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63a2"></span>63A2</td>
+<td class="instruction">DEFB $50,$40,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63a6"></span>63A6</td>
+<td class="instruction">DEFB $11,$41,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63aa"></span>63AA</td>
+<td class="instruction">DEFB $30,$41,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63ae"></span>63AE</td>
+<td class="instruction">DEFB $50,$41,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63b2"></span>63B2</td>
+<td class="instruction">DEFB $11,$42,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63b6"></span>63B6</td>
+<td class="instruction">DEFB $30,$42,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63ba"></span>63BA</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63be"></span>63BE</td>
+<td class="instruction">DEFB $11,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63c2"></span>63C2</td>
+<td class="instruction">DEFB $30,$43,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63c6"></span>63C6</td>
+<td class="instruction">DEFB $11,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63ca"></span>63CA</td>
+<td class="instruction">DEFB $30,$44,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63ce"></span>63CE</td>
+<td class="instruction">DEFB $11,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63d2"></span>63D2</td>
+<td class="instruction">DEFB $30,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63d6"></span>63D6</td>
+<td class="instruction">DEFB $10,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63da"></span>63DA</td>
+<td class="instruction">DEFB $30,$46,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63de"></span>63DE</td>
+<td class="instruction">DEFB $10,$47,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63e2"></span>63E2</td>
+<td class="instruction">DEFB $30,$47,$00,$20</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63e6"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63e6"></span>63E6</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63e7"></span>63E7</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63e8"></span>63E8</td>
+<td class="instruction">DEFB $31,$40,$00,$20</td>
+<td class="comment-1" rowspan="17">  <img alt="radar-4" src="../images/scr/radar-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63ec"></span>63EC</td>
+<td class="instruction">DEFB $50,$40,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63f0"></span>63F0</td>
+<td class="instruction">DEFB $31,$41,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63f4"></span>63F4</td>
+<td class="instruction">DEFB $50,$41,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63f8"></span>63F8</td>
+<td class="instruction">DEFB $12,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63fc"></span>63FC</td>
+<td class="instruction">DEFB $31,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6400"></span>6400</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6404"></span>6404</td>
+<td class="instruction">DEFB $11,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6408"></span>6408</td>
+<td class="instruction">DEFB $30,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="640c"></span>640C</td>
+<td class="instruction">DEFB $11,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6410"></span>6410</td>
+<td class="instruction">DEFB $30,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6414"></span>6414</td>
+<td class="instruction">DEFB $11,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6418"></span>6418</td>
+<td class="instruction">DEFB $30,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="641c"></span>641C</td>
+<td class="instruction">DEFB $11,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6420"></span>6420</td>
+<td class="instruction">DEFB $30,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6424"></span>6424</td>
+<td class="instruction">DEFB $11,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6428"></span>6428</td>
+<td class="instruction">DEFB $30,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="642c"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="642c"></span>642C</td>
+<td class="instruction">DEFB $2B</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="642d"></span>642D</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="642e"></span>642E</td>
+<td class="instruction">DEFB $32,$40,$00,$60</td>
+<td class="comment-1" rowspan="14">  <img alt="radar-5" src="../images/scr/radar-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6432"></span>6432</td>
+<td class="instruction">DEFB $50,$40,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6436"></span>6436</td>
+<td class="instruction">DEFB $31,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="643a"></span>643A</td>
+<td class="instruction">DEFB $32,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="643e"></span>643E</td>
+<td class="instruction">DEFB $50,$41,$00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6442"></span>6442</td>
+<td class="instruction">DEFB $31,$42,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6446"></span>6446</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="644a"></span>644A</td>
+<td class="instruction">DEFB $31,$43,$00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="644e"></span>644E</td>
+<td class="instruction">DEFB $31,$44,$00,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6452"></span>6452</td>
+<td class="instruction">DEFB $31,$45,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6456"></span>6456</td>
+<td class="instruction">DEFB $12,$46,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="645a"></span>645A</td>
+<td class="instruction">DEFB $30,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="645e"></span>645E</td>
+<td class="instruction">DEFB $12,$47,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6462"></span>6462</td>
+<td class="instruction">DEFB $30,$47,$00,$06</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6466"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6466"></span>6466</td>
+<td class="instruction">DEFB $35</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6467"></span>6467</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6468"></span>6468</td>
+<td class="instruction">DEFB $50,$40,$00,$03</td>
+<td class="comment-1" rowspan="9">  <img alt="radar-6" src="../images/scr/radar-6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="646c"></span>646C</td>
+<td class="instruction">DEFB $51,$40,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6470"></span>6470</td>
+<td class="instruction">DEFB $50,$41,$00,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6474"></span>6474</td>
+<td class="instruction">DEFB $50,$42,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6478"></span>6478</td>
+<td class="instruction">DEFB $32,$44,$00,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="647c"></span>647C</td>
+<td class="instruction">DEFB $32,$45,$00,$78</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6480"></span>6480</td>
+<td class="instruction">DEFB $31,$46,$00,$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6484"></span>6484</td>
+<td class="instruction">DEFB $32,$46,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6488"></span>6488</td>
+<td class="instruction">DEFB $31,$47,$00,$38</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="648c"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="648c"></span>648C</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="648d"></span>648D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="648e"></span>648E</td>
+<td class="instruction">DEFB $50,$42,$00,$FF</td>
+<td class="comment-1" rowspan="3">  <img alt="radar-7" src="../images/scr/radar-7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6492"></span>6492</td>
+<td class="instruction">DEFB $51,$42,$00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6496"></span>6496</td>
+<td class="instruction">DEFB $52,$42,$00,$FF</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="649a"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="649a"></span>649A</td>
+<td class="instruction">DEFB $4B</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="649b"></span>649B</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="649c"></span>649C</td>
+<td class="instruction">DEFB $72,$40,$00,$03</td>
+<td class="comment-1" rowspan="9">  <img alt="radar-8" src="../images/scr/radar-8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64a0"></span>64A0</td>
+<td class="instruction">DEFB $50,$42,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64a4"></span>64A4</td>
+<td class="instruction">DEFB $50,$43,$00,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64a8"></span>64A8</td>
+<td class="instruction">DEFB $50,$44,$00,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ac"></span>64AC</td>
+<td class="instruction">DEFB $51,$44,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64b0"></span>64B0</td>
+<td class="instruction">DEFB $51,$45,$00,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64b4"></span>64B4</td>
+<td class="instruction">DEFB $51,$46,$00,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64b8"></span>64B8</td>
+<td class="instruction">DEFB $52,$46,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64bc"></span>64BC</td>
+<td class="instruction">DEFB $52,$47,$00,$3C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64c0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64c0"></span>64C0</td>
+<td class="instruction">DEFB $55</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64c1"></span>64C1</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64c2"></span>64C2</td>
+<td class="instruction">DEFB $71,$40,$00,$30</td>
+<td class="comment-1" rowspan="14">  <img alt="radar-9" src="../images/scr/radar-9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64c6"></span>64C6</td>
+<td class="instruction">DEFB $71,$41,$00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ca"></span>64CA</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ce"></span>64CE</td>
+<td class="instruction">DEFB $71,$42,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d2"></span>64D2</td>
+<td class="instruction">DEFB $50,$43,$00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d6"></span>64D6</td>
+<td class="instruction">DEFB $71,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64da"></span>64DA</td>
+<td class="instruction">DEFB $72,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64de"></span>64DE</td>
+<td class="instruction">DEFB $50,$44,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e2"></span>64E2</td>
+<td class="instruction">DEFB $72,$44,$00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e6"></span>64E6</td>
+<td class="instruction">DEFB $50,$45,$00,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ea"></span>64EA</td>
+<td class="instruction">DEFB $72,$45,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ee"></span>64EE</td>
+<td class="instruction">DEFB $50,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64f2"></span>64F2</td>
+<td class="instruction">DEFB $72,$46,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64f6"></span>64F6</td>
+<td class="instruction">DEFB $51,$47,$00,$C0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64fa"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64fa"></span>64FA</td>
+<td class="instruction">DEFB $60</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64fb"></span>64FB</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64fc"></span>64FC</td>
+<td class="instruction">DEFB $70,$40,$00,$02</td>
+<td class="comment-1" rowspan="19">  <img alt="radar-10" src="../images/scr/radar-10.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6500"></span>6500</td>
+<td class="instruction">DEFB $91,$40,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6504"></span>6504</td>
+<td class="instruction">DEFB $70,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6508"></span>6508</td>
+<td class="instruction">DEFB $91,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="650c"></span>650C</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6510"></span>6510</td>
+<td class="instruction">DEFB $71,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6514"></span>6514</td>
+<td class="instruction">DEFB $92,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6518"></span>6518</td>
+<td class="instruction">DEFB $50,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651c"></span>651C</td>
+<td class="instruction">DEFB $71,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6520"></span>6520</td>
+<td class="instruction">DEFB $92,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6524"></span>6524</td>
+<td class="instruction">DEFB $50,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6528"></span>6528</td>
+<td class="instruction">DEFB $71,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="652c"></span>652C</td>
+<td class="instruction">DEFB $92,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6530"></span>6530</td>
+<td class="instruction">DEFB $50,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6534"></span>6534</td>
+<td class="instruction">DEFB $71,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6538"></span>6538</td>
+<td class="instruction">DEFB $50,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="653c"></span>653C</td>
+<td class="instruction">DEFB $71,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6540"></span>6540</td>
+<td class="instruction">DEFB $50,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6544"></span>6544</td>
+<td class="instruction">DEFB $71,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6548"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6548"></span>6548</td>
+<td class="instruction">DEFB $6B</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6549"></span>6549</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654a"></span>654A</td>
+<td class="instruction">DEFB $70,$40,$00,$10</td>
+<td class="comment-1" rowspan="20">  <img alt="radar-11" src="../images/scr/radar-11.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654e"></span>654E</td>
+<td class="instruction">DEFB $91,$40,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6552"></span>6552</td>
+<td class="instruction">DEFB $70,$41,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6556"></span>6556</td>
+<td class="instruction">DEFB $91,$41,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="655a"></span>655A</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="655e"></span>655E</td>
+<td class="instruction">DEFB $70,$42,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6562"></span>6562</td>
+<td class="instruction">DEFB $91,$42,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6566"></span>6566</td>
+<td class="instruction">DEFB $50,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656a"></span>656A</td>
+<td class="instruction">DEFB $70,$43,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656e"></span>656E</td>
+<td class="instruction">DEFB $91,$43,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6572"></span>6572</td>
+<td class="instruction">DEFB $50,$44,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6576"></span>6576</td>
+<td class="instruction">DEFB $70,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657a"></span>657A</td>
+<td class="instruction">DEFB $91,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657e"></span>657E</td>
+<td class="instruction">DEFB $50,$45,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6582"></span>6582</td>
+<td class="instruction">DEFB $70,$45,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6586"></span>6586</td>
+<td class="instruction">DEFB $91,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="658a"></span>658A</td>
+<td class="instruction">DEFB $50,$46,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="658e"></span>658E</td>
+<td class="instruction">DEFB $70,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6592"></span>6592</td>
+<td class="instruction">DEFB $50,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6596"></span>6596</td>
+<td class="instruction">DEFB $71,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="659a"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="659a"></span>659A</td>
+<td class="instruction">DEFB $75</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="659b"></span>659B</td>
+<td class="instruction">DEFB $15</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="659c"></span>659C</td>
+<td class="instruction">DEFB $70,$40,$00,$20</td>
+<td class="comment-1" rowspan="21">  <img alt="radar-12" src="../images/scr/radar-12.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65a0"></span>65A0</td>
+<td class="instruction">DEFB $90,$40,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65a4"></span>65A4</td>
+<td class="instruction">DEFB $70,$41,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65a8"></span>65A8</td>
+<td class="instruction">DEFB $90,$41,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65ac"></span>65AC</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65b0"></span>65B0</td>
+<td class="instruction">DEFB $70,$42,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65b4"></span>65B4</td>
+<td class="instruction">DEFB $90,$42,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65b8"></span>65B8</td>
+<td class="instruction">DEFB $50,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65bc"></span>65BC</td>
+<td class="instruction">DEFB $70,$43,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65c0"></span>65C0</td>
+<td class="instruction">DEFB $90,$43,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65c4"></span>65C4</td>
+<td class="instruction">DEFB $50,$44,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65c8"></span>65C8</td>
+<td class="instruction">DEFB $70,$44,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65cc"></span>65CC</td>
+<td class="instruction">DEFB $90,$44,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65d0"></span>65D0</td>
+<td class="instruction">DEFB $50,$45,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65d4"></span>65D4</td>
+<td class="instruction">DEFB $70,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65d8"></span>65D8</td>
+<td class="instruction">DEFB $90,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65dc"></span>65DC</td>
+<td class="instruction">DEFB $50,$46,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65e0"></span>65E0</td>
+<td class="instruction">DEFB $70,$46,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65e4"></span>65E4</td>
+<td class="instruction">DEFB $90,$46,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65e8"></span>65E8</td>
+<td class="instruction">DEFB $50,$47,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65ec"></span>65EC</td>
+<td class="instruction">DEFB $70,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65f0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0D.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65f0"></span>65F0</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65f1"></span>65F1</td>
+<td class="instruction">DEFB $15</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65f2"></span>65F2</td>
+<td class="instruction">DEFB $70,$40,$00,$80</td>
+<td class="comment-1" rowspan="21">  <img alt="radar-13" src="../images/scr/radar-13.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65f6"></span>65F6</td>
+<td class="instruction">DEFB $90,$40,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65fa"></span>65FA</td>
+<td class="instruction">DEFB $70,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65fe"></span>65FE</td>
+<td class="instruction">DEFB $90,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6602"></span>6602</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6606"></span>6606</td>
+<td class="instruction">DEFB $70,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="660a"></span>660A</td>
+<td class="instruction">DEFB $90,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="660e"></span>660E</td>
+<td class="instruction">DEFB $50,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6612"></span>6612</td>
+<td class="instruction">DEFB $70,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6616"></span>6616</td>
+<td class="instruction">DEFB $90,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="661a"></span>661A</td>
+<td class="instruction">DEFB $50,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="661e"></span>661E</td>
+<td class="instruction">DEFB $70,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6622"></span>6622</td>
+<td class="instruction">DEFB $90,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6626"></span>6626</td>
+<td class="instruction">DEFB $50,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="662a"></span>662A</td>
+<td class="instruction">DEFB $70,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="662e"></span>662E</td>
+<td class="instruction">DEFB $90,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6632"></span>6632</td>
+<td class="instruction">DEFB $50,$46,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6636"></span>6636</td>
+<td class="instruction">DEFB $70,$46,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="663a"></span>663A</td>
+<td class="instruction">DEFB $90,$46,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="663e"></span>663E</td>
+<td class="instruction">DEFB $50,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6642"></span>6642</td>
+<td class="instruction">DEFB $70,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6646"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6646"></span>6646</td>
+<td class="instruction">DEFB $8B</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6647"></span>6647</td>
+<td class="instruction">DEFB $15</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6648"></span>6648</td>
+<td class="instruction">DEFB $6F,$40,$00,$02</td>
+<td class="comment-1" rowspan="21">  <img alt="radar-14" src="../images/scr/radar-14.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="664c"></span>664C</td>
+<td class="instruction">DEFB $8F,$40,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6650"></span>6650</td>
+<td class="instruction">DEFB $6F,$41,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6654"></span>6654</td>
+<td class="instruction">DEFB $8F,$41,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6658"></span>6658</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="665c"></span>665C</td>
+<td class="instruction">DEFB $6F,$42,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6660"></span>6660</td>
+<td class="instruction">DEFB $8F,$42,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6664"></span>6664</td>
+<td class="instruction">DEFB $50,$43,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6668"></span>6668</td>
+<td class="instruction">DEFB $6F,$43,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="666c"></span>666C</td>
+<td class="instruction">DEFB $8F,$43,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6670"></span>6670</td>
+<td class="instruction">DEFB $4F,$44,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6674"></span>6674</td>
+<td class="instruction">DEFB $6F,$44,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6678"></span>6678</td>
+<td class="instruction">DEFB $8F,$44,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="667c"></span>667C</td>
+<td class="instruction">DEFB $4F,$45,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6680"></span>6680</td>
+<td class="instruction">DEFB $6F,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6684"></span>6684</td>
+<td class="instruction">DEFB $8F,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6688"></span>6688</td>
+<td class="instruction">DEFB $4F,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="668c"></span>668C</td>
+<td class="instruction">DEFB $6F,$46,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6690"></span>6690</td>
+<td class="instruction">DEFB $8F,$46,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6694"></span>6694</td>
+<td class="instruction">DEFB $4F,$47,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6698"></span>6698</td>
+<td class="instruction">DEFB $6F,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="669c"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="669c"></span>669C</td>
+<td class="instruction">DEFB $95</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="669d"></span>669D</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="669e"></span>669E</td>
+<td class="instruction">DEFB $6F,$40,$00,$04</td>
+<td class="comment-1" rowspan="20">  <img alt="radar-15" src="../images/scr/radar-15.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66a2"></span>66A2</td>
+<td class="instruction">DEFB $8F,$40,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66a6"></span>66A6</td>
+<td class="instruction">DEFB $6F,$41,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66aa"></span>66AA</td>
+<td class="instruction">DEFB $8E,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ae"></span>66AE</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66b2"></span>66B2</td>
+<td class="instruction">DEFB $6F,$42,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66b6"></span>66B6</td>
+<td class="instruction">DEFB $8E,$42,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ba"></span>66BA</td>
+<td class="instruction">DEFB $4F,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66be"></span>66BE</td>
+<td class="instruction">DEFB $6F,$43,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66c2"></span>66C2</td>
+<td class="instruction">DEFB $8E,$43,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66c6"></span>66C6</td>
+<td class="instruction">DEFB $4F,$44,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ca"></span>66CA</td>
+<td class="instruction">DEFB $6F,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ce"></span>66CE</td>
+<td class="instruction">DEFB $8E,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66d2"></span>66D2</td>
+<td class="instruction">DEFB $4F,$45,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66d6"></span>66D6</td>
+<td class="instruction">DEFB $6F,$45,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66da"></span>66DA</td>
+<td class="instruction">DEFB $8E,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66de"></span>66DE</td>
+<td class="instruction">DEFB $4F,$46,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66e2"></span>66E2</td>
+<td class="instruction">DEFB $6F,$46,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66e6"></span>66E6</td>
+<td class="instruction">DEFB $4F,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ea"></span>66EA</td>
+<td class="instruction">DEFB $6F,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="66ee"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ee"></span>66EE</td>
+<td class="instruction">DEFB $A0</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66ef"></span>66EF</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66f0"></span>66F0</td>
+<td class="instruction">DEFB $6F,$40,$00,$20</td>
+<td class="comment-1" rowspan="19">  <img alt="radar-16" src="../images/scr/radar-16.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66f4"></span>66F4</td>
+<td class="instruction">DEFB $8E,$40,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66f8"></span>66F8</td>
+<td class="instruction">DEFB $6F,$41,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66fc"></span>66FC</td>
+<td class="instruction">DEFB $8E,$41,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6700"></span>6700</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6704"></span>6704</td>
+<td class="instruction">DEFB $6F,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6708"></span>6708</td>
+<td class="instruction">DEFB $8E,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="670c"></span>670C</td>
+<td class="instruction">DEFB $4F,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6710"></span>6710</td>
+<td class="instruction">DEFB $6E,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6714"></span>6714</td>
+<td class="instruction">DEFB $8D,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6718"></span>6718</td>
+<td class="instruction">DEFB $4F,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="671c"></span>671C</td>
+<td class="instruction">DEFB $6E,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6720"></span>6720</td>
+<td class="instruction">DEFB $8D,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6724"></span>6724</td>
+<td class="instruction">DEFB $4F,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6728"></span>6728</td>
+<td class="instruction">DEFB $6E,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="672c"></span>672C</td>
+<td class="instruction">DEFB $4F,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6730"></span>6730</td>
+<td class="instruction">DEFB $6E,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6734"></span>6734</td>
+<td class="instruction">DEFB $4F,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6738"></span>6738</td>
+<td class="instruction">DEFB $6E,$47,$00,$10</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="673c"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="673c"></span>673C</td>
+<td class="instruction">DEFB $AB</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="673d"></span>673D</td>
+<td class="instruction">DEFB $0F</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="673e"></span>673E</td>
+<td class="instruction">DEFB $6E,$40,$00,$02</td>
+<td class="comment-1" rowspan="15">  <img alt="radar-17" src="../images/scr/radar-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6742"></span>6742</td>
+<td class="instruction">DEFB $6E,$41,$00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6746"></span>6746</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="674a"></span>674A</td>
+<td class="instruction">DEFB $6E,$42,$00,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="674e"></span>674E</td>
+<td class="instruction">DEFB $4F,$43,$00,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6752"></span>6752</td>
+<td class="instruction">DEFB $6E,$43,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6756"></span>6756</td>
+<td class="instruction">DEFB $4F,$44,$00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="675a"></span>675A</td>
+<td class="instruction">DEFB $6D,$44,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="675e"></span>675E</td>
+<td class="instruction">DEFB $4F,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6762"></span>6762</td>
+<td class="instruction">DEFB $6D,$45,$00,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6766"></span>6766</td>
+<td class="instruction">DEFB $4F,$46,$00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="676a"></span>676A</td>
+<td class="instruction">DEFB $6D,$46,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="676e"></span>676E</td>
+<td class="instruction">DEFB $4E,$47,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6772"></span>6772</td>
+<td class="instruction">DEFB $4F,$47,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6776"></span>6776</td>
+<td class="instruction">DEFB $6D,$47,$00,$20</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="677a"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 12.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="677a"></span>677A</td>
+<td class="instruction">DEFB $B5</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="677b"></span>677B</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="677c"></span>677C</td>
+<td class="instruction">DEFB $6D,$40,$00,$60</td>
+<td class="comment-1" rowspan="10">  <img alt="radar-18" src="../images/scr/radar-18.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6780"></span>6780</td>
+<td class="instruction">DEFB $4F,$42,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6784"></span>6784</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6788"></span>6788</td>
+<td class="instruction">DEFB $4F,$43,$00,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="678c"></span>678C</td>
+<td class="instruction">DEFB $4E,$44,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6790"></span>6790</td>
+<td class="instruction">DEFB $4F,$44,$00,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6794"></span>6794</td>
+<td class="instruction">DEFB $4E,$45,$00,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6798"></span>6798</td>
+<td class="instruction">DEFB $4D,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="679c"></span>679C</td>
+<td class="instruction">DEFB $4E,$46,$00,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67a0"></span>67A0</td>
+<td class="instruction">DEFB $4D,$47,$00,$1E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="67a4"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 13.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67a4"></span>67A4</td>
+<td class="instruction">DEFB $C0</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67a5"></span>67A5</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67a6"></span>67A6</td>
+<td class="instruction">DEFB $4D,$42,$00,$FF</td>
+<td class="comment-1" rowspan="4">  <img alt="radar-19" src="../images/scr/radar-19.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67aa"></span>67AA</td>
+<td class="instruction">DEFB $4E,$42,$00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67ae"></span>67AE</td>
+<td class="instruction">DEFB $4F,$42,$00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67b2"></span>67B2</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="67b6"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 14.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67b6"></span>67B6</td>
+<td class="instruction">DEFB $CB</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67b7"></span>67B7</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67b8"></span>67B8</td>
+<td class="instruction">DEFB $4E,$40,$00,$01</td>
+<td class="comment-1" rowspan="10">  <img alt="radar-20" src="../images/scr/radar-20.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67bc"></span>67BC</td>
+<td class="instruction">DEFB $4F,$40,$00,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67c0"></span>67C0</td>
+<td class="instruction">DEFB $4F,$41,$00,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67c4"></span>67C4</td>
+<td class="instruction">DEFB $4F,$42,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67c8"></span>67C8</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67cc"></span>67CC</td>
+<td class="instruction">DEFB $2D,$44,$00,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67d0"></span>67D0</td>
+<td class="instruction">DEFB $2D,$45,$00,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67d4"></span>67D4</td>
+<td class="instruction">DEFB $2D,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67d8"></span>67D8</td>
+<td class="instruction">DEFB $2E,$46,$00,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67dc"></span>67DC</td>
+<td class="instruction">DEFB $2E,$47,$00,$1E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="67e0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 15.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67e0"></span>67E0</td>
+<td class="instruction">DEFB $D5</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67e1"></span>67E1</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67e2"></span>67E2</td>
+<td class="instruction">DEFB $2D,$40,$00,$06</td>
+<td class="comment-1" rowspan="14">  <img alt="radar-21" src="../images/scr/radar-21.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67e6"></span>67E6</td>
+<td class="instruction">DEFB $4F,$40,$00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67ea"></span>67EA</td>
+<td class="instruction">DEFB $2D,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67ee"></span>67EE</td>
+<td class="instruction">DEFB $2E,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67f2"></span>67F2</td>
+<td class="instruction">DEFB $4F,$41,$00,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67f6"></span>67F6</td>
+<td class="instruction">DEFB $2E,$42,$00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67fa"></span>67FA</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="67fe"></span>67FE</td>
+<td class="instruction">DEFB $2E,$43,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6802"></span>6802</td>
+<td class="instruction">DEFB $2E,$44,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6806"></span>6806</td>
+<td class="instruction">DEFB $2E,$45,$00,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="680a"></span>680A</td>
+<td class="instruction">DEFB $0D,$46,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="680e"></span>680E</td>
+<td class="instruction">DEFB $2F,$46,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6812"></span>6812</td>
+<td class="instruction">DEFB $0D,$47,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6816"></span>6816</td>
+<td class="instruction">DEFB $2F,$47,$00,$30</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="681a"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 16.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="681a"></span>681A</td>
+<td class="instruction">DEFB $E0</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="681b"></span>681B</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="681c"></span>681C</td>
+<td class="instruction">DEFB $2E,$40,$00,$02</td>
+<td class="comment-1" rowspan="17">  <img alt="radar-22" src="../images/scr/radar-22.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6820"></span>6820</td>
+<td class="instruction">DEFB $4F,$40,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6824"></span>6824</td>
+<td class="instruction">DEFB $2E,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6828"></span>6828</td>
+<td class="instruction">DEFB $4F,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="682c"></span>682C</td>
+<td class="instruction">DEFB $0E,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6830"></span>6830</td>
+<td class="instruction">DEFB $2F,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6834"></span>6834</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6838"></span>6838</td>
+<td class="instruction">DEFB $0E,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="683c"></span>683C</td>
+<td class="instruction">DEFB $2F,$43,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6840"></span>6840</td>
+<td class="instruction">DEFB $0E,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6844"></span>6844</td>
+<td class="instruction">DEFB $2F,$44,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6848"></span>6848</td>
+<td class="instruction">DEFB $0E,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="684c"></span>684C</td>
+<td class="instruction">DEFB $2F,$45,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6850"></span>6850</td>
+<td class="instruction">DEFB $0E,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6854"></span>6854</td>
+<td class="instruction">DEFB $2F,$46,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6858"></span>6858</td>
+<td class="instruction">DEFB $0E,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="685c"></span>685C</td>
+<td class="instruction">DEFB $2F,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6860"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 17.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6860"></span>6860</td>
+<td class="instruction">DEFB $EB</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6861"></span>6861</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6862"></span>6862</td>
+<td class="instruction">DEFB $2F,$40,$00,$20</td>
+<td class="comment-1" rowspan="18">  <img alt="radar-23" src="../images/scr/radar-23.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6866"></span>6866</td>
+<td class="instruction">DEFB $4F,$40,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="686a"></span>686A</td>
+<td class="instruction">DEFB $0E,$41,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="686e"></span>686E</td>
+<td class="instruction">DEFB $2F,$41,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6872"></span>6872</td>
+<td class="instruction">DEFB $4F,$41,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6876"></span>6876</td>
+<td class="instruction">DEFB $0E,$42,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="687a"></span>687A</td>
+<td class="instruction">DEFB $2F,$42,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="687e"></span>687E</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6882"></span>6882</td>
+<td class="instruction">DEFB $0E,$43,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6886"></span>6886</td>
+<td class="instruction">DEFB $2F,$43,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="688a"></span>688A</td>
+<td class="instruction">DEFB $0F,$44,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="688e"></span>688E</td>
+<td class="instruction">DEFB $2F,$44,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6892"></span>6892</td>
+<td class="instruction">DEFB $0F,$45,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6896"></span>6896</td>
+<td class="instruction">DEFB $2F,$45,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="689a"></span>689A</td>
+<td class="instruction">DEFB $0F,$46,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="689e"></span>689E</td>
+<td class="instruction">DEFB $2F,$46,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68a2"></span>68A2</td>
+<td class="instruction">DEFB $0F,$47,$00,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68a6"></span>68A6</td>
+<td class="instruction">DEFB $2F,$47,$00,$02</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="68aa"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 18.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68aa"></span>68AA</td>
+<td class="instruction">DEFB $F5</td>
+<td class="comment-1" rowspan="1">Angle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ab"></span>68AB</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">Number of bytes to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ac"></span>68AC</td>
+<td class="instruction">DEFB $0F,$40,$00,$10</td>
+<td class="comment-1" rowspan="19">  <img alt="radar-24" src="../images/scr/radar-24.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b0"></span>68B0</td>
+<td class="instruction">DEFB $2F,$40,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b4"></span>68B4</td>
+<td class="instruction">DEFB $4F,$40,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b8"></span>68B8</td>
+<td class="instruction">DEFB $0F,$41,$00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68bc"></span>68BC</td>
+<td class="instruction">DEFB $2F,$41,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68c0"></span>68C0</td>
+<td class="instruction">DEFB $50,$41,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68c4"></span>68C4</td>
+<td class="instruction">DEFB $0F,$42,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68c8"></span>68C8</td>
+<td class="instruction">DEFB $2F,$42,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68cc"></span>68CC</td>
+<td class="instruction">DEFB $50,$42,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68d0"></span>68D0</td>
+<td class="instruction">DEFB $0F,$43,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68d4"></span>68D4</td>
+<td class="instruction">DEFB $2F,$43,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68d8"></span>68D8</td>
+<td class="instruction">DEFB $0F,$44,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68dc"></span>68DC</td>
+<td class="instruction">DEFB $2F,$44,$00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e0"></span>68E0</td>
+<td class="instruction">DEFB $0F,$45,$00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e4"></span>68E4</td>
+<td class="instruction">DEFB $2F,$45,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e8"></span>68E8</td>
+<td class="instruction">DEFB $0F,$46,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ec"></span>68EC</td>
+<td class="instruction">DEFB $2F,$46,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68f0"></span>68F0</td>
+<td class="instruction">DEFB $0F,$47,$00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68f4"></span>68F4</td>
+<td class="instruction">DEFB $2F,$47,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68f8"></span>68F8</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="radar-animation" src="../images/udgs/radar-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="4000.html">4000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6300">Map</a></td>
+<td class="next">
+Next: <a href="68FA.html">68FA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/25344.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

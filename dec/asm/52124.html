@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Text at 52124</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Text at 52124. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Text at 52124" />
+<meta property="og:description" content="Battlezone: Text at 52124. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/52124.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/52124.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Text at 52124",
+"name": "Battlezone: Text at 52124",
+"description": "Battlezone: Text at 52124. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/52124.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at 52124"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/52124.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51900.html">51900</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52124">Map</a></td>
+<td class="next">
+Next: <a href="52303.html">52303</a>
+</td>
+</tr>
+</table>
+<div class="description">52124: Messaging: Congratulations</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Printed one letter at a time when the player gets onto the high score table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Congratulations</td>
+<td class="address-1"><span id="52124"></span>52124</td>
+<td class="instruction">DEFB 22,1,8</td>
+<td class="comment-1" rowspan="1">PRINT AT (1, 8).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52127"></span>52127</td>
+<td class="instruction">DEFB 16,4</td>
+<td class="comment-1" rowspan="1">INK: GREEN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52129"></span>52129</td>
+<td class="instruction">DEFB 19,1</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52131"></span>52131</td>
+<td class="instruction">DEFB 17,0</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52133"></span>52133</td>
+<td class="instruction">DEFM "CONGRATULATIONS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-1" src="../../images/font/congratulations-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52148"></span>52148</td>
+<td class="instruction">DEFB 22,3,1</td>
+<td class="comment-1" rowspan="1">PRINT AT (3, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52151"></span>52151</td>
+<td class="instruction">DEFM "YOU[HAVE[REACHED[ONE[OF[TODAYS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-2" src="../../images/font/congratulations-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52181"></span>52181</td>
+<td class="instruction">DEFB 22,5,1</td>
+<td class="comment-1" rowspan="1">PRINT AT (5, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52184"></span>52184</td>
+<td class="instruction">DEFM "HIGHEST[SCORES"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-3" src="../../images/font/congratulations-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52198"></span>52198</td>
+<td class="instruction">DEFB 22,7,1</td>
+<td class="comment-1" rowspan="1">PRINT AT (7, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52201"></span>52201</td>
+<td class="instruction">DEFM "PLEASE[ENTER[YOUR[INITIALS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-4" src="../../images/font/congratulations-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52227"></span>52227</td>
+<td class="instruction">DEFB 22,9,1</td>
+<td class="comment-1" rowspan="1">PRINT AT (9, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52230"></span>52230</td>
+<td class="instruction">DEFM "USING[FORWARD[AND[BACKWARDS"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-5" src="../../images/font/congratulations-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52257"></span>52257</td>
+<td class="instruction">DEFB 22,11,1</td>
+<td class="comment-1" rowspan="1">PRINT AT (11, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52260"></span>52260</td>
+<td class="instruction">DEFM "TO[SELECT[CORRECT[LETTER[[THEN"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-6" src="../../images/font/congratulations-6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52290"></span>52290</td>
+<td class="instruction">DEFB 22,13,1</td>
+<td class="comment-1" rowspan="1">PRINT AT (13, 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52293"></span>52293</td>
+<td class="instruction">DEFM "PRESS[FIRE"</td>
+<td class="comment-1" rowspan="1"><img alt="congratulations-7" src="../../images/font/congratulations-7.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51900.html">51900</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52124">Map</a></td>
+<td class="next">
+Next: <a href="52303.html">52303</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/CB9C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

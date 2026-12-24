@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at CD80</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at CD80. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at CD80" />
+<meta property="og:description" content="Battlezone: Data at CD80. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CD80.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/CD80.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at CD80",
+"name": "Battlezone: Data at CD80",
+"description": "Battlezone: Data at CD80. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CD80.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CD80"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/CD80.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CD58.html">CD58</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cd80">Map</a></td>
+<td class="next">
+Next: <a href="CDE8.html">CDE8</a>
+</td>
+</tr>
+</table>
+<div class="description">CD80: Graphics: Digits</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The digits for the score. The last three are the two halves of a tank, and a space.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Digits</td>
+<td class="address-1"><span id="cd80"></span>CD80</td>
+<td class="instruction">DEFB $38,$44,$44,$44,$44,$44,$38,$00</td>
+<td class="comment-1" rowspan="1">00: <img alt="udg52608_56x4" src="../images/udgs/udg52608_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd88"></span>CD88</td>
+<td class="instruction">DEFB $10,$30,$10,$10,$10,$10,$38,$00</td>
+<td class="comment-1" rowspan="1">01: <img alt="udg52616_56x4" src="../images/udgs/udg52616_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd90"></span>CD90</td>
+<td class="instruction">DEFB $38,$44,$04,$08,$10,$20,$7C,$00</td>
+<td class="comment-1" rowspan="1">02: <img alt="udg52624_56x4" src="../images/udgs/udg52624_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd98"></span>CD98</td>
+<td class="instruction">DEFB $7C,$04,$08,$10,$0C,$04,$78,$00</td>
+<td class="comment-1" rowspan="1">03: <img alt="udg52632_56x4" src="../images/udgs/udg52632_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda0"></span>CDA0</td>
+<td class="instruction">DEFB $48,$48,$48,$7C,$08,$08,$08,$00</td>
+<td class="comment-1" rowspan="1">04: <img alt="udg52640_56x4" src="../images/udgs/udg52640_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda8"></span>CDA8</td>
+<td class="instruction">DEFB $7C,$40,$40,$38,$04,$44,$38,$00</td>
+<td class="comment-1" rowspan="1">05: <img alt="udg52648_56x4" src="../images/udgs/udg52648_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb0"></span>CDB0</td>
+<td class="instruction">DEFB $38,$44,$40,$78,$44,$44,$38,$00</td>
+<td class="comment-1" rowspan="1">06: <img alt="udg52656_56x4" src="../images/udgs/udg52656_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb8"></span>CDB8</td>
+<td class="instruction">DEFB $7C,$04,$08,$10,$10,$20,$20,$00</td>
+<td class="comment-1" rowspan="1">07: <img alt="udg52664_56x4" src="../images/udgs/udg52664_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc0"></span>CDC0</td>
+<td class="instruction">DEFB $38,$44,$44,$38,$44,$44,$38,$00</td>
+<td class="comment-1" rowspan="1">08: <img alt="udg52672_56x4" src="../images/udgs/udg52672_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc8"></span>CDC8</td>
+<td class="instruction">DEFB $38,$44,$44,$3C,$04,$08,$70,$00</td>
+<td class="comment-1" rowspan="1">09: <img alt="udg52680_56x4" src="../images/udgs/udg52680_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd0"></span>CDD0</td>
+<td class="instruction">DEFB $00,$1F,$03,$1F,$3F,$1F,$00,$00</td>
+<td class="comment-1" rowspan="1">0A: <img alt="udg52688_56x4" src="../images/udgs/udg52688_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd8"></span>CDD8</td>
+<td class="instruction">DEFB $F8,$FC,$FC,$FE,$FF,$FE,$00,$00</td>
+<td class="comment-1" rowspan="1">0B: <img alt="udg52696_56x4" src="../images/udgs/udg52696_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde0"></span>CDE0</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">0C: <img alt="udg52704_56x4" src="../images/udgs/udg52704_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CD58.html">CD58</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cd80">Map</a></td>
+<td class="next">
+Next: <a href="CDE8.html">CDE8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/52608.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

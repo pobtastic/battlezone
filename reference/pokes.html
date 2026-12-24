@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Pokes">
 <table class="header">
@@ -84,38 +84,209 @@
 </table>
 <ul class="contents">
 <li><a href="#infinite_lives">Infinite Lives</a></li>
+<li><a href="#immunity">Immunity</a></li>
+<li><a href="#no_missiles">No Missiles</a></li>
 </ul>
 <div><span id="infinite_lives"></span></div>
 <div class="box box-1">
 <div class="box-title">Infinite Lives</div>
 <div class="paragraph">
-<div>
-<code>POKE <a href="../asm/AD3E.html#ae61">AE61</a>,00</code>
-</div>
+<code>
+<div>POKE <a href="../asm/ADD4.html#ae61">AE61</a>,00</div>
+</code>
 </div>
 <div class="paragraph">
-Removes the instruction which would otherwise decrease <a href="../asm/FEE4.html">Lives</a>.
+Removes the <code>DEC <span class="register">A</span></code> which would otherwise decrease <a href="../asm/FEE4.html">Lives</a> each
+time the player is hit. This is part of <a href="../asm/ADD4.html">Destroy_Player</a>, just after the view has
+finished cracking:
+</div>
+<div class="paragraph">
 <table>
 <tbody>
 <tr>
-<td class="address-1"><a href="../asm/AD3E.html#ae5e">AE5E</a></td>
+<td class="address-1"><a href="../asm/ADD4.html#ae5e">AE5E</a></td>
 <td class="instruction">LD <span class="register">A</span>,(<a href="../asm/FEE4.html">FEE4</a>)</td>
+<td class="comment-2" rowspan="3">Take one tank away.</td>
 </tr>
 <tr>
-<td class="address-1"><a href="../asm/AD3E.html#ae61">AE61</a></td>
+<td class="address-1"><a href="../asm/ADD4.html#ae61">AE61</a></td>
 <td class="instruction">DEC <span class="register">A</span></td>
 </tr>
 <tr>
-<td class="address-1"><a href="../asm/AD3E.html#ae62">AE62</a></td>
+<td class="address-1"><a href="../asm/ADD4.html#ae62">AE62</a></td>
 <td class="instruction">LD (<a href="../asm/FEE4.html">FEE4</a>),<span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/ADD4.html#ae65">AE65</a></td>
+<td class="instruction">JP Z,<a href="../asm/ADD4.html#ae90">AE90</a></td>
+<td class="comment-2">Jump to <a href="../asm/ADD4.html#ae90">Game_Over</a> if there aren't any left.</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/ADD4.html#ae61">AE61</a></td>
+<td class="instruction">NOP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+The same number is now written straight back. The <code>JP Z</code> was relying
+on the <code>DEC <span class="register">A</span></code> to set the zero flag, so it now sees whatever
+<a href="../asm/90BA.html">Update_Radar</a> left behind instead. The last thing that does to the flags is merge the
+enemy's pixel onto the radar, which is never zero, so the game is never over.
+</div>
+<div class="paragraph">
+The spare tanks stay in the panel too. The code after this works out which one
+to remove from the number of tanks, and as that hasn't gone down, it blanks the
+space after the last one.
+</div>
+</div>
+<div><span id="immunity"></span></div>
+<div class="box box-2">
+<div class="box-title">Immunity</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/977E.html#a007">A007</a>,3A</div>
+<div>POKE <a href="../asm/A122.html#a2bf">A2BF</a>,3A</div>
+</code>
+</div>
+<div class="paragraph">
+Nothing can destroy the player. There are only two places which jump to
+<a href="../asm/ADD4.html">Destroy_Player</a>, one for a missile and one for the enemy's shell:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/977E.html#a007">A007</a></td>
+<td class="instruction">JP C,<a href="../asm/ADD4.html">ADD4</a></td>
+<td class="comment-2">Jump to <a href="../asm/ADD4.html">Destroy_Player</a> if the missile has hit the player.</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/A122.html#a2bf">A2BF</a></td>
+<td class="instruction">JP C,<a href="../asm/ADD4.html">ADD4</a></td>
+<td class="comment-2">Jump to <a href="../asm/ADD4.html">Destroy_Player</a> if the shell has hit the player.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/977E.html#a007">A007</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/ADD4.html">ADD4</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/A122.html#a2bf">A2BF</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/ADD4.html">ADD4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+This turns each jump into an instruction which loads <span class="register">A</span> instead. The value
+isn't used, as <span class="register">A</span> is always overwritten before it's needed again.
+</div>
+<div class="paragraph">
+Everything else carries on as normal. A missile goes straight past the player
+and disappears into the distance, and then the next enemy arrives. A shell keeps
+going until the end of its flight.
+</div>
+</div>
+<div><span id="no_missiles"></span></div>
+<div class="box box-1">
+<div class="box-title">No Missiles</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/956A.html#96c0">96C0</a>,3A</div>
+<div>POKE <a href="../asm/956A.html#96cb">96CB</a>,3A</div>
+<div>POKE <a href="../asm/956A.html#96e0">96E0</a>,3A</div>
+<div>POKE <a href="../asm/977E.html#97a1">97A1</a>,3A</div>
+</code>
+</div>
+<div class="paragraph">
+Missiles are never sent. These are all of the jumps to <a href="../asm/956A.html#972e">Create_Missile</a>. The first three
+are where <a href="../asm/956A.html#9644">Create_Enemy</a> picks the next enemy, and the last is in <a href="../asm/977E.html">Play_Game</a>:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/956A.html#96c0">96C0</a></td>
+<td class="instruction">JP NC,<a href="../asm/956A.html#972e">972E</a></td>
+<td class="comment-2">Send another missile.</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/956A.html#96cb">96CB</a></td>
+<td class="instruction">JP C,<a href="../asm/956A.html#972e">972E</a></td>
+<td class="comment-2">Send a missile after a tank.</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/956A.html#96e0">96E0</a></td>
+<td class="instruction">JP C,<a href="../asm/956A.html#972e">972E</a></td>
+<td class="comment-2">Send a missile to a good player.</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/977E.html#97a1">97A1</a></td>
+<td class="instruction">JP <a href="../asm/956A.html#972e">972E</a></td>
+<td class="comment-2">Send a missile if the player is too slow.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/956A.html#96c0">96C0</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/956A.html#972e">972E</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/956A.html#96cb">96CB</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/956A.html#972e">972E</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/956A.html#96e0">96E0</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/956A.html#972e">972E</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/977E.html#97a1">97A1</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/956A.html#972e">972E</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+As with <a href="pokes.html#immunity">Immunity</a>, each jump becomes an instruction
+which loads <span class="register">A</span> with a value which isn't used.
+</div>
+<div class="paragraph">
+The first three now carry on to the code straight after them, which picks an
+ordinary tank. Super tanks still appear as often as before.
+</div>
+<div class="paragraph">
+The last one is for when the player takes too long to find an enemy. Without the
+missile the same enemy just carries on, so there's no longer a time limit.
+</div>
 </div>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/reference/pokes.html">Switch to decimal</a>.</div>

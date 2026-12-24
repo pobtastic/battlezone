@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="94EC.html">94EC</a>
+Prev: <a href="954C.html">954C</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#956a">Map</a></td>
 <td class="next">
@@ -93,1253 +93,1553 @@ Next: <a href="977E.html">977E</a>
 </td>
 </tr>
 </table>
-<div class="description">956A: Routine at 956A</div>
+<div class="description">956A: Initialise New Game</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="AD3E.html">AD3E</a> and <a href="B2F5.html">B2F5</a>.
+Used by the routines at <a href="ADD4.html">Destroy_Player</a> and <a href="B2F5.html">Display_GameTitle</a>.
+</div>
+<div class="paragraph">
+Clears all of the game's variables, puts the obstacles in place, and draws the panel at the top of the screen.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="956a"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the variables which have to start at zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_NewGame</td>
 <td class="address-2"><span id="956a"></span>956A</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="11">Write 0000 to: <ul class="">
+<li>*<a href="FE6A.html">Active_Objects</a></li>
+<li>*<a href="FE6C.html">Active_Explosions</a></li>
+<li>*<a href="FE76.html">Score</a></li>
+<li>*<a href="FE78.html">Missile_Count</a></li>
+<li>*<a href="FE72.html">Enemy_Count</a></li>
+<li>*<a href="FE7A.html">Missile_Delay</a></li>
+<li>*<a href="FE68.html">Tank_MoveTime</a></li>
+<li>*<a href="FE54.html">Fire_Pressed</a></li>
+<li>*<a href="FE50.html">Radar_BlipAddress</a></li>
+<li>*<a href="FE6E.html">Visible_Objects</a></li>
+</ul></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="956d"></span>956D</td>
 <td class="instruction">LD ($FE6A),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9570"></span>9570</td>
 <td class="instruction">LD ($FE6C),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9573"></span>9573</td>
 <td class="instruction">LD ($FE76),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9576"></span>9576</td>
 <td class="instruction">LD ($FE78),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9579"></span>9579</td>
 <td class="instruction">LD ($FE72),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="957c"></span>957C</td>
 <td class="instruction">LD ($FE7A),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="957f"></span>957F</td>
 <td class="instruction">LD ($FE68),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9582"></span>9582</td>
 <td class="instruction">LD ($FE54),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9585"></span>9585</td>
 <td class="instruction">LD ($FE50),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9588"></span>9588</td>
 <td class="instruction">LD ($FE6E),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="958b"></span>958B</td>
 <td class="instruction">LD HL,$0003</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Start with 03 tanks.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="958e"></span>958E</td>
 <td class="instruction">LD ($FEE4),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9591"></span>
+<div class="comments">
+<div class="paragraph">
+Place the four obstacles in a square, with the player in the middle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9591"></span>9591</td>
 <td class="instruction">LD HL,$4000</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Write 4000 to: <ul class="">
+<li>*<a href="FE9A.html">FirstObstacle_Distance</a></li>
+<li>*<a href="FE9C.html">SecondObstacle_Sideways</a></li>
+</ul></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9594"></span>9594</td>
 <td class="instruction">LD ($FE9A),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9597"></span>9597</td>
 <td class="instruction">LD ($FE9C),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="959a"></span>959A</td>
 <td class="instruction">LD HL,$C000</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Write C000 to: <ul class="">
+<li>*<a href="FE9E.html">SecondObstacle_Distance</a></li>
+<li>*<a href="FEA0.html">ThirdObstacle_Sideways</a></li>
+</ul></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="959d"></span>959D</td>
 <td class="instruction">LD ($FE9E),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95a0"></span>95A0</td>
 <td class="instruction">LD ($FEA0),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95a3"></span>95A3</td>
 <td class="instruction">LD HL,$C000</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Write C000 to: <ul class="">
+<li>*<a href="FEA2.html">ThirdObstacle_Distance</a></li>
+<li>*<a href="FEA4.html">FourthObstacle_Sideways</a></li>
+</ul></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95a6"></span>95A6</td>
 <td class="instruction">LD ($FEA2),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95a9"></span>95A9</td>
 <td class="instruction">LD ($FEA4),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95ac"></span>95AC</td>
 <td class="instruction">LD HL,$4000</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Write 4000 to: <ul class="">
+<li>*<a href="FEA6.html">FourthObstacle_Distance</a></li>
+<li>*<a href="FE98.html">FirstObstacle_Sideways</a></li>
+</ul></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95af"></span>95AF</td>
 <td class="instruction">LD ($FEA6),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95b2"></span>95B2</td>
 <td class="instruction">LD ($FE98),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95b5"></span>95B5</td>
-<td class="instruction">CALL <a href="8000.html">$8000</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="8000.html">Create_LookupTables</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8000.html">Create_LookupTables</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95b8"></span>95B8</td>
 <td class="instruction">LD HL,$6900</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point *<a href="FE2C.html">Landscape_Pointer</a> at <a href="6900.html">Graphics_Landscape</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95bb"></span>95BB</td>
 <td class="instruction">LD ($FE2C),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="95be"></span>
+<div class="comments">
+<div class="paragraph">
+Get the radar ready, and then draw the two vertical lines which divide the panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95be"></span>95BE</td>
 <td class="instruction">LD HL,$6300</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point *<a href="FE52.html">Radar_SweepPointer</a> at <a href="6300.html">Graphics_RadarSweep</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95c1"></span>95C1</td>
 <td class="instruction">LD ($FE52),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95c4"></span>95C4</td>
 <td class="instruction">LD HL,$0040</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write 0040 to *<a href="FEA8.html">Obstacle_Direction</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95c7"></span>95C7</td>
 <td class="instruction">LD ($FEA8),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95ca"></span>95CA</td>
 <td class="instruction">LD A,$08</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95cc"></span>95CC</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95ce"></span>95CE</td>
 <td class="instruction">LD B,$27</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Set the number of rows and the pixel, and point <span class="register">HL</span> at the end of <a href="F800.html">Table_RowAddresses</a>'s first third.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95d0"></span>95D0</td>
 <td class="instruction">LD C,$01</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95d2"></span>95D2</td>
 <td class="instruction">LD HL,$F97F</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Initialise_NewGame_LeftLine_Loop</td>
 <td class="address-2"><span id="95d5"></span>95D5</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="10">Draw one pixel of the left-hand line.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95d6"></span>95D6</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95d7"></span>95D7</td>
 <td class="instruction">ADD A,$0C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95d9"></span>95D9</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95da"></span>95DA</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95db"></span>95DB</td>
 <td class="instruction">SUB $9F</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95dd"></span>95DD</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95de"></span>95DE</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95df"></span>95DF</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95e0"></span>95E0</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95e1"></span>95E1</td>
-<td class="instruction">DJNZ <a href="956A.html#95d5">$95D5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="956A.html#95d5">Initialise_NewGame_LeftLine_Loop</a></td>
+<td class="comment-1" rowspan="1">Move up to the next row, and jump back to <a href="956A.html#95d5">Initialise_NewGame_LeftLine_Loop</a> until the line is done.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="95e3"></span>
+<div class="comments">
+<div class="paragraph">
+Now the line on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95e3"></span>95E3</td>
 <td class="instruction">LD B,$27</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Set the number of rows and the pixel again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95e5"></span>95E5</td>
 <td class="instruction">LD C,$80</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95e7"></span>95E7</td>
 <td class="instruction">LD HL,$F97F</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Initialise_NewGame_RightLine_Loop</td>
 <td class="address-2"><span id="95ea"></span>95EA</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="10">Draw one pixel of the right-hand line.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95eb"></span>95EB</td>
 <td class="instruction">ADD A,$13</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95ed"></span>95ED</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95ee"></span>95EE</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95ef"></span>95EF</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f0"></span>95F0</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f1"></span>95F1</td>
 <td class="instruction">SUB $9F</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f3"></span>95F3</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f4"></span>95F4</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f5"></span>95F5</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f6"></span>95F6</td>
-<td class="instruction">DJNZ <a href="956A.html#95ea">$95EA</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="956A.html#95ea">Initialise_NewGame_RightLine_Loop</a></td>
+<td class="comment-1" rowspan="1">Move up to the next row, and jump back to <a href="956A.html#95ea">Initialise_NewGame_RightLine_Loop</a> until the line is done.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="95f8"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a line across the screen, underneath the panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95f8"></span>95F8</td>
 <td class="instruction">LD B,$20</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Set the width, and point <span class="register">HL</span> at the last pixel row of the fifth character row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95fa"></span>95FA</td>
 <td class="instruction">LD A,$FF</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="95fc"></span>95FC</td>
 <td class="instruction">LD HL,$477F</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Initialise_NewGame_PanelLine_Loop</td>
 <td class="address-2"><span id="95ff"></span>95FF</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Draw the line.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9600"></span>9600</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9601"></span>9601</td>
-<td class="instruction">DJNZ <a href="956A.html#95ff">$95FF</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="956A.html#95ff">Initialise_NewGame_PanelLine_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9603"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours. The panel is INK:MAGENTA, PAPER:BLACK (BRIGHT) and the view is INK:GREEN, PAPER:BLACK (BRIGHT).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9603"></span>9603</td>
 <td class="instruction">LD BC,$00A0</td>
-<td class="comment-1" rowspan="5">Copy INK:
-MAGENTA,
-PAPER:
-BLACK
-(BRIGHT)
- 00A0 times starting at 5800.</td>
+<td class="comment-1" rowspan="3">Set up a copy covering the 05 character rows of the panel.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9606"></span>9606</td>
 <td class="instruction">LD HL,$5800</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9609"></span>9609</td>
 <td class="instruction">LD DE,$5801</td>
 </tr>
 <tr>
-<td class="address-1"><span id="960c"></span>960C</td>
-<td class="instruction">LD (HL),$43</td>
+<td class="routine-comment" colspan="5">
+<span id="960c"></span>
+<div class="comments">
+<div class="paragraph">
+The demo changes this colour, so that the panel is hidden.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">Panel_Colour</td>
+<td class="address-1"><span id="960c"></span>960C</td>
+<td class="instruction">LD (HL),$43</td>
+<td class="comment-1" rowspan="2">Write INK:MAGENTA, PAPER:BLACK (BRIGHT) to the panel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="960e"></span>960E</td>
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9610"></span>9610</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Add one to the colour to give INK:GREEN, PAPER:BLACK (BRIGHT), and write it to the rest of the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9611"></span>9611</td>
 <td class="instruction">LD BC,$025F</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9614"></span>9614</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9616"></span>9616</td>
 <td class="instruction">LD HL,$CE40</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Draw the "HIGH SCORE" heading.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9619"></span>9619</td>
-<td class="instruction">CALL $9452</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="9452.html">Draw_PanelImage</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="961c"></span>961C</td>
 <td class="instruction">LD HL,$CE5E</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Draw the "SCORE" heading.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="961f"></span>961F</td>
-<td class="instruction">CALL $9452</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="9452.html">Draw_PanelImage</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9622"></span>9622</td>
 <td class="instruction">LD HL,$0025</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">The first extra tank is awarded at 25 thousand points.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9625"></span>9625</td>
 <td class="instruction">LD ($FEE6),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9628"></span>9628</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Print the score, without adding anything to it.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="962a"></span>962A</td>
-<td class="instruction">CALL $94AC</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="94AC.html">Add_Score</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="962d"></span>
+<div class="comments">
+<div class="paragraph">
+Show the two tanks which are in reserve.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="962d"></span>962D</td>
 <td class="instruction">LD BC,$4014</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Draw the first tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9630"></span>9630</td>
 <td class="instruction">LD A,$0A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9632"></span>9632</td>
-<td class="instruction">CALL $948C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="948C.html">Print_Digit</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9635"></span>9635</td>
 <td class="instruction">LD A,$0B</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9637"></span>9637</td>
-<td class="instruction">CALL $948C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="948C.html">Print_Digit</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="963a"></span>963A</td>
 <td class="instruction">LD A,$0A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Draw the second tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="963c"></span>963C</td>
-<td class="instruction">CALL $948C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="948C.html">Print_Digit</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="963f"></span>963F</td>
 <td class="instruction">LD A,$0B</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9641"></span>9641</td>
-<td class="instruction">CALL $948C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="948C.html">Print_Digit</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="9644"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="977E.html">977E</a> and <a href="AD3E.html">AD3E</a>.
+This entry point is used by the routines at <a href="977E.html">Play_Game</a>, <a href="AA5D.html">Draw_Explosions</a> and <a href="ADD4.html">Destroy_Player</a>.
+</div>
+<div class="paragraph">
+Bring on the next enemy. This is also used whenever an enemy has been destroyed, or has destroyed the player.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Create_Enemy</td>
 <td class="address-2"><span id="9644"></span>9644</td>
 <td class="instruction">LD A,($FE72)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Count this enemy.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9647"></span>9647</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9648"></span>9648</td>
 <td class="instruction">CP $1A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="956A.html#964e">Create_Enemy_StoreCount</a> if the count is still in range.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="964a"></span>964A</td>
-<td class="instruction">JP C,<a href="956A.html#964e">$964E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP C,<a href="956A.html#964e">Create_Enemy_StoreCount</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="964d"></span>964D</td>
 <td class="instruction">SUB A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Start counting from zero again.</td>
 </tr>
 <tr>
+<td class="asm-label">Create_Enemy_StoreCount</td>
 <td class="address-2"><span id="964e"></span>964E</td>
 <td class="instruction">LD ($FE72),A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE72.html">Enemy_Count</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9651"></span>9651</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Reset the timer, and cancel the enemy's current move.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9654"></span>9654</td>
 <td class="instruction">LD ($FE70),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9657"></span>9657</td>
 <td class="instruction">LD ($FE68),HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE68.html">Tank_MoveTime</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="965a"></span>965A</td>
 <td class="instruction">LD A,($FE6A)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Keep a copy of the objects in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="965d"></span>965D</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="965e"></span>965E</td>
 <td class="instruction">LD A,R</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Pick a random number between 00 and 7F.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9660"></span>9660</td>
-<td class="instruction">AND $7F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %01111111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9662"></span>9662</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9663"></span>9663</td>
 <td class="instruction">LD HL,($FE76)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Jump to <a href="956A.html#96ae">Create_Enemy_TestGoodPlayer</a> if the player has at least 05 thousand points.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9666"></span>9666</td>
 <td class="instruction">LD DE,$0005</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9669"></span>9669</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="966a"></span>966A</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="966c"></span>966C</td>
-<td class="instruction">JP P,<a href="956A.html#96ae">$96AE</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP P,<a href="956A.html#96ae">Create_Enemy_TestGoodPlayer</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="966f"></span>
+<div class="comments">
+<div class="paragraph">
+Beginners always face an ordinary tank, which appears somewhere in front of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="966f"></span>966F</td>
 <td class="instruction">LD A,$24</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Keep the saucer and the enemy's shell if they're there, and add a tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9671"></span>9671</td>
 <td class="instruction">AND C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9672"></span>9672</td>
-<td class="instruction">OR $80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">OR %10000000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9674"></span>9674</td>
 <td class="instruction">LD ($FE6A),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9677"></span>9677</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Pick a random distance for the tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9678"></span>9678</td>
-<td class="instruction">AND $3F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %00111111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="967a"></span>967A</td>
-<td class="instruction">OR $10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">OR %00010000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="967c"></span>967C</td>
 <td class="instruction">ADD A,$06</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="967e"></span>967E</td>
 <td class="instruction">LD ($FE61),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9681"></span>9681</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="7">Divide the distance by 04, so that the tank isn't too far to one side.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9682"></span>9682</td>
 <td class="instruction">LD L,$00</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9684"></span>9684</td>
-<td class="instruction">AND $FC</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %11111100</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9686"></span>9686</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9687"></span>9687</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9688"></span>9688</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9689"></span>9689</td>
 <td class="instruction">BIT 3,B</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="968b"></span>968B</td>
-<td class="instruction">JP Z,<a href="956A.html#9690">$9690</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="956A.html#9690">Create_Enemy_StoreSideways</a></td>
+<td class="comment-1" rowspan="2">Pick a side at random.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="968e"></span>968E</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Create_Enemy_StoreSideways</td>
 <td class="address-2"><span id="9690"></span>9690</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Store the sideways position of the tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9691"></span>9691</td>
 <td class="instruction">LD ($FE5E),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9694"></span>9694</td>
-<td class="instruction">CALL $938A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="938A.html">Find_Bearing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="938A.html">Find_Bearing</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9697"></span>9697</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Turn the bearing into a direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9698"></span>9698</td>
 <td class="instruction">LD H,$00</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="969a"></span>969A</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="969b"></span>969B</td>
 <td class="instruction">LD ($FE64),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="969e"></span>969E</td>
 <td class="instruction">LD A,($FE5F)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="7">Face the tank towards the player's side of the battlefield.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96a1"></span>96A1</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96a2"></span>96A2</td>
-<td class="instruction">AND $80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %10000000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96a4"></span>96A4</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96a5"></span>96A5</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96a6"></span>96A6</td>
 <td class="instruction">LD L,$00</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96a8"></span>96A8</td>
 <td class="instruction">LD ($FE62),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96ab"></span>96AB</td>
-<td class="instruction">JP <a href="977E.html">$977E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP <a href="977E.html">Play_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="977E.html">Play_Game</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96ae"></span>
+<div class="comments">
+<div class="paragraph">
+Players with a few more points can face missiles too. The next enemy is three times as likely to be the same kind as the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_Enemy_TestGoodPlayer</td>
 <td class="address-2"><span id="96ae"></span>96AE</td>
 <td class="instruction">LD DE,$0020</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Jump to <a href="956A.html#96d3">Create_Enemy_GoodPlayer</a> if the player has at least 25 thousand points.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96b1"></span>96B1</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96b2"></span>96B2</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96b4"></span>96B4</td>
-<td class="instruction">JP P,<a href="956A.html#96d3">$96D3</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP P,<a href="956A.html#96d3">Create_Enemy_GoodPlayer</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96b7"></span>96B7</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="956A.html#96c8">Create_Enemy_AfterTank</a> if the last enemy wasn't a missile.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96b8"></span>96B8</td>
-<td class="instruction">AND $10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %00010000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96ba"></span>96BA</td>
-<td class="instruction">JP Z,<a href="956A.html#96c8">$96C8</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="956A.html#96c8">Create_Enemy_AfterTank</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96bd"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#no_missiles">No Missiles</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96bd"></span>96BD</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="956A.html#972e">Create_Missile</a> three times out of four, to send another missile.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96be"></span>96BE</td>
 <td class="instruction">CP $20</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96c0"></span>96C0</td>
-<td class="instruction">JP NC,<a href="956A.html#972e">$972E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP NC,<a href="956A.html#972e">Create_Missile</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96c3"></span>
+<div class="comments">
+<div class="paragraph">
+Send a tank instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96c3"></span>96C3</td>
 <td class="instruction">LD D,$80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pick a tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96c5"></span>96C5</td>
-<td class="instruction">JP <a href="956A.html#96e5">$96E5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP <a href="956A.html#96e5">Create_Tank</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="956A.html#96e5">Create_Tank</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96c8"></span>
+<div class="comments">
+<div class="paragraph">
+The last enemy was a tank.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#no_missiles">No Missiles</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_Enemy_AfterTank</td>
 <td class="address-2"><span id="96c8"></span>96C8</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="956A.html#972e">Create_Missile</a> one time out of four, to send a missile.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96c9"></span>96C9</td>
 <td class="instruction">CP $20</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96cb"></span>96CB</td>
-<td class="instruction">JP C,<a href="956A.html#972e">$972E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP C,<a href="956A.html#972e">Create_Missile</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96ce"></span>
+<div class="comments">
+<div class="paragraph">
+Send another tank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96ce"></span>96CE</td>
 <td class="instruction">LD D,$80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pick a tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96d0"></span>96D0</td>
-<td class="instruction">JP <a href="956A.html#96e5">$96E5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP <a href="956A.html#96e5">Create_Tank</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="956A.html#96e5">Create_Tank</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96d3"></span>
+<div class="comments">
+<div class="paragraph">
+Good players can face anything. Out of eight, there are three chances of a super tank, three of a missile, and two of an ordinary tank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_Enemy_GoodPlayer</td>
 <td class="address-2"><span id="96d3"></span>96D3</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="956A.html#96de">Create_Enemy_TankOrMissile</a> five times out of eight.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96d4"></span>96D4</td>
 <td class="instruction">CP $30</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96d6"></span>96D6</td>
-<td class="instruction">JP NC,<a href="956A.html#96de">$96DE</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP NC,<a href="956A.html#96de">Create_Enemy_TankOrMissile</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96d9"></span>96D9</td>
 <td class="instruction">LD D,$40</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pick a super tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96db"></span>96DB</td>
-<td class="instruction">JP <a href="956A.html#96e5">$96E5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP <a href="956A.html#96e5">Create_Tank</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="956A.html#96e5">Create_Tank</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96de"></span>
+<div class="comments">
+<div class="paragraph">
+It's either a missile or a tank.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#no_missiles">No Missiles</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_Enemy_TankOrMissile</td>
 <td class="address-2"><span id="96de"></span>96DE</td>
 <td class="instruction">CP $60</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="956A.html#972e">Create_Missile</a> if it's a missile.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96e0"></span>96E0</td>
-<td class="instruction">JP C,<a href="956A.html#972e">$972E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP C,<a href="956A.html#972e">Create_Missile</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96e3"></span>96E3</td>
 <td class="instruction">LD D,$80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pick a tank.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="96e5"></span>
+<div class="comments">
+<div class="paragraph">
+Create the tank which was picked in <span class="register">D</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_Tank</td>
 <td class="address-2"><span id="96e5"></span>96E5</td>
 <td class="instruction">LD A,$24</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Keep the saucer and the enemy's shell if they're there, and add the tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96e7"></span>96E7</td>
 <td class="instruction">AND C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96e8"></span>96E8</td>
 <td class="instruction">OR D</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96e9"></span>96E9</td>
 <td class="instruction">LD ($FE6A),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96ec"></span>96EC</td>
 <td class="instruction">LD A,R</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="6">Pick a random sideways position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96ee"></span>96EE</td>
-<td class="instruction">AND $7F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %01111111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96f0"></span>96F0</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96f1"></span>96F1</td>
-<td class="instruction">AND $3F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %00111111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96f3"></span>96F3</td>
-<td class="instruction">OR $10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">OR %00010000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96f5"></span>96F5</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96f6"></span>96F6</td>
 <td class="instruction">BIT 2,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Pick a side at random.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96f8"></span>96F8</td>
-<td class="instruction">JP Z,<a href="956A.html#96fd">$96FD</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="956A.html#96fd">Create_Tank_StoreSideways</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96fb"></span>96FB</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Create_Tank_StoreSideways</td>
 <td class="address-2"><span id="96fd"></span>96FD</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Store the sideways position of the tank.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="96fe"></span>96FE</td>
 <td class="instruction">LD ($FE5E),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9701"></span>9701</td>
 <td class="instruction">LD A,R</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="7">Pick a random distance.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9703"></span>9703</td>
-<td class="instruction">AND $7F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %01111111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9705"></span>9705</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9706"></span>9706</td>
-<td class="instruction">AND $3F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %00111111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9708"></span>9708</td>
-<td class="instruction">OR $10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">OR %00010000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="970a"></span>970A</td>
 <td class="instruction">ADD A,$04</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="970c"></span>970C</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="970d"></span>970D</td>
 <td class="instruction">BIT 1,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Pick at random whether the tank is in front of the player or behind them.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="970f"></span>970F</td>
-<td class="instruction">JP Z,<a href="956A.html#9714">$9714</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="956A.html#9714">Create_Tank_SetDistance</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9712"></span>9712</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Create_Tank_SetDistance</td>
 <td class="address-2"><span id="9714"></span>9714</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set the high byte of the distance.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9715"></span>9715</td>
 <td class="instruction">LD ($FE60),DE</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE60.html">Tank_Distance</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9719"></span>9719</td>
-<td class="instruction">CALL $938A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="938A.html">Find_Bearing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="938A.html">Find_Bearing</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="971c"></span>971C</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Turn the bearing into a direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="971d"></span>971D</td>
 <td class="instruction">LD H,$00</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="971f"></span>971F</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9720"></span>9720</td>
 <td class="instruction">LD ($FE64),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9723"></span>9723</td>
 <td class="instruction">LD HL,($FE62)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Pick a new direction for the tank, using the last one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9726"></span>9726</td>
 <td class="instruction">LD A,R</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9728"></span>9728</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9729"></span>9729</td>
 <td class="instruction">ADD A,L</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="972a"></span>972A</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="972b"></span>972B</td>
-<td class="instruction">JP <a href="977E.html">$977E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP <a href="977E.html">Play_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="977E.html">Play_Game</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="972e"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="977E.html">977E</a>.
+This entry point is used by the routine at <a href="977E.html">Play_Game</a>.
+</div>
+<div class="paragraph">
+Create a missile.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Create_Missile</td>
 <td class="address-2"><span id="972e"></span>972E</td>
 <td class="instruction">LD A,R</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Pick a random position, on either side of the player.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9730"></span>9730</td>
-<td class="instruction">AND $0F</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %00001111</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9732"></span>9732</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9734"></span>9734</td>
-<td class="instruction">JP Z,<a href="956A.html#9739">$9739</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="956A.html#9739">Create_Missile_StoreSideways</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9737"></span>9737</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Create_Missile_StoreSideways</td>
 <td class="address-2"><span id="9739"></span>9739</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Store the sideways position of the missile.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="973a"></span>973A</td>
 <td class="instruction">LD ($DD0A),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="973d"></span>973D</td>
 <td class="instruction">LD ($FE7C),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9740"></span>9740</td>
 <td class="instruction">LD HL,$0E10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Start the missile high up in the air.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9743"></span>9743</td>
 <td class="instruction">LD ($FE7E),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9746"></span>9746</td>
 <td class="instruction">LD HL,$6400</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Start the missile a long way off.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9749"></span>9749</td>
 <td class="instruction">LD ($DDBA),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="974c"></span>974C</td>
 <td class="instruction">LD ($FE80),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="974f"></span>974F</td>
 <td class="instruction">LD HL,$FE78</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Count this missile. It can zigzag once for each of the missiles before it, so the first one always flies straight.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9752"></span>9752</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9753"></span>9753</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9754"></span>9754</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9755"></span>9755</td>
 <td class="instruction">LD ($FE82),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9758"></span>9758</td>
 <td class="instruction">LD A,$80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">The missile starts off by falling.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="975a"></span>975A</td>
 <td class="instruction">LD ($FE84),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="975d"></span>975D</td>
 <td class="instruction">SUB A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Let the missile move straight away.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="975e"></span>975E</td>
 <td class="instruction">LD ($FE7A),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9761"></span>9761</td>
 <td class="instruction">LD HL,($FE7C)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE7C.html">Missile_Sideways</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9764"></span>9764</td>
 <td class="instruction">LD DE,($FE80)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE80.html">Missile_Distance</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9768"></span>9768</td>
-<td class="instruction">CALL $938A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="938A.html">Find_Bearing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="938A.html">Find_Bearing</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="976b"></span>976B</td>
 <td class="instruction">ADD A,$40</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Point the missile at the player.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="976d"></span>976D</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="976e"></span>976E</td>
 <td class="instruction">LD H,$00</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9770"></span>9770</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9771"></span>9771</td>
 <td class="instruction">LD ($FE86),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9774"></span>9774</td>
 <td class="instruction">LD A,$FF</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Set up the missile's flicker.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9776"></span>9776</td>
 <td class="instruction">LD ($FE88),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9779"></span>9779</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">The missile is the only object, apart from the obstacles.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="977b"></span>977B</td>
 <td class="instruction">LD ($FE6A),A</td>
-<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="977E.html">Play_Game</a>.
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="94EC.html">94EC</a>
+Prev: <a href="954C.html">954C</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#956a">Map</a></td>
 <td class="next">
@@ -1348,8 +1648,8 @@ Next: <a href="977E.html">977E</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/38250.html">Switch to decimal</a>.</div>

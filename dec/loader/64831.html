@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Unused RAM at 64831</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Unused RAM at 64831. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Unused RAM at 64831" />
+<meta property="og:description" content="Battlezone: Unused RAM at 64831. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/loader/64831.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/loader/64831.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Unused RAM at 64831",
+"name": "Battlezone: Unused RAM at 64831",
+"description": "Battlezone: Unused RAM at 64831. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/loader/64831.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Unused RAM at 64831"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/loader/64831.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="loader-Asm-u">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Unused</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23755.html">23755</a>
+</td>
+<td class="up">Up: <a href="loader.html#64831">Map</a></td>
+<td class="next">
+Next: <a href="64854.html">64854</a>
+</td>
+</tr>
+</table>
+<div class="description">64831: Unused Finish Loading</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+An altered copy of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/1343.html">SA/LD-RET</a> from the ROM, which no longer tests for BREAK. It isn't used, as <a href="64854.html">Load_Block</a> still finishes with the ROM's own version.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_FinishLoading</td>
+<td class="address-1"><span id="64831"></span>64831</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64832"></span>64832</td>
+<td class="instruction">LD A,(23624)</td>
+<td class="comment-1" rowspan="6">Set the border back to the colour held by *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23624.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64835"></span>64835</td>
+<td class="instruction">AND %00111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64837"></span>64837</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64838"></span>64838</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64839"></span>64839</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64840"></span>64840</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64842"></span>64842</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="2">Read from the keyboard, as if to test for BREAK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64844"></span>64844</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64846"></span>64846</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Move the result for the BREAK key into the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64847"></span>64847</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64848"></span>
+<div class="comments">
+<div class="paragraph">
+The ROM only jumps here if BREAK isn't being pressed, but this always does.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64848"></span>64848</td>
+<td class="instruction">JR 64852</td>
+<td class="comment-1" rowspan="1">Jump to <a href="64831.html#64852">Unused_FinishLoading_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64850"></span>
+<div class="comments">
+<div class="paragraph">
+This is where the ROM reports that BREAK was pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64850"></span>64850</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64851"></span>64851</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64852"></span>
+<div class="comments">
+<div class="paragraph">
+Finish without stopping.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_FinishLoading_Return</td>
+<td class="address-2"><span id="64852"></span>64852</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64853"></span>64853</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23755.html">23755</a>
+</td>
+<td class="up">Up: <a href="loader.html#64831">Map</a></td>
+<td class="next">
+Next: <a href="64854.html">64854</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../loader/FD3F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

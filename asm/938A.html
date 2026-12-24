@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 938A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 938A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 938A" />
+<meta property="og:description" content="Battlezone: Routine at 938A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/938A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/938A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 938A",
+"name": "Battlezone: Routine at 938A",
+"description": "Battlezone: Routine at 938A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/938A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 938A"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/938A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9377.html">9377</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#938a">Map</a></td>
+<td class="next">
+Next: <a href="943D.html">943D</a>
+</td>
+</tr>
+</table>
+<div class="description">938A: Find Bearing</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="956A.html">Initialise_NewGame</a> and <a href="977E.html">Play_Game</a>.
+</div>
+<div class="paragraph">
+Works out the direction from the player to an object, where a complete turn is 0100 and straight ahead is zero.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Sideways position of the object</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Distance to the object</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Bearing</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing</td>
+<td class="address-2"><span id="938a"></span>938A</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2"><span class="register">B</span> keeps track of which part of the circle the object is in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="938b"></span>938B</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="938d"></span>938D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#939a">Find_Bearing_DoubleSideways</a> if the object isn't to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="938e"></span>938E</td>
+<td class="instruction">JP P,<a href="938A.html#939a">Find_Bearing_DoubleSideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9391"></span>9391</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="5">Make the sideways position positive, and set the top bit of <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9392"></span>9392</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9393"></span>9393</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9396"></span>9396</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9398"></span>9398</td>
+<td class="instruction">LD B,$80</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_DoubleSideways</td>
+<td class="address-2"><span id="939a"></span>939A</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="2">Double the sideways position, and keep it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939b"></span>939B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939c"></span>939C</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="938A.html#93a9">Find_Bearing_DoubleDistance</a> if the object isn't behind the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939d"></span>939D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939e"></span>939E</td>
+<td class="instruction">JP P,<a href="938A.html#93a9">Find_Bearing_DoubleDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a1"></span>93A1</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="4">Make the distance positive, and set bit 6 of <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a4"></span>93A4</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a6"></span>93A6</td>
+<td class="instruction">SET 6,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a8"></span>93A8</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_DoubleDistance</td>
+<td class="address-2"><span id="93a9"></span>93A9</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="2">Double the distance as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ab"></span>93AB</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ad"></span>93AD</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="10">Jump to <a href="938A.html#93c3">Find_Bearing_Divide</a> if the distance is the larger of the two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ae"></span>93AE</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93af"></span>93AF</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b0"></span>93B0</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b1"></span>93B1</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b2"></span>93B2</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b3"></span>93B3</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b4"></span>93B4</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b6"></span>93B6</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b7"></span>93B7</td>
+<td class="instruction">JP C,<a href="938A.html#93c3">Find_Bearing_Divide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ba"></span>93BA</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="4">Swap them over, so that the smaller is always divided by the larger.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93bb"></span>93BB</td>
+<td class="instruction">LD H,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93bc"></span>93BC</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93bd"></span>93BD</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93be"></span>93BE</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1">Keep <span class="register">B</span> in step with <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93bf"></span>93BF</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Exchange the <span class="register">AF</span> register with the shadow <span class="register">AF</span> register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c0"></span>93C0</td>
+<td class="instruction">OR %00100000</td>
+<td class="comment-1" rowspan="1">Set bit 5 to show that they were swapped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c2"></span>93C2</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Exchange the <span class="register">AF</span> register with the shadow <span class="register">AF</span> register.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93c3"></span>
+<div class="comments">
+<div class="paragraph">
+Divide the smaller by the larger, one bit at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide</td>
+<td class="address-2"><span id="93c3"></span>93C3</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="2">Start with nothing in the result, and fetch the smaller of the two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c5"></span>93C5</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c6"></span>93C6</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c8"></span>93C8</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c9"></span>93C9</td>
+<td class="instruction">JR C,<a href="938A.html#93ce">Find_Bearing_Divide_FirstBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93cb"></span>93CB</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#93d0">Find_Bearing_Divide_SecondBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93cc"></span>93CC</td>
+<td class="instruction">JR C,<a href="938A.html#93d0">Find_Bearing_Divide_SecondBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_FirstBit_Subtract</td>
+<td class="address-2"><span id="93ce"></span>93CE</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93cf"></span>93CF</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_SecondBit</td>
+<td class="address-2"><span id="93d0"></span>93D0</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d2"></span>93D2</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d3"></span>93D3</td>
+<td class="instruction">JR C,<a href="938A.html#93d8">Find_Bearing_Divide_SecondBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d5"></span>93D5</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#93da">Find_Bearing_Divide_ThirdBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d6"></span>93D6</td>
+<td class="instruction">JR C,<a href="938A.html#93da">Find_Bearing_Divide_ThirdBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_SecondBit_Subtract</td>
+<td class="address-2"><span id="93d8"></span>93D8</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d9"></span>93D9</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_ThirdBit</td>
+<td class="address-2"><span id="93da"></span>93DA</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93dc"></span>93DC</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93dd"></span>93DD</td>
+<td class="instruction">JR C,<a href="938A.html#93e2">Find_Bearing_Divide_ThirdBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93df"></span>93DF</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#93e4">Find_Bearing_Divide_FourthBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e0"></span>93E0</td>
+<td class="instruction">JR C,<a href="938A.html#93e4">Find_Bearing_Divide_FourthBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_ThirdBit_Subtract</td>
+<td class="address-2"><span id="93e2"></span>93E2</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e3"></span>93E3</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_FourthBit</td>
+<td class="address-2"><span id="93e4"></span>93E4</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e6"></span>93E6</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e7"></span>93E7</td>
+<td class="instruction">JR C,<a href="938A.html#93ec">Find_Bearing_Divide_FourthBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e9"></span>93E9</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#93ee">Find_Bearing_Divide_FifthBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ea"></span>93EA</td>
+<td class="instruction">JR C,<a href="938A.html#93ee">Find_Bearing_Divide_FifthBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_FourthBit_Subtract</td>
+<td class="address-2"><span id="93ec"></span>93EC</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ed"></span>93ED</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_FifthBit</td>
+<td class="address-2"><span id="93ee"></span>93EE</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f0"></span>93F0</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f1"></span>93F1</td>
+<td class="instruction">JR C,<a href="938A.html#93f6">Find_Bearing_Divide_FifthBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f3"></span>93F3</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#93f8">Find_Bearing_Divide_SixthBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f4"></span>93F4</td>
+<td class="instruction">JR C,<a href="938A.html#93f8">Find_Bearing_Divide_SixthBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_FifthBit_Subtract</td>
+<td class="address-2"><span id="93f6"></span>93F6</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f7"></span>93F7</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_SixthBit</td>
+<td class="address-2"><span id="93f8"></span>93F8</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93fa"></span>93FA</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93fb"></span>93FB</td>
+<td class="instruction">JR C,<a href="938A.html#9400">Find_Bearing_Divide_SixthBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93fd"></span>93FD</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#9402">Find_Bearing_Divide_SeventhBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93fe"></span>93FE</td>
+<td class="instruction">JR C,<a href="938A.html#9402">Find_Bearing_Divide_SeventhBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_SixthBit_Subtract</td>
+<td class="address-2"><span id="9400"></span>9400</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9401"></span>9401</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_SeventhBit</td>
+<td class="address-2"><span id="9402"></span>9402</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9404"></span>9404</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9405"></span>9405</td>
+<td class="instruction">JR C,<a href="938A.html#940a">Find_Bearing_Divide_SeventhBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9407"></span>9407</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#940c">Find_Bearing_Divide_EighthBit</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9408"></span>9408</td>
+<td class="instruction">JR C,<a href="938A.html#940c">Find_Bearing_Divide_EighthBit</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_SeventhBit_Subtract</td>
+<td class="address-2"><span id="940a"></span>940A</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940b"></span>940B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_EighthBit</td>
+<td class="address-2"><span id="940c"></span>940C</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="3">Double the remainder, and bring in the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940e"></span>940E</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940f"></span>940F</td>
+<td class="instruction">JR C,<a href="938A.html#9414">Find_Bearing_Divide_EighthBit_Subtract</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9411"></span>9411</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#9416">Find_Bearing_FetchAngle</a> if there isn't enough to subtract.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9412"></span>9412</td>
+<td class="instruction">JR C,<a href="938A.html#9416">Find_Bearing_FetchAngle</a></td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_Divide_EighthBit_Subtract</td>
+<td class="address-2"><span id="9414"></span>9414</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Subtract, and set this bit of the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9415"></span>9415</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9416"></span>
+<div class="comments">
+<div class="paragraph">
+Convert the ratio to an angle, and then adjust it for the part of the circle that the object is in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_FetchAngle</td>
+<td class="address-2"><span id="9416"></span>9416</td>
+<td class="instruction">LD L,H</td>
+<td class="comment-1" rowspan="3">Fetch the angle from <a href="7B00.html">Table_Arctangent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9417"></span>9417</td>
+<td class="instruction">LD H,$7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9419"></span>9419</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941a"></span>941A</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="5">Jump to <a href="938A.html#9425">Find_Bearing_KeepAngle</a> if the two weren't swapped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941b"></span>941B</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941c"></span>941C</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941d"></span>941D</td>
+<td class="instruction">BIT 5,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941f"></span>941F</td>
+<td class="instruction">JP NZ,<a href="938A.html#9425">Find_Bearing_KeepAngle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9422"></span>9422</td>
+<td class="instruction">LD A,$40</td>
+<td class="comment-1" rowspan="2">Measure the angle from the side instead of from straight ahead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9424"></span>9424</td>
+<td class="instruction">SUB (HL)</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_KeepAngle</td>
+<td class="address-2"><span id="9425"></span>9425</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep the angle in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9426"></span>9426</td>
+<td class="instruction">BIT 6,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#9437">Find_Bearing_InFront</a> if the object is in front of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9428"></span>9428</td>
+<td class="instruction">JP Z,<a href="938A.html#9437">Find_Bearing_InFront</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="942b"></span>942B</td>
+<td class="instruction">BIT 7,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="938A.html#9433">Find_Bearing_BehindRight</a> if the object is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="942d"></span>942D</td>
+<td class="instruction">JP Z,<a href="938A.html#9433">Find_Bearing_BehindRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9430"></span>9430</td>
+<td class="instruction">ADD A,$80</td>
+<td class="comment-1" rowspan="1">The object is behind and to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9432"></span>9432</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9433"></span>
+<div class="comments">
+<div class="paragraph">
+The object is behind and to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_BehindRight</td>
+<td class="address-2"><span id="9433"></span>9433</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="2">Measure the angle from directly behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9435"></span>9435</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9436"></span>9436</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9437"></span>
+<div class="comments">
+<div class="paragraph">
+The object is in front of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Bearing_InFront</td>
+<td class="address-2"><span id="9437"></span>9437</td>
+<td class="instruction">BIT 7,B</td>
+<td class="comment-1" rowspan="2">Return if the object is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9439"></span>9439</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="943a"></span>943A</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">The object is to the left, so the bearing is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="943c"></span>943C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9377.html">9377</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#938a">Map</a></td>
+<td class="next">
+Next: <a href="943D.html">943D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/37770.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

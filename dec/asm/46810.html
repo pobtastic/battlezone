@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Unused RAM at 46810</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Unused RAM at 46810. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Unused RAM at 46810" />
+<meta property="og:description" content="Battlezone: Unused RAM at 46810. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/46810.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/46810.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Unused RAM at 46810",
+"name": "Battlezone: Unused RAM at 46810",
+"description": "Battlezone: Unused RAM at 46810. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/46810.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Unused RAM at 46810"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/46810.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-u">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Unused</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46710.html">46710</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46810">Map</a></td>
+<td class="next">
+Next: <a href="46970.html">46970</a>
+</td>
+</tr>
+</table>
+<div class="description">46810: Unused Instructions Code</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Nothing uses this. It does the same job as the end of <a href="46471.html">Run_Demo</a> and the whole of <a href="46710.html">Print_Instructions</a>, but the text it prints has moved since, and the first &lt;code&gt;CALL&lt;/code&gt; goes to the middle of an instruction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_PrintInstructions</td>
+<td class="address-1"><span id="46810"></span>46810</td>
+<td class="instruction">LD (65142),HL</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="65142.html">Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46813"></span>46813</td>
+<td class="instruction">CALL 46589</td>
+<td class="comment-1" rowspan="1">Call <a href="46471.html">46589</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46816"></span>46816</td>
+<td class="instruction">LD A,253</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">253</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46818"></span>46818</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46820"></span>46820</td>
+<td class="instruction">AND %00000010</td>
+<td class="comment-1" rowspan="1">Keep only bit 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46822"></span>46822</td>
+<td class="instruction">JP Z,<a href="44500.html#45244">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44500.html#45244">Start_Game</a> if S is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46825"></span>46825</td>
+<td class="instruction">LD A,(65153)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46710.html#46807">Print_Instructions_Exit</a> if the missile isn't close yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46828"></span>46828</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46830"></span>46830</td>
+<td class="instruction">JP P,<a href="46710.html#46807">Print_Instructions_Exit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46833"></span>46833</td>
+<td class="instruction">LD HL,16384</td>
+<td class="comment-1" rowspan="7">Clear the screen, and then set every attribute to INK:BLACK, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46836"></span>46836</td>
+<td class="instruction">LD DE,16385</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46839"></span>46839</td>
+<td class="instruction">LD BC,6144</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46842"></span>46842</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46844"></span>46844</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46846"></span>46846</td>
+<td class="instruction">LD BC,767</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46849"></span>46849</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46851"></span>46851</td>
+<td class="instruction">LD HL,15360</td>
+<td class="comment-1" rowspan="2">Write <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/15616.html">CHARSET</a>-256 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46854"></span>46854</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46857"></span>46857</td>
+<td class="instruction">JP 46870</td>
+<td class="comment-1" rowspan="1">Jump to <a href="46810.html#46870">Unused_PrintInstructions_FirstPage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46860"></span>
+<div class="comments">
+<div class="paragraph">
+This is the same as <a href="46700.html">Print_Characters</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_PrintCharacters</td>
+<td class="address-2"><span id="46860"></span>46860</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the next character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46861"></span>46861</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the message pointer and the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46862"></span>46862</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46863"></span>46863</td>
+<td class="instruction">RST 16</td>
+<td class="comment-1" rowspan="1">Print the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46864"></span>46864</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter and the message pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46865"></span>46865</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46866"></span>46866</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next character, and jump back to <a href="46810.html#46860">Unused_PrintCharacters</a> until they've all been printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46867"></span>46867</td>
+<td class="instruction">DJNZ 46860</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46869"></span>46869</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46870"></span>
+<div class="comments">
+<div class="paragraph">
+Print the first page.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_PrintInstructions_FirstPage</td>
+<td class="address-2"><span id="46870"></span>46870</td>
+<td class="instruction">LD HL,49883</td>
+<td class="comment-1" rowspan="3">Print 256 characters, starting part way through <a href="49865.html">Messaging_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46873"></span>46873</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46875"></span>46875</td>
+<td class="instruction">CALL 46860</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46878"></span>46878</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="2">Print another 16 characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46880"></span>46880</td>
+<td class="instruction">CALL 46860</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46883"></span>46883</td>
+<td class="instruction">LD B,100</td>
+<td class="comment-1" rowspan="1">Set a counter for 100 pauses.</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_PrintInstructions_FirstPage_WaitForKey</td>
+<td class="address-2"><span id="46885"></span>46885</td>
+<td class="instruction">LD A,253</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">253</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46887"></span>46887</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46889"></span>46889</td>
+<td class="instruction">AND %00000010</td>
+<td class="comment-1" rowspan="1">Keep only bit 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46891"></span>46891</td>
+<td class="instruction">JP Z,<a href="44500.html#45244">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44500.html#45244">Start_Game</a> if S is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46894"></span>46894</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46895"></span>46895</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="4">Pause. Copying the ROM onto itself does nothing except use up time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46898"></span>46898</td>
+<td class="instruction">LD DE,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46901"></span>46901</td>
+<td class="instruction">LD BC,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46904"></span>46904</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46906"></span>46906</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter, and jump back to <a href="46810.html#46885">Unused_PrintInstructions_FirstPage_WaitForKey</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46907"></span>46907</td>
+<td class="instruction">DJNZ 46885</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46909"></span>46909</td>
+<td class="instruction">LD HL,16384</td>
+<td class="comment-1" rowspan="5">Clear the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46912"></span>46912</td>
+<td class="instruction">LD DE,16385</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46915"></span>46915</td>
+<td class="instruction">LD BC,6143</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46918"></span>46918</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46920"></span>46920</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46922"></span>
+<div class="comments">
+<div class="paragraph">
+Print the second page.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46922"></span>46922</td>
+<td class="instruction">LD HL,50155</td>
+<td class="comment-1" rowspan="3">Print 256 characters, starting just before <a href="50159.html">Messaging_Advice</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46925"></span>46925</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46927"></span>46927</td>
+<td class="instruction">CALL 46860</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46930"></span>46930</td>
+<td class="instruction">LD B,239</td>
+<td class="comment-1" rowspan="2">Print another 239 characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46932"></span>46932</td>
+<td class="instruction">CALL 46860</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46935"></span>46935</td>
+<td class="instruction">LD B,100</td>
+<td class="comment-1" rowspan="1">Set a counter for 100 pauses.</td>
+</tr>
+<tr>
+<td class="asm-label">Unused_PrintInstructions_SecondPage_WaitForKey</td>
+<td class="address-2"><span id="46937"></span>46937</td>
+<td class="instruction">LD A,253</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">253</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46939"></span>46939</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46941"></span>46941</td>
+<td class="instruction">AND %00000010</td>
+<td class="comment-1" rowspan="1">Keep only bit 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46943"></span>46943</td>
+<td class="instruction">JP Z,<a href="44500.html#45244">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44500.html#45244">Start_Game</a> if S is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46946"></span>46946</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46947"></span>46947</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="4">Pause. Copying the ROM onto itself does nothing except use up time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46950"></span>46950</td>
+<td class="instruction">LD DE,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46953"></span>46953</td>
+<td class="instruction">LD BC,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46956"></span>46956</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46958"></span>46958</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter, and jump back to <a href="46810.html#46937">Unused_PrintInstructions_SecondPage_WaitForKey</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46959"></span>46959</td>
+<td class="instruction">DJNZ 46937</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46961"></span>46961</td>
+<td class="instruction">LD HL,51380</td>
+<td class="comment-1" rowspan="2">Write <a href="51900.html">Font</a>-520 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46964"></span>46964</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46967"></span>46967</td>
+<td class="instruction">JP <a href="45556.html">Display_TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45556.html">Display_TitleScreen</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46710.html">46710</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46810">Map</a></td>
+<td class="next">
+Next: <a href="46970.html">46970</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/B6DA.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

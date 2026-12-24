@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -85,632 +85,240 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="C2B6.html">C2B6</a>
+Prev: <a href="C5D1.html">C5D1</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#c602">Map</a></td>
 <td class="next">
-Next: <a href="C9B4.html">C9B4</a>
+Next: <a href="C6F3.html">C6F3</a>
 </td>
 </tr>
 </table>
-<div class="description">C602: Data block at C602</div>
+<div class="description">C602: Model: Battle Lines</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The lines which make up the word "BATTLE" in the game's title. As with every list for <a href="805C.html">Draw_Lines</a>, there's a count, and then four pointers for each line: two into the list of vertical screen positions, and two into the list of horizontal ones.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c602"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="battle" src="../images/scr/battle.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Model_Battle_Lines</td>
 <td class="address-1"><span id="c602"></span>C602</td>
-<td class="instruction">DEFB $1E,$FA,$DE,$F8,$DE,$C2,$DE,$C0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $1E</td>
+<td class="comment-1" rowspan="1">Number of lines.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="c60a"></span>C60A</td>
-<td class="instruction">DEFB $DE,$F8,$DE,$F6,$DE,$C0,$DE,$BE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c603"></span>C603</td>
+<td class="instruction">DEFW $DEFA,$DEF8,$DEC2,$DEC0</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c612"></span>C612</td>
-<td class="instruction">DEFB $DE,$F6,$DE,$F4,$DE,$BE,$DE,$BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c60b"></span>C60B</td>
+<td class="instruction">DEFW <a href="DEC8.html#def8">$DEF8</a>,$DEF6,$DEC0,$DEBE</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c61a"></span>C61A</td>
-<td class="instruction">DEFB $DE,$F4,$DE,$F2,$DE,$BC,$DE,$BA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c613"></span>C613</td>
+<td class="instruction">DEFW $DEF6,$DEF4,$DEBE,$DEBC</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c622"></span>C622</td>
-<td class="instruction">DEFB $DE,$F2,$DE,$FA,$DE,$BA,$DE,$C2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c61b"></span>C61B</td>
+<td class="instruction">DEFW $DEF4,$DEF2,$DEBC,$DEBA</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c62a"></span>C62A</td>
-<td class="instruction">DEFB $DE,$F0,$DE,$EE,$DE,$B8,$DE,$B6</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c623"></span>C623</td>
+<td class="instruction">DEFW $DEF2,$DEFA,$DEBA,$DEC2</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c632"></span>C632</td>
-<td class="instruction">DEFB $DE,$EE,$DE,$EC,$DE,$B6,$DE,$B4</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c62b"></span>C62B</td>
+<td class="instruction">DEFW <a href="DEC8.html#def0">$DEF0</a>,$DEEE,$DEB8,$DEB6</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c63a"></span>C63A</td>
-<td class="instruction">DEFB $DE,$EC,$DE,$EA,$DE,$B4,$DE,$B2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c633"></span>C633</td>
+<td class="instruction">DEFW $DEEE,$DEEC,$DEB6,$DEB4</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c642"></span>C642</td>
-<td class="instruction">DEFB $DE,$EA,$DE,$F0,$DE,$B2,$DE,$B8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c63b"></span>C63B</td>
+<td class="instruction">DEFW $DEEC,$DEEA,$DEB4,$DEB2</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c64a"></span>C64A</td>
-<td class="instruction">DEFB $DE,$EA,$DE,$E8,$DE,$B2,$DE,$B0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c643"></span>C643</td>
+<td class="instruction">DEFW $DEEA,$DEF0,$DEB2,$DEB8</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c652"></span>C652</td>
-<td class="instruction">DEFB $DE,$E8,$DE,$E6,$DE,$B0,$DE,$AE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c64b"></span>C64B</td>
+<td class="instruction">DEFW $DEEA,$DEE8,$DEB2,$DEB0</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c65a"></span>C65A</td>
-<td class="instruction">DEFB $DE,$E6,$DE,$E4,$DE,$AE,$DE,$AC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c653"></span>C653</td>
+<td class="instruction">DEFW <a href="DEC8.html#dee8">$DEE8</a>,$DEE6,$DEB0,$DEAE</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c662"></span>C662</td>
-<td class="instruction">DEFB $DE,$E4,$DE,$E2,$DE,$AC,$DE,$AA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c65b"></span>C65B</td>
+<td class="instruction">DEFW $DEE6,$DEE4,$DEAE,$DEAC</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c66a"></span>C66A</td>
-<td class="instruction">DEFB $DE,$EA,$DE,$E2,$DE,$B2,$DE,$AA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c663"></span>C663</td>
+<td class="instruction">DEFW $DEE4,$DEE2,$DEAC,$DEAA</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c672"></span>C672</td>
-<td class="instruction">DEFB $DE,$E2,$DE,$E0,$DE,$AA,$DE,$A8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c66b"></span>C66B</td>
+<td class="instruction">DEFW $DEEA,$DEE2,$DEB2,$DEAA</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c67a"></span>C67A</td>
-<td class="instruction">DEFB $DE,$E0,$DE,$DE,$DE,$A8,$DE,$A6</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c673"></span>C673</td>
+<td class="instruction">DEFW $DEE2,$DEE0,$DEAA,$DEA8</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c682"></span>C682</td>
-<td class="instruction">DEFB $DE,$DE,$DE,$DC,$DE,$A6,$DE,$A4</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c67b"></span>C67B</td>
+<td class="instruction">DEFW <a href="DEC8.html#dee0">$DEE0</a>,$DEDE,$DEA8,$DEA6</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c68a"></span>C68A</td>
-<td class="instruction">DEFB $DE,$DC,$DE,$DA,$DE,$A4,$DE,$A2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c683"></span>C683</td>
+<td class="instruction">DEFW $DEDE,$DEDC,$DEA6,$DEA4</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c692"></span>C692</td>
-<td class="instruction">DEFB $DE,$DA,$DE,$E2,$DE,$A2,$DE,$AA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c68b"></span>C68B</td>
+<td class="instruction">DEFW $DEDC,$DEDA,$DEA4,$DEA2</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c69a"></span>C69A</td>
-<td class="instruction">DEFB $DE,$DA,$DE,$D8,$DE,$A2,$DE,$A0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c693"></span>C693</td>
+<td class="instruction">DEFW $DEDA,$DEE2,$DEA2,$DEAA</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6a2"></span>C6A2</td>
-<td class="instruction">DEFB $DE,$D8,$DE,$D6,$DE,$A0,$DE,$9E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c69b"></span>C69B</td>
+<td class="instruction">DEFW $DEDA,$DED8,$DEA2,$DEA0</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6aa"></span>C6AA</td>
-<td class="instruction">DEFB $DE,$D6,$DE,$D4,$DE,$9E,$DE,$9C</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a3"></span>C6A3</td>
+<td class="instruction">DEFW <a href="DEC8.html#ded8">$DED8</a>,$DED6,$DEA0,$DE9E</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6b2"></span>C6B2</td>
-<td class="instruction">DEFB $DE,$D4,$DE,$DA,$DE,$9C,$DE,$A2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ab"></span>C6AB</td>
+<td class="instruction">DEFW $DED6,$DED4,$DE9E,$DE9C</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6ba"></span>C6BA</td>
-<td class="instruction">DEFB $DE,$D6,$DE,$D2,$DE,$9E,$DE,$9A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6b3"></span>C6B3</td>
+<td class="instruction">DEFW $DED4,$DEDA,$DE9C,$DEA2</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6c2"></span>C6C2</td>
-<td class="instruction">DEFB $DE,$D2,$DE,$D0,$DE,$9A,$DE,$98</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6bb"></span>C6BB</td>
+<td class="instruction">DEFW $DED6,$DED2,$DE9E,$DE9A</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6ca"></span>C6CA</td>
-<td class="instruction">DEFB $DE,$D0,$DE,$CE,$DE,$98,$DE,$96</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6c3"></span>C6C3</td>
+<td class="instruction">DEFW $DED2,$DED0,$DE9A,$DE98</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6d2"></span>C6D2</td>
-<td class="instruction">DEFB $DE,$CE,$DE,$CC,$DE,$96,$DE,$94</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6cb"></span>C6CB</td>
+<td class="instruction">DEFW <a href="DEC8.html#ded0">$DED0</a>,$DECE,$DE98,$DE96</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6da"></span>C6DA</td>
-<td class="instruction">DEFB $DE,$CC,$DE,$CA,$DE,$94,$DE,$92</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6d3"></span>C6D3</td>
+<td class="instruction">DEFW $DECE,$DECC,$DE96,$DE94</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6e2"></span>C6E2</td>
-<td class="instruction">DEFB $DE,$CA,$DE,$C8,$DE,$92,$DE,$90</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6db"></span>C6DB</td>
+<td class="instruction">DEFW $DECC,$DECA,$DE94,$DE92</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6ea"></span>C6EA</td>
-<td class="instruction">DEFB $DE,$C8,$DE,$D6,$DE,$90,$DE,$9E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e3"></span>C6E3</td>
+<td class="instruction">DEFW $DECA,$DEC8,$DE92,$DE90</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="c6f2"></span>C6F2</td>
-<td class="instruction">DEFB $DE,$17,$F4,$DE,$F2,$DE,$BC,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c6fa"></span>C6FA</td>
-<td class="instruction">DEFB $BA,$DE,$F2,$DE,$F0,$DE,$BA,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c702"></span>C702</td>
-<td class="instruction">DEFB $B8,$DE,$F0,$DE,$EE,$DE,$B8,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c70a"></span>C70A</td>
-<td class="instruction">DEFB $B6,$DE,$EE,$DE,$EC,$DE,$B6,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c712"></span>C712</td>
-<td class="instruction">DEFB $B4,$DE,$EC,$DE,$EA,$DE,$B4,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c71a"></span>C71A</td>
-<td class="instruction">DEFB $B2,$DE,$EA,$DE,$F4,$DE,$B2,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c722"></span>C722</td>
-<td class="instruction">DEFB $BC,$DE,$E8,$DE,$E6,$DE,$B0,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c72a"></span>C72A</td>
-<td class="instruction">DEFB $AE,$DE,$E6,$DE,$E4,$DE,$AE,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c732"></span>C732</td>
-<td class="instruction">DEFB $AC,$DE,$E4,$DE,$E2,$DE,$AC,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c73a"></span>C73A</td>
-<td class="instruction">DEFB $AA,$DE,$E2,$DE,$E8,$DE,$AA,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c742"></span>C742</td>
-<td class="instruction">DEFB $B0,$DE,$E0,$DE,$DE,$DE,$A8,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c74a"></span>C74A</td>
-<td class="instruction">DEFB $A6,$DE,$DE,$DE,$DC,$DE,$A6,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c752"></span>C752</td>
-<td class="instruction">DEFB $A4,$DE,$DC,$DE,$DA,$DE,$A4,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c75a"></span>C75A</td>
-<td class="instruction">DEFB $A2,$DE,$DA,$DE,$D8,$DE,$A2,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c762"></span>C762</td>
-<td class="instruction">DEFB $A0,$DE,$D8,$DE,$D6,$DE,$A0,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c76a"></span>C76A</td>
-<td class="instruction">DEFB $9E,$DE,$D6,$DE,$E0,$DE,$9E,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c772"></span>C772</td>
-<td class="instruction">DEFB $A8,$DE,$D4,$DE,$D2,$DE,$9C,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c77a"></span>C77A</td>
-<td class="instruction">DEFB $9A,$DE,$D2,$DE,$D0,$DE,$9A,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c782"></span>C782</td>
-<td class="instruction">DEFB $98,$DE,$D0,$DE,$CE,$DE,$98,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c78a"></span>C78A</td>
-<td class="instruction">DEFB $96,$DE,$CE,$DE,$CC,$DE,$96,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c792"></span>C792</td>
-<td class="instruction">DEFB $94,$DE,$CC,$DE,$CA,$DE,$94,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c79a"></span>C79A</td>
-<td class="instruction">DEFB $92,$DE,$CA,$DE,$C8,$DE,$92,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7a2"></span>C7A2</td>
-<td class="instruction">DEFB $90,$DE,$C8,$DE,$D4,$DE,$90,$DE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7aa"></span>C7AA</td>
-<td class="instruction">DEFB $9C,$DE,$DE,$00,$00,$00,$28,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7b2"></span>C7B2</td>
-<td class="instruction">DEFB $1E,$00,$0A,$00,$00,$00,$0A,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7ba"></span>C7BA</td>
-<td class="instruction">DEFB $1E,$80,$14,$80,$28,$80,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7c2"></span>C7C2</td>
-<td class="instruction">DEFB $28,$00,$1E,$00,$28,$80,$1E,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7ca"></span>C7CA</td>
-<td class="instruction">DEFB $28,$00,$1E,$00,$28,$80,$1E,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7d2"></span>C7D2</td>
-<td class="instruction">DEFB $28,$00,$28,$80,$14,$80,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7da"></span>C7DA</td>
-<td class="instruction">DEFB $14,$00,$00,$00,$14,$80,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7e2"></span>C7E2</td>
-<td class="instruction">DEFB $28,$00,$28,$00,$1E,$00,$0A,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7ea"></span>C7EA</td>
-<td class="instruction">DEFB $00,$00,$0A,$80,$1E,$80,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7f2"></span>C7F2</td>
-<td class="instruction">DEFB $28,$00,$00,$00,$28,$00,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c7fa"></span>C7FA</td>
-<td class="instruction">DEFB $00,$00,$28,$80,$28,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c802"></span>C802</td>
-<td class="instruction">DEFB $28,$80,$00,$00,$1E,$00,$28,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c80a"></span>C80A</td>
-<td class="instruction">DEFB $28,$00,$1E,$80,$28,$80,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c812"></span>C812</td>
-<td class="instruction">DEFB $00,$00,$4C,$FF,$4C,$FF,$88,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c81a"></span>C81A</td>
-<td class="instruction">DEFB $56,$FF,$88,$FF,$88,$FF,$A6,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c822"></span>C822</td>
-<td class="instruction">DEFB $C4,$FF,$A6,$FF,$C4,$FF,$CE,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c82a"></span>C82A</td>
-<td class="instruction">DEFB $D8,$FF,$F6,$FF,$14,$00,$1E,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c832"></span>C832</td>
-<td class="instruction">DEFB $28,$00,$46,$00,$46,$00,$82,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c83a"></span>C83A</td>
-<td class="instruction">DEFB $5A,$00,$BE,$00,$8C,$00,$B4,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c842"></span>C842</td>
-<td class="instruction">DEFB $8C,$00,$BE,$00,$82,$00,$88,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c84a"></span>C84A</td>
-<td class="instruction">DEFB $C4,$FF,$9C,$FF,$C4,$FF,$88,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c852"></span>C852</td>
-<td class="instruction">DEFB $B0,$FF,$C4,$FF,$E2,$FF,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c85a"></span>C85A</td>
-<td class="instruction">DEFB $E2,$FF,$0A,$00,$1E,$00,$46,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c862"></span>C862</td>
-<td class="instruction">DEFB $46,$00,$32,$00,$0A,$00,$50,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c86a"></span>C86A</td>
-<td class="instruction">DEFB $8C,$00,$5A,$00,$82,$00,$5A,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c872"></span>C872</td>
-<td class="instruction">DEFB $8C,$00,$50,$00,$00,$00,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c87a"></span>C87A</td>
-<td class="instruction">DEFB $0A,$80,$28,$80,$28,$00,$28,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c882"></span>C882</td>
-<td class="instruction">DEFB $00,$00,$28,$80,$00,$00,$28,$80</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c88a"></span>C88A</td>
-<td class="instruction">DEFB $14,$80,$28,$80,$28,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c892"></span>C892</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$56,$FF,$1A,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c89a"></span>C89A</td>
-<td class="instruction">DEFB $1A,$FF,$56,$FF,$56,$FF,$42,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8a2"></span>C8A2</td>
-<td class="instruction">DEFB $2E,$FF,$60,$FF,$74,$FF,$88,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8aa"></span>C8AA</td>
-<td class="instruction">DEFB $9C,$FF,$7E,$FF,$9C,$FF,$B0,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8b2"></span>C8B2</td>
-<td class="instruction">DEFB $D8,$FF,$D8,$FF,$C4,$FF,$EC,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8ba"></span>C8BA</td>
-<td class="instruction">DEFB $EC,$FF,$28,$00,$F6,$FF,$28,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8c2"></span>C8C2</td>
-<td class="instruction">DEFB $46,$00,$64,$00,$46,$00,$28,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8ca"></span>C8CA</td>
-<td class="instruction">DEFB $82,$00,$64,$00,$82,$00,$A0,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8d2"></span>C8D2</td>
-<td class="instruction">DEFB $8C,$00,$AA,$00,$B4,$00,$BE,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8da"></span>C8DA</td>
-<td class="instruction">DEFB $DC,$00,$60,$FF,$38,$FF,$60,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8e2"></span>C8E2</td>
-<td class="instruction">DEFB $88,$FF,$74,$FF,$92,$FF,$9C,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8ea"></span>C8EA</td>
-<td class="instruction">DEFB $A6,$FF,$C4,$FF,$E2,$FF,$EC,$FF</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8f2"></span>C8F2</td>
-<td class="instruction">DEFB $F6,$FF,$14,$00,$1E,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c8fa"></span>C8FA</td>
-<td class="instruction">DEFB $1E,$00,$3C,$00,$3C,$00,$78,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c902"></span>C902</td>
-<td class="instruction">DEFB $5A,$00,$78,$00,$82,$00,$82,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c90a"></span>C90A</td>
-<td class="instruction">DEFB $8C,$00,$BE,$00,$96,$00,$BE,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c912"></span>C912</td>
-<td class="instruction">DEFB $8C,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c91a"></span>C91A</td>
-<td class="instruction">DEFB $1A,$C8,$DE,$CA,$DE,$90,$DE,$92</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c922"></span>C922</td>
-<td class="instruction">DEFB $DE,$CA,$DE,$CC,$DE,$92,$DE,$94</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c92a"></span>C92A</td>
-<td class="instruction">DEFB $DE,$CC,$DE,$CE,$DE,$94,$DE,$96</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c932"></span>C932</td>
-<td class="instruction">DEFB $DE,$CE,$DE,$D0,$DE,$96,$DE,$98</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c93a"></span>C93A</td>
-<td class="instruction">DEFB $DE,$D0,$DE,$D2,$DE,$98,$DE,$9A</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c942"></span>C942</td>
-<td class="instruction">DEFB $DE,$D2,$DE,$D4,$DE,$9A,$DE,$9C</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c94a"></span>C94A</td>
-<td class="instruction">DEFB $DE,$D4,$DE,$C8,$DE,$9C,$DE,$90</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c952"></span>C952</td>
-<td class="instruction">DEFB $DE,$D6,$DE,$D8,$DE,$9E,$DE,$A0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c95a"></span>C95A</td>
-<td class="instruction">DEFB $DE,$D8,$DE,$DA,$DE,$A0,$DE,$A2</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c962"></span>C962</td>
-<td class="instruction">DEFB $DE,$DA,$DE,$DC,$DE,$A2,$DE,$A4</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c96a"></span>C96A</td>
-<td class="instruction">DEFB $DE,$DC,$DE,$DE,$DE,$A4,$DE,$A6</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c972"></span>C972</td>
-<td class="instruction">DEFB $DE,$DE,$DE,$E0,$DE,$A6,$DE,$A8</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c97a"></span>C97A</td>
-<td class="instruction">DEFB $DE,$E0,$DE,$E2,$DE,$A8,$DE,$AA</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c982"></span>C982</td>
-<td class="instruction">DEFB $DE,$E2,$DE,$D6,$DE,$AA,$DE,$9E</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c98a"></span>C98A</td>
-<td class="instruction">DEFB $DE,$E4,$DE,$E6,$DE,$AC,$DE,$AE</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c992"></span>C992</td>
-<td class="instruction">DEFB $DE,$E6,$DE,$E8,$DE,$AE,$DE,$B0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c99a"></span>C99A</td>
-<td class="instruction">DEFB $DE,$E8,$DE,$EA,$DE,$B0,$DE,$B2</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c9a2"></span>C9A2</td>
-<td class="instruction">DEFB $DE,$EA,$DE,$EC,$DE,$B2,$DE,$B4</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c9aa"></span>C9AA</td>
-<td class="instruction">DEFB $DE,$EC,$DE,$EE,$DE,$B4,$DE,$B6</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="c9b2"></span>C9B2</td>
-<td class="instruction">DEFB $DE,$EE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6eb"></span>C6EB</td>
+<td class="instruction">DEFW <a href="DEC8.html">Workspace_ScreenRows</a>,$DED6,$DE90,$DE9E</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="C2B6.html">C2B6</a>
+Prev: <a href="C5D1.html">C5D1</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#c602">Map</a></td>
 <td class="next">
-Next: <a href="C9B4.html">C9B4</a>
+Next: <a href="C6F3.html">C6F3</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/50690.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -85,42 +85,46 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE00.html">FE00</a>
+Prev: <a href="FE30.html">FE30</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe32">Map</a></td>
 <td class="next">
-Next: <a href="FE36.html">FE36</a>
+Next: <a href="FE34.html">FE34</a>
 </td>
 </tr>
 </table>
-<div class="description">FE32: Game status buffer entry at FE32</div>
+<div class="description">FE32: Sideways Positions Pointer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Points to the sideways positions of the points of a model.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">SidewaysPositions_Pointer</td>
 <td class="address-1"><span id="fe32"></span>FE32</td>
-<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="instruction">DEFW $0000</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE00.html">FE00</a>
+Prev: <a href="FE30.html">FE30</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe32">Map</a></td>
 <td class="next">
-Next: <a href="FE36.html">FE36</a>
+Next: <a href="FE34.html">FE34</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/65074.html">Switch to decimal</a>.</div>

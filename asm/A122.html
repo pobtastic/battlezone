@@ -1,0 +1,5777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at A122</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at A122. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at A122" />
+<meta property="og:description" content="Battlezone: Routine at A122. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/A122.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/A122.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at A122",
+"name": "Battlezone: Routine at A122",
+"description": "Battlezone: Routine at A122. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/A122.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A122"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/A122.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A0D6.html">A0D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a122">Map</a></td>
+<td class="next">
+Next: <a href="AA5D.html">AA5D</a>
+</td>
+</tr>
+</table>
+<div class="description">A122: Play Game (Shells)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="977E.html">Play_Game</a>.
+</div>
+<div class="paragraph">
+The second half of the main loop. This carries on from <a href="977E.html">Play_Game</a> with the shells, the obstacles, the explosions and the player's own movement.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Shells</td>
+<td class="address-2"><span id="a122"></span>A122</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a124"></span>A124</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a126"></span>A126</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a129"></span>A129</td>
+<td class="instruction">AND %00001100</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a37b">Play_Game_Obstacles</a> if there aren't any shells in the air.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a12b"></span>A12B</td>
+<td class="instruction">JP Z,<a href="A122.html#a37b">Play_Game_Obstacles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a12e"></span>A12E</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a234">Play_Game_EnemyShell</a> if the player's shell isn't in the air.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a130"></span>A130</td>
+<td class="instruction">JP Z,<a href="A122.html#a234">Play_Game_EnemyShell</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a133"></span>A133</td>
+<td class="instruction">LD A,($FEB2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a155">Play_Game_PlayerShell</a> if the player's shell hasn't finished its flight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a136"></span>A136</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a137"></span>A137</td>
+<td class="instruction">JP NZ,<a href="A122.html#a155">Play_Game_PlayerShell</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a13a"></span>
+<div class="comments">
+<div class="paragraph">
+The shell has reached the end of its flight, so make it burst.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a13a"></span>A13A</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a13d"></span>A13D</td>
+<td class="instruction">AND %11110111</td>
+<td class="comment-1" rowspan="2">Remove the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a13f"></span>A13F</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a142"></span>A142</td>
+<td class="instruction">LD A,($FE6E)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6E.html">Visible_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a145"></span>A145</td>
+<td class="instruction">AND %11110111</td>
+<td class="comment-1" rowspan="2">The shell can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a147"></span>A147</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a14a"></span>A14A</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a14d"></span>A14D</td>
+<td class="instruction">OR %00001000</td>
+<td class="comment-1" rowspan="2">Start the shell's explosion.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a14f"></span>A14F</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a152"></span>A152</td>
+<td class="instruction">JP <a href="A122.html#a234">Play_Game_EnemyShell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a234">Play_Game_EnemyShell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a155"></span>
+<div class="comments">
+<div class="paragraph">
+Move the player's shell. It moves by the same amount each time, which is worked out from its last two positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_PlayerShell</td>
+<td class="address-2"><span id="a155"></span>A155</td>
+<td class="instruction">LD HL,($FEAC)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FEAC.html">PlayerShell_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a158"></span>A158</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Count down to the end of the flight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a159"></span>A159</td>
+<td class="instruction">LD ($FEB2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a15c"></span>A15C</td>
+<td class="instruction">LD DE,($DD1A)</td>
+<td class="comment-1" rowspan="7">Move the shell sideways.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a160"></span>A160</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a162"></span>A162</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a163"></span>A163</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a164"></span>A164</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a165"></span>A165</td>
+<td class="instruction">LD ($FEAC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a168"></span>A168</td>
+<td class="instruction">LD ($FE4A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a16b"></span>A16B</td>
+<td class="instruction">LD HL,($FEAE)</td>
+<td class="comment-1" rowspan="7">Move the shell away from the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a16e"></span>A16E</td>
+<td class="instruction">LD DE,($DDCA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a172"></span>A172</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a174"></span>A174</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a175"></span>A175</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a176"></span>A176</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a177"></span>A177</td>
+<td class="instruction">LD ($FEAE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a17a"></span>A17A</td>
+<td class="instruction">LD ($FE4C),HL</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE4C.html">Object_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a17d"></span>A17D</td>
+<td class="instruction">LD HL,$D9D0</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE42.html">Model_ForwardsPointer</a> at <a href="D9D0.html">Model_Shell_Forwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a180"></span>A180</td>
+<td class="instruction">LD ($FE42),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a183"></span>A183</td>
+<td class="instruction">LD HL,$DAC4</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE46.html">Model_SidewaysPointer</a> at <a href="DAC4.html">Model_Shell_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a186"></span>A186</td>
+<td class="instruction">LD ($FE46),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a189"></span>A189</td>
+<td class="instruction">LD HL,$DD20</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE32.html">SidewaysPositions_Pointer</a> at <a href="DCD2.html">DD20</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a18c"></span>A18C</td>
+<td class="instruction">LD ($FE32),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a18f"></span>A18F</td>
+<td class="instruction">LD HL,$DDD0</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE36.html">Distances_Pointer</a> at <a href="DD82.html">DDD0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a192"></span>A192</td>
+<td class="instruction">LD ($FE36),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a195"></span>A195</td>
+<td class="instruction">LD HL,($FEB0)</td>
+<td class="comment-1" rowspan="3">Fetch the direction of the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a198"></span>A198</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a19a"></span>A19A</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a19c"></span>A19C</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a19d"></span>A19D</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a19f"></span>A19F</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Turn the shell's 04 points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1a1"></span>A1A1</td>
+<td class="instruction">CALL <a href="88EA.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1a4"></span>A1A4</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1a6"></span>A1A6</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1a8"></span>A1A8</td>
+<td class="instruction">LD HL,$DE98</td>
+<td class="comment-1" rowspan="6">Set where the heights are, and where the screen positions go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1ab"></span>A1AB</td>
+<td class="instruction">LD ($FE38),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1ae"></span>A1AE</td>
+<td class="instruction">LD HL,$DED0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1b1"></span>A1B1</td>
+<td class="instruction">LD ($FE3A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1b4"></span>A1B4</td>
+<td class="instruction">LD HL,$DBB8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1b7"></span>A1B7</td>
+<td class="instruction">LD ($FE34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1ba"></span>A1BA</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1bb"></span>A1BB</td>
+<td class="instruction">CALL <a href="8660.html">Project_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1be"></span>A1BE</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a1d3">Play_Game_PlayerShell_Visible</a> if the shell can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1bf"></span>A1BF</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1c0"></span>A1C0</td>
+<td class="instruction">LD A,($FE6E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1c3"></span>A1C3</td>
+<td class="instruction">JP Z,<a href="A122.html#a1d3">Play_Game_PlayerShell_Visible</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1c6"></span>A1C6</td>
+<td class="instruction">AND %11110111</td>
+<td class="comment-1" rowspan="2">The shell can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1c8"></span>A1C8</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1cb"></span>A1CB</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Pause, to make up for not drawing the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1cd"></span>A1CD</td>
+<td class="instruction">CALL <a href="9538.html">Pause_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1d0"></span>A1D0</td>
+<td class="instruction">JP <a href="A122.html#a234">Play_Game_EnemyShell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a234">Play_Game_EnemyShell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a1d3"></span>
+<div class="comments">
+<div class="paragraph">
+The shell can be seen, so check whether it's hit anything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_PlayerShell_Visible</td>
+<td class="address-2"><span id="a1d3"></span>A1D3</td>
+<td class="instruction">OR %00001000</td>
+<td class="comment-1" rowspan="2">The shell can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1d5"></span>A1D5</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1d8"></span>A1D8</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1d9"></span>A1D9</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1db"></span>A1DB</td>
+<td class="instruction">LD HL,($FE3C)</td>
+<td class="comment-1" rowspan="6">Find the middle of the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1de"></span>A1DE</td>
+<td class="instruction">LD DE,($FE3E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1e2"></span>A1E2</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1e4"></span>A1E4</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1e6"></span>A1E6</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1e8"></span>A1E8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1e9"></span>A1E9</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a22b">Play_Game_PlayerShell_Draw</a> if the shell is to the right of the enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1ea"></span>A1EA</td>
+<td class="instruction">LD HL,($FE1C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1ed"></span>A1ED</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1ef"></span>A1EF</td>
+<td class="instruction">JP M,<a href="A122.html#a22b">Play_Game_PlayerShell_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1f2"></span>A1F2</td>
+<td class="instruction">LD HL,($FE1E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a22b">Play_Game_PlayerShell_Draw</a> if the shell is to the left of the enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1f5"></span>A1F5</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1f7"></span>A1F7</td>
+<td class="instruction">JP P,<a href="A122.html#a22b">Play_Game_PlayerShell_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a1fa"></span>
+<div class="comments">
+<div class="paragraph">
+The shell is lined up with an enemy, so compare the distances to find out which one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1fa"></span>A1FA</td>
+<td class="instruction">LD HL,($FEAE)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FEAE.html">PlayerShell_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a1fd"></span>A1FD</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="2">Keep a copy of the objects in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a200"></span>A200</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a201"></span>A201</td>
+<td class="instruction">BIT 5,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a20f">Play_Game_PlayerShell_TestMissile</a> if there isn't a saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a203"></span>A203</td>
+<td class="instruction">JP Z,<a href="A122.html#a20f">Play_Game_PlayerShell_TestMissile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a206"></span>A206</td>
+<td class="instruction">LD A,($FE91)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a934">Play_Game_HitSaucer</a> if the shell has hit the saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a209"></span>A209</td>
+<td class="instruction">SUB H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a20a"></span>A20A</td>
+<td class="instruction">SUB $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a20c"></span>A20C</td>
+<td class="instruction">JP C,<a href="A122.html#a934">Play_Game_HitSaucer</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_PlayerShell_TestMissile</td>
+<td class="address-2"><span id="a20f"></span>A20F</td>
+<td class="instruction">BIT 4,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a21d">Play_Game_PlayerShell_TestTank</a> if there isn't a missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a211"></span>A211</td>
+<td class="instruction">JP Z,<a href="A122.html#a21d">Play_Game_PlayerShell_TestTank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a214"></span>A214</td>
+<td class="instruction">LD A,($FE81)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#aa0b">Play_Game_HitMissile</a> if the shell has hit the missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a217"></span>A217</td>
+<td class="instruction">SUB H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a218"></span>A218</td>
+<td class="instruction">SUB $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a21a"></span>A21A</td>
+<td class="instruction">JP C,<a href="A122.html#aa0b">Play_Game_HitMissile</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_PlayerShell_TestTank</td>
+<td class="address-2"><span id="a21d"></span>A21D</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a22b">Play_Game_PlayerShell_Draw</a> if there isn't a tank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a21f"></span>A21F</td>
+<td class="instruction">JP Z,<a href="A122.html#a22b">Play_Game_PlayerShell_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a222"></span>A222</td>
+<td class="instruction">LD A,($FE61)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a9ac">Play_Game_HitTank</a> if the shell has hit the tank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a225"></span>A225</td>
+<td class="instruction">SUB H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a226"></span>A226</td>
+<td class="instruction">SUB $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a228"></span>A228</td>
+<td class="instruction">JP C,<a href="A122.html#a9ac">Play_Game_HitTank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a22b"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing has been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_PlayerShell_Draw</td>
+<td class="address-2"><span id="a22b"></span>A22B</td>
+<td class="instruction">LD HL,$D488</td>
+<td class="comment-1" rowspan="3">Draw the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a22e"></span>A22E</td>
+<td class="instruction">LD ($FE02),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a231"></span>A231</td>
+<td class="instruction">CALL <a href="805C.html">Draw_Lines</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a234"></span>
+<div class="comments">
+<div class="paragraph">
+Now the enemy's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell</td>
+<td class="address-2"><span id="a234"></span>A234</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a236"></span>A236</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a238"></span>A238</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a23b"></span>A23B</td>
+<td class="instruction">AND %00000100</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a37b">Play_Game_Obstacles</a> if the enemy's shell isn't in the air.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a23d"></span>A23D</td>
+<td class="instruction">JP Z,<a href="A122.html#a37b">Play_Game_Obstacles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a240"></span>A240</td>
+<td class="instruction">LD A,($FEBA)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a25a">Play_Game_EnemyShell_Move</a> if the shell hasn't finished its flight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a243"></span>A243</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a244"></span>A244</td>
+<td class="instruction">JP NZ,<a href="A122.html#a25a">Play_Game_EnemyShell_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a247"></span>
+<div class="comments">
+<div class="paragraph">
+The shell has reached the end of its flight, so make it burst.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a247"></span>A247</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a24a"></span>A24A</td>
+<td class="instruction">AND %11111011</td>
+<td class="comment-1" rowspan="2">Remove the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a24c"></span>A24C</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a24f"></span>A24F</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a252"></span>A252</td>
+<td class="instruction">OR %00000100</td>
+<td class="comment-1" rowspan="2">Start the shell's explosion.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a254"></span>A254</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a257"></span>A257</td>
+<td class="instruction">JP <a href="A122.html#a37b">Play_Game_Obstacles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a37b">Play_Game_Obstacles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a25a"></span>
+<div class="comments">
+<div class="paragraph">
+Move the enemy's shell, in the same way as the player's.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_Move</td>
+<td class="address-2"><span id="a25a"></span>A25A</td>
+<td class="instruction">LD HL,($FEB4)</td>
+<td class="comment-1" rowspan="2">Fetch the last two sideways positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a25d"></span>A25D</td>
+<td class="instruction">LD DE,($DD22)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a261"></span>A261</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Count down to the end of the flight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a262"></span>A262</td>
+<td class="instruction">LD ($FEBA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a265"></span>A265</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="7">Move the shell sideways.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a266"></span>A266</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a268"></span>A268</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a269"></span>A269</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a26a"></span>A26A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a26b"></span>A26B</td>
+<td class="instruction">LD ($FEB4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a26e"></span>A26E</td>
+<td class="instruction">LD ($FE4A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a271"></span>A271</td>
+<td class="instruction">LD HL,($FEB6)</td>
+<td class="comment-1" rowspan="7">Move the shell closer to the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a274"></span>A274</td>
+<td class="instruction">LD DE,($DDD2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a278"></span>A278</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27a"></span>A27A</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27b"></span>A27B</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27c"></span>A27C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27d"></span>A27D</td>
+<td class="instruction">LD ($FEB6),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a280"></span>A280</td>
+<td class="instruction">LD ($FE4C),HL</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE4C.html">Object_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a283"></span>A283</td>
+<td class="instruction">LD HL,$D9D0</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE42.html">Model_ForwardsPointer</a> at <a href="D9D0.html">Model_Shell_Forwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a286"></span>A286</td>
+<td class="instruction">LD ($FE42),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a289"></span>A289</td>
+<td class="instruction">LD HL,$DAC4</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE46.html">Model_SidewaysPointer</a> at <a href="DAC4.html">Model_Shell_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a28c"></span>A28C</td>
+<td class="instruction">LD ($FE46),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a28f"></span>A28F</td>
+<td class="instruction">LD HL,$DD28</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE32.html">SidewaysPositions_Pointer</a> at <a href="DCD2.html">DD28</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a292"></span>A292</td>
+<td class="instruction">LD ($FE32),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a295"></span>A295</td>
+<td class="instruction">LD HL,$DDD8</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE36.html">Distances_Pointer</a> at <a href="DD82.html">DDD8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a298"></span>A298</td>
+<td class="instruction">LD ($FE36),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a29b"></span>A29B</td>
+<td class="instruction">LD HL,($FEB8)</td>
+<td class="comment-1" rowspan="3">Fetch the direction of the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a29e"></span>A29E</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a0"></span>A2A0</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a2"></span>A2A2</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a3"></span>A2A3</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a5"></span>A2A5</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Turn the shell's 04 points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a7"></span>A2A7</td>
+<td class="instruction">CALL <a href="88EA.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2aa"></span>A2AA</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ac"></span>A2AC</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ae"></span>A2AE</td>
+<td class="instruction">LD A,($FEB5)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a2c2">Play_Game_EnemyShell_SetPointers</a> if the shell is off to one side of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b1"></span>A2B1</td>
+<td class="instruction">ADD A,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b3"></span>A2B3</td>
+<td class="instruction">SUB $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b5"></span>A2B5</td>
+<td class="instruction">JP NC,<a href="A122.html#a2c2">Play_Game_EnemyShell_SetPointers</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a2b8"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#immunity">Immunity</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b8"></span>A2B8</td>
+<td class="instruction">LD A,($FEB7)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="ADD4.html">Destroy_Player</a> if the shell has hit the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2bb"></span>A2BB</td>
+<td class="instruction">ADD A,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2bd"></span>A2BD</td>
+<td class="instruction">SUB $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2bf"></span>A2BF</td>
+<td class="instruction">JP C,<a href="ADD4.html">Destroy_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_SetPointers</td>
+<td class="address-2"><span id="a2c2"></span>A2C2</td>
+<td class="instruction">LD HL,$DE98</td>
+<td class="comment-1" rowspan="6">Set where the heights are, and where the screen positions go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2c5"></span>A2C5</td>
+<td class="instruction">LD ($FE38),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2c8"></span>A2C8</td>
+<td class="instruction">LD HL,$DED0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2cb"></span>A2CB</td>
+<td class="instruction">LD ($FE3A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ce"></span>A2CE</td>
+<td class="instruction">LD HL,$DBB8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d1"></span>A2D1</td>
+<td class="instruction">LD ($FE34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d4"></span>A2D4</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d5"></span>A2D5</td>
+<td class="instruction">CALL <a href="8660.html">Project_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d8"></span>A2D8</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a2ed">Play_Game_EnemyShell_Visible</a> if the shell can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d9"></span>A2D9</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2da"></span>A2DA</td>
+<td class="instruction">LD A,($FE6E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2dd"></span>A2DD</td>
+<td class="instruction">JP Z,<a href="A122.html#a2ed">Play_Game_EnemyShell_Visible</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2e0"></span>A2E0</td>
+<td class="instruction">AND %11111011</td>
+<td class="comment-1" rowspan="2">The shell can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2e2"></span>A2E2</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2e5"></span>A2E5</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Pause, to make up for not drawing the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2e7"></span>A2E7</td>
+<td class="instruction">CALL <a href="9538.html">Pause_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ea"></span>A2EA</td>
+<td class="instruction">JP <a href="A122.html#a37b">Play_Game_Obstacles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a37b">Play_Game_Obstacles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a2ed"></span>
+<div class="comments">
+<div class="paragraph">
+The shell can be seen, so check whether it's hit an obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_Visible</td>
+<td class="address-2"><span id="a2ed"></span>A2ED</td>
+<td class="instruction">OR %00000100</td>
+<td class="comment-1" rowspan="2">The shell can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ef"></span>A2EF</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2f2"></span>A2F2</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a33e">Play_Game_EnemyShell_TestPosition</a> if the obstacle in view is the low block, or if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2f4"></span>A2F4</td>
+<td class="instruction">JP Z,<a href="A122.html#a33e">Play_Game_EnemyShell_TestPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2f7"></span>A2F7</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a323">Play_Game_EnemyShell_TestCube</a> if the obstacle in view is a cube.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2f9"></span>A2F9</td>
+<td class="instruction">JP Z,<a href="A122.html#a323">Play_Game_EnemyShell_TestCube</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2fc"></span>A2FC</td>
+<td class="instruction">LD HL,($FE20)</td>
+<td class="comment-1" rowspan="6">Find half of the width of the pyramid. Unlike the player's shells, the whole width stops this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ff"></span>A2FF</td>
+<td class="instruction">LD DE,($FE22)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a303"></span>A303</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a305"></span>A305</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a307"></span>A307</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a309"></span>A309</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a30a"></span>A30A</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="5">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the shell is on the left of the pyramid.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a30b"></span>A30B</td>
+<td class="instruction">LD BC,($FE3C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a30f"></span>A30F</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a311"></span>A311</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a312"></span>A312</td>
+<td class="instruction">JP P,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a315"></span>A315</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the shell is on the right of the pyramid.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a316"></span>A316</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a317"></span>A317</td>
+<td class="instruction">LD BC,($FE3E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a31b"></span>A31B</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a31d"></span>A31D</td>
+<td class="instruction">JP M,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a320"></span>
+<div class="comments">
+<div class="paragraph">
+The shell is lined up with the pyramid.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a320"></span>A320</td>
+<td class="instruction">JP <a href="A122.html#a34d">Play_Game_EnemyShell_TestDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a34d">Play_Game_EnemyShell_TestDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a323"></span>
+<div class="comments">
+<div class="paragraph">
+The obstacle is a cube.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_TestCube</td>
+<td class="address-2"><span id="a323"></span>A323</td>
+<td class="instruction">LD HL,($FE20)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the shell is on the right of the cube.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a326"></span>A326</td>
+<td class="instruction">LD DE,($FE3E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a32a"></span>A32A</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a32c"></span>A32C</td>
+<td class="instruction">JP M,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a32f"></span>A32F</td>
+<td class="instruction">LD HL,($FE22)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the shell is on the left of the cube.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a332"></span>A332</td>
+<td class="instruction">LD DE,($FE3C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a336"></span>A336</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a338"></span>A338</td>
+<td class="instruction">JP P,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a33b"></span>
+<div class="comments">
+<div class="paragraph">
+The shell is lined up with the cube.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a33b"></span>A33B</td>
+<td class="instruction">JP <a href="A122.html#a34d">Play_Game_EnemyShell_TestDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a34d">Play_Game_EnemyShell_TestDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a33e"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the real positions instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_TestPosition</td>
+<td class="address-2"><span id="a33e"></span>A33E</td>
+<td class="instruction">LD A,($FEE9)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the shell is off to one side of the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a341"></span>A341</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a342"></span>A342</td>
+<td class="instruction">LD A,($FEB5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a345"></span>A345</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a346"></span>A346</td>
+<td class="instruction">ADD A,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a348"></span>A348</td>
+<td class="instruction">SUB $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a34a"></span>A34A</td>
+<td class="instruction">JP NC,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_TestDistance</td>
+<td class="address-2"><span id="a34d"></span>A34D</td>
+<td class="instruction">LD A,($FEEB)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the shell isn't at the same distance as the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a350"></span>A350</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a351"></span>A351</td>
+<td class="instruction">LD A,($FEB7)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a354"></span>A354</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a355"></span>A355</td>
+<td class="instruction">ADD A,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a357"></span>A357</td>
+<td class="instruction">SUB $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a359"></span>A359</td>
+<td class="instruction">JP NC,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a35c"></span>
+<div class="comments">
+<div class="paragraph">
+The obstacle has stopped the shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a35c"></span>A35C</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a35f"></span>A35F</td>
+<td class="instruction">AND %11111011</td>
+<td class="comment-1" rowspan="2">Remove the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a361"></span>A361</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a364"></span>A364</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a367"></span>A367</td>
+<td class="instruction">OR %00000100</td>
+<td class="comment-1" rowspan="2">Start the shell's explosion.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a369"></span>A369</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a36c"></span>A36C</td>
+<td class="instruction">JP <a href="A122.html#a37b">Play_Game_Obstacles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a37b">Play_Game_Obstacles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a36f"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing has been hit. A hit on an enemy also ends up here, which draws the shell one last time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_EnemyShell_Draw</td>
+<td class="address-2"><span id="a36f"></span>A36F</td>
+<td class="instruction">LD HL,$D488</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="D488.html">Model_Shell_Lines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a372"></span>A372</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="4">Draw the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a373"></span>A373</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a375"></span>A375</td>
+<td class="instruction">LD ($FE02),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a378"></span>A378</td>
+<td class="instruction">CALL <a href="805C.html">Draw_Lines</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a37b"></span>
+<div class="comments">
+<div class="paragraph">
+Find the nearest obstacle which is in front of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles</td>
+<td class="address-2"><span id="a37b"></span>A37B</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a37d"></span>A37D</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a37f"></span>A37F</td>
+<td class="instruction">LD B,$7C</td>
+<td class="comment-1" rowspan="3">Start with an obstacle which is too far away to see.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a381"></span>A381</td>
+<td class="instruction">LD H,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a383"></span>A383</td>
+<td class="instruction">LD ($FEEA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a386"></span>A386</td>
+<td class="instruction">LD HL,$D554</td>
+<td class="comment-1" rowspan="2">Start with no obstacle, but have the pyramid's lines ready.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a389"></span>A389</td>
+<td class="instruction">LD C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a38b"></span>A38B</td>
+<td class="instruction">LD A,($FE9B)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a3af">Play_Game_Obstacles_TestSecond</a> if the first obstacle isn't close enough.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a38e"></span>A38E</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a38f"></span>A38F</td>
+<td class="instruction">JP NC,<a href="A122.html#a3af">Play_Game_Obstacles_TestSecond</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a392"></span>A392</td>
+<td class="instruction">LD A,($FE99)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a3af">Play_Game_Obstacles_TestSecond</a> if the first obstacle is off to one side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a395"></span>A395</td>
+<td class="instruction">ADD A,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a397"></span>A397</td>
+<td class="instruction">SUB $46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a399"></span>A399</td>
+<td class="instruction">JP NC,<a href="A122.html#a3af">Play_Game_Obstacles_TestSecond</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a39c"></span>A39C</td>
+<td class="instruction">LD HL,($FE98)</td>
+<td class="comment-1" rowspan="4">Use the first obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a39f"></span>A39F</td>
+<td class="instruction">LD ($FEE8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3a2"></span>A3A2</td>
+<td class="instruction">LD DE,($FE9A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3a6"></span>A3A6</td>
+<td class="instruction">LD ($FEEA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3a9"></span>A3A9</td>
+<td class="instruction">LD B,D</td>
+<td class="comment-1" rowspan="3">This is a cube.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3aa"></span>A3AA</td>
+<td class="instruction">LD C,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3ac"></span>A3AC</td>
+<td class="instruction">LD HL,$D4A2</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_TestSecond</td>
+<td class="address-2"><span id="a3af"></span>A3AF</td>
+<td class="instruction">LD A,($FE9F)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a3d0">Play_Game_Obstacles_TestThird</a> if the second obstacle isn't closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3b2"></span>A3B2</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3b3"></span>A3B3</td>
+<td class="instruction">JP NC,<a href="A122.html#a3d0">Play_Game_Obstacles_TestThird</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3b6"></span>A3B6</td>
+<td class="instruction">LD A,($FE9D)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a3d0">Play_Game_Obstacles_TestThird</a> if the second obstacle is off to one side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3b9"></span>A3B9</td>
+<td class="instruction">ADD A,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3bb"></span>A3BB</td>
+<td class="instruction">SUB $46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3bd"></span>A3BD</td>
+<td class="instruction">JP NC,<a href="A122.html#a3d0">Play_Game_Obstacles_TestThird</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3c0"></span>A3C0</td>
+<td class="instruction">LD HL,($FE9C)</td>
+<td class="comment-1" rowspan="4">Use the second obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3c3"></span>A3C3</td>
+<td class="instruction">LD ($FEE8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3c6"></span>A3C6</td>
+<td class="instruction">LD DE,($FE9E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3ca"></span>A3CA</td>
+<td class="instruction">LD B,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3cb"></span>A3CB</td>
+<td class="instruction">LD C,$02</td>
+<td class="comment-1" rowspan="2">This is a cube too.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3cd"></span>A3CD</td>
+<td class="instruction">LD HL,$D4A2</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_TestThird</td>
+<td class="address-2"><span id="a3d0"></span>A3D0</td>
+<td class="instruction">LD A,($FEA3)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a3f1">Play_Game_Obstacles_TestFourth</a> if the third obstacle isn't closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3d3"></span>A3D3</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3d4"></span>A3D4</td>
+<td class="instruction">JP NC,<a href="A122.html#a3f1">Play_Game_Obstacles_TestFourth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3d7"></span>A3D7</td>
+<td class="instruction">LD A,($FEA1)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a3f1">Play_Game_Obstacles_TestFourth</a> if the third obstacle is off to one side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3da"></span>A3DA</td>
+<td class="instruction">ADD A,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3dc"></span>A3DC</td>
+<td class="instruction">SUB $46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3de"></span>A3DE</td>
+<td class="instruction">JP NC,<a href="A122.html#a3f1">Play_Game_Obstacles_TestFourth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3e1"></span>A3E1</td>
+<td class="instruction">LD HL,($FEA0)</td>
+<td class="comment-1" rowspan="3">Use the third obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3e4"></span>A3E4</td>
+<td class="instruction">LD ($FEE8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3e7"></span>A3E7</td>
+<td class="instruction">LD DE,($FEA2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3eb"></span>A3EB</td>
+<td class="instruction">LD C,$03</td>
+<td class="comment-1" rowspan="3">This is a pyramid.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3ed"></span>A3ED</td>
+<td class="instruction">LD B,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3ee"></span>A3EE</td>
+<td class="instruction">LD HL,$D554</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_TestFourth</td>
+<td class="address-2"><span id="a3f1"></span>A3F1</td>
+<td class="instruction">LD A,($FEA7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a411">Play_Game_Obstacles_NearestFound</a> if the fourth obstacle isn't closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3f4"></span>A3F4</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3f5"></span>A3F5</td>
+<td class="instruction">JP NC,<a href="A122.html#a411">Play_Game_Obstacles_NearestFound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3f8"></span>A3F8</td>
+<td class="instruction">LD A,($FEA5)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a411">Play_Game_Obstacles_NearestFound</a> if the fourth obstacle is off to one side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3fb"></span>A3FB</td>
+<td class="instruction">ADD A,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3fd"></span>A3FD</td>
+<td class="instruction">SUB $46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3ff"></span>A3FF</td>
+<td class="instruction">JP NC,<a href="A122.html#a411">Play_Game_Obstacles_NearestFound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a402"></span>A402</td>
+<td class="instruction">LD HL,($FEA4)</td>
+<td class="comment-1" rowspan="3">Use the fourth obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a405"></span>A405</td>
+<td class="instruction">LD ($FEE8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a408"></span>A408</td>
+<td class="instruction">LD DE,($FEA6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a40c"></span>A40C</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="2">This is the low block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a40e"></span>A40E</td>
+<td class="instruction">LD HL,$D5F6</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_NearestFound</td>
+<td class="address-2"><span id="a411"></span>A411</td>
+<td class="instruction">LD ($FE02),HL</td>
+<td class="comment-1" rowspan="1">Set which lines to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a414"></span>A414</td>
+<td class="instruction">LD HL,$84D0</td>
+<td class="comment-1" rowspan="4">Set the edges so that nothing covers any of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a417"></span>A417</td>
+<td class="instruction">LD ($FE20),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a41a"></span>A41A</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a41b"></span>A41B</td>
+<td class="instruction">LD ($FE22),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a41e"></span>A41E</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a5ae">Play_Game_DrawView</a> if there aren't any obstacles to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a41f"></span>A41F</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a420"></span>A420</td>
+<td class="instruction">JP Z,<a href="A122.html#a5ae">Play_Game_DrawView</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a423"></span>A423</td>
+<td class="instruction">LD HL,($FEE8)</td>
+<td class="comment-1" rowspan="4">Set where the obstacle is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a426"></span>A426</td>
+<td class="instruction">LD ($FEEA),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a42a"></span>A42A</td>
+<td class="instruction">LD ($FE4A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a42d"></span>A42D</td>
+<td class="instruction">LD ($FE4C),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a431"></span>A431</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a434"></span>A434</td>
+<td class="instruction">AND %11111100</td>
+<td class="comment-1" rowspan="3">Store which kind of obstacle is in view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a436"></span>A436</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a437"></span>A437</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a43a"></span>
+<div class="comments">
+<div class="paragraph">
+All of the obstacles share one direction. Nudge it when it's at an angle which would look wrong from this side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a43a"></span>A43A</td>
+<td class="instruction">LD DE,$0000</td>
+<td class="comment-1" rowspan="1">Start with no change to the direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a43d"></span>A43D</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a463">Play_Game_Obstacles_OnRight</a> if the obstacle is to the right of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a43e"></span>A43E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a43f"></span>A43F</td>
+<td class="instruction">JP P,<a href="A122.html#a463">Play_Game_Obstacles_OnRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a442"></span>A442</td>
+<td class="instruction">LD HL,($FEA8)</td>
+<td class="comment-1" rowspan="6">Jump to <a href="A122.html#a458">Play_Game_Obstacles_LeftFirstHalf</a> if the direction is in the first half of the turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a445"></span>A445</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a447"></span>A447</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a448"></span>A448</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a449"></span>A449</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a44a"></span>A44A</td>
+<td class="instruction">JP P,<a href="A122.html#a458">Play_Game_Obstacles_LeftFirstHalf</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a44d"></span>A44D</td>
+<td class="instruction">CP $FB</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a> if the angle is almost straight on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a44f"></span>A44F</td>
+<td class="instruction">JP NC,<a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a452"></span>A452</td>
+<td class="instruction">LD DE,$0080</td>
+<td class="comment-1" rowspan="1">Turn the obstacle by a quarter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a455"></span>A455</td>
+<td class="instruction">JP <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a458"></span>
+<div class="comments">
+<div class="paragraph">
+The direction is in the first half of the turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_LeftFirstHalf</td>
+<td class="address-2"><span id="a458"></span>A458</td>
+<td class="instruction">CP $40</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a> if the angle doesn't need to change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a45a"></span>A45A</td>
+<td class="instruction">JP C,<a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a45d"></span>A45D</td>
+<td class="instruction">LD DE,$FF80</td>
+<td class="comment-1" rowspan="1">Turn the obstacle back by a quarter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a460"></span>A460</td>
+<td class="instruction">JP <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a463"></span>
+<div class="comments">
+<div class="paragraph">
+The obstacle is to the right of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_OnRight</td>
+<td class="address-2"><span id="a463"></span>A463</td>
+<td class="instruction">LD HL,($FEA8)</td>
+<td class="comment-1" rowspan="6">Jump to <a href="A122.html#a474">Play_Game_Obstacles_RightFirstHalf</a> if the direction is in the first half of the turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a466"></span>A466</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a468"></span>A468</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a469"></span>A469</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a46a"></span>A46A</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a46b"></span>A46B</td>
+<td class="instruction">JP P,<a href="A122.html#a474">Play_Game_Obstacles_RightFirstHalf</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a46e"></span>A46E</td>
+<td class="instruction">LD DE,$0080</td>
+<td class="comment-1" rowspan="1">Turn the obstacle by a quarter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a471"></span>A471</td>
+<td class="instruction">JP <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a474"></span>
+<div class="comments">
+<div class="paragraph">
+The direction is in the first half of the turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_RightFirstHalf</td>
+<td class="address-2"><span id="a474"></span>A474</td>
+<td class="instruction">CP $44</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a> if the angle doesn't need to change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a476"></span>A476</td>
+<td class="instruction">JP C,<a href="A122.html#a47c">Play_Game_Obstacles_StoreDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a479"></span>A479</td>
+<td class="instruction">LD DE,$FF80</td>
+<td class="comment-1" rowspan="1">Turn the obstacle back by a quarter.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_StoreDirection</td>
+<td class="address-2"><span id="a47c"></span>A47C</td>
+<td class="instruction">LD HL,($FEA8)</td>
+<td class="comment-1" rowspan="6">Store the new direction, keeping it in range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a47f"></span>A47F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a480"></span>A480</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a481"></span>A481</td>
+<td class="instruction">AND %00000001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a483"></span>A483</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a484"></span>A484</td>
+<td class="instruction">LD ($FEA8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a487"></span>A487</td>
+<td class="instruction">LD HL,$D9D8</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE42.html">Model_ForwardsPointer</a> at <a href="D9D8.html">Model_Obstacle_Forwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a48a"></span>A48A</td>
+<td class="instruction">LD ($FE42),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a48d"></span>A48D</td>
+<td class="instruction">LD HL,$DACC</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE46.html">Model_SidewaysPointer</a> at <a href="DACC.html">Model_Obstacle_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a490"></span>A490</td>
+<td class="instruction">LD ($FE46),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a493"></span>A493</td>
+<td class="instruction">LD HL,$DD36</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE32.html">SidewaysPositions_Pointer</a> at <a href="DCD2.html">DD36</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a496"></span>A496</td>
+<td class="instruction">LD ($FE32),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a499"></span>A499</td>
+<td class="instruction">LD HL,$DDE6</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE36.html">Distances_Pointer</a> at <a href="DD82.html">DDE6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a49c"></span>A49C</td>
+<td class="instruction">LD ($FE36),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a49f"></span>A49F</td>
+<td class="instruction">LD HL,($FEA8)</td>
+<td class="comment-1" rowspan="3">Fetch the direction of the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a2"></span>A4A2</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a4"></span>A4A4</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a6"></span>A4A6</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Turn the obstacle's 07 points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a8"></span>A4A8</td>
+<td class="instruction">CALL <a href="88EA.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ab"></span>A4AB</td>
+<td class="instruction">LD HL,$DBC0</td>
+<td class="comment-1" rowspan="6">Set where the heights are, and where the screen positions go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ae"></span>A4AE</td>
+<td class="instruction">LD ($FE34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b1"></span>A4B1</td>
+<td class="instruction">LD HL,$DE9E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b4"></span>A4B4</td>
+<td class="instruction">LD ($FE38),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b7"></span>A4B7</td>
+<td class="instruction">LD HL,$DED6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ba"></span>A4BA</td>
+<td class="instruction">LD ($FE3A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4bd"></span>A4BD</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4bf"></span>A4BF</td>
+<td class="instruction">CALL <a href="8660.html">Project_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c2"></span>A4C2</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a4e1">Play_Game_Obstacles_Visible</a> if the obstacle can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c3"></span>A4C3</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c4"></span>A4C4</td>
+<td class="instruction">LD A,($FE6E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c7"></span>A4C7</td>
+<td class="instruction">JP Z,<a href="A122.html#a4e1">Play_Game_Obstacles_Visible</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ca"></span>A4CA</td>
+<td class="instruction">AND %11111100</td>
+<td class="comment-1" rowspan="2">There's no obstacle in view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4cc"></span>A4CC</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4cf"></span>A4CF</td>
+<td class="instruction">LD HL,$84D0</td>
+<td class="comment-1" rowspan="4">Set the edges so that nothing covers any of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d2"></span>A4D2</td>
+<td class="instruction">LD ($FE20),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d5"></span>A4D5</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d6"></span>A4D6</td>
+<td class="instruction">LD ($FE22),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d9"></span>A4D9</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Pause, to make up for not drawing the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4db"></span>A4DB</td>
+<td class="instruction">CALL <a href="9538.html">Pause_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4de"></span>A4DE</td>
+<td class="instruction">JP <a href="A122.html#a5ae">Play_Game_DrawView</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a5ae">Play_Game_DrawView</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a4e1"></span>
+<div class="comments">
+<div class="paragraph">
+The obstacle can be seen. The points are always those of the low block, so the other two shapes are made by moving them once they're on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_Visible</td>
+<td class="address-2"><span id="a4e1"></span>A4E1</td>
+<td class="instruction">AND %11111100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4e3"></span>A4E3</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep this in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4e4"></span>A4E4</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4e7"></span>A4E7</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="3">Store which kind of obstacle can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4e9"></span>A4E9</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ea"></span>A4EA</td>
+<td class="instruction">LD ($FE6E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ed"></span>A4ED</td>
+<td class="instruction">LD HL,($FE3C)</td>
+<td class="comment-1" rowspan="4">Store the edges of the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4f0"></span>A4F0</td>
+<td class="instruction">LD ($FE20),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4f3"></span>A4F3</td>
+<td class="instruction">LD HL,($FE3E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4f6"></span>A4F6</td>
+<td class="instruction">LD ($FE22),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4f9"></span>A4F9</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a> if it's the low block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4fb"></span>A4FB</td>
+<td class="instruction">JP Z,<a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4fe"></span>A4FE</td>
+<td class="instruction">BIT 0,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a526">Play_Game_Obstacles_MakeCube</a> if it's a cube.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a500"></span>A500</td>
+<td class="instruction">JP Z,<a href="A122.html#a526">Play_Game_Obstacles_MakeCube</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a503"></span>A503</td>
+<td class="instruction">LD HL,($DECE)</td>
+<td class="comment-1" rowspan="7">Make the pyramid's point twice as high as the low block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a506"></span>A506</td>
+<td class="instruction">LD DE,($DED4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a50a"></span>A50A</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a50b"></span>A50B</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a50d"></span>A50D</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a50e"></span>A50E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a50f"></span>A50F</td>
+<td class="instruction">LD ($DECE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a512"></span>A512</td>
+<td class="instruction">LD DE,($DE96)</td>
+<td class="comment-1" rowspan="7">Move the point to halfway between two opposite corners.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a516"></span>A516</td>
+<td class="instruction">LD HL,($DE92)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a519"></span>A519</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a51b"></span>A51B</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a51d"></span>A51D</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a51f"></span>A51F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a520"></span>A520</td>
+<td class="instruction">LD ($DE96),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a523"></span>A523</td>
+<td class="instruction">JP <a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a526"></span>
+<div class="comments">
+<div class="paragraph">
+Cubes are twice as high as the low block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_MakeCube</td>
+<td class="address-2"><span id="a526"></span>A526</td>
+<td class="instruction">LD HL,($DECE)</td>
+<td class="comment-1" rowspan="7">Make the first of the top corners twice as high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a529"></span>A529</td>
+<td class="instruction">LD DE,($DED4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a52d"></span>A52D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a52e"></span>A52E</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a530"></span>A530</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a531"></span>A531</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a532"></span>A532</td>
+<td class="instruction">LD ($DECE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a535"></span>A535</td>
+<td class="instruction">LD HL,($DECC)</td>
+<td class="comment-1" rowspan="7">Make the second of the top corners twice as high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a538"></span>A538</td>
+<td class="instruction">LD DE,($DED2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a53c"></span>A53C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a53d"></span>A53D</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a53f"></span>A53F</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a540"></span>A540</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a541"></span>A541</td>
+<td class="instruction">LD ($DECC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a544"></span>A544</td>
+<td class="instruction">LD HL,($DECA)</td>
+<td class="comment-1" rowspan="7">Make the last of the top corners twice as high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a547"></span>A547</td>
+<td class="instruction">LD DE,($DED0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54b"></span>A54B</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54c"></span>A54C</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54e"></span>A54E</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54f"></span>A54F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a550"></span>A550</td>
+<td class="instruction">LD ($DECA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a553"></span>A553</td>
+<td class="instruction">LD DE,$0080</td>
+<td class="comment-1" rowspan="1">The centre is 80 columns across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a556"></span>A556</td>
+<td class="instruction">LD HL,($FE20)</td>
+<td class="comment-1" rowspan="2">Find the right edge of the cube.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a559"></span>A559</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55a"></span>A55A</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a571">Play_Game_Obstacles_OffRight</a> if the cube goes off the right of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55b"></span>A55B</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55d"></span>A55D</td>
+<td class="instruction">JP P,<a href="A122.html#a571">Play_Game_Obstacles_OffRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a560"></span>A560</td>
+<td class="instruction">LD HL,($FE22)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a> if the cube doesn't go off the left of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a563"></span>A563</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a564"></span>A564</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a565"></span>A565</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a566"></span>A566</td>
+<td class="instruction">JP P,<a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a569"></span>A569</td>
+<td class="instruction">LD HL,$E740</td>
+<td class="comment-1" rowspan="2">Mark the left of the buffer, so that <a href="8F53.html">Draw_Landscape_BehindObjects</a> knows that there's a cube in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56c"></span>A56C</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56e"></span>A56E</td>
+<td class="instruction">JP <a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a576">Play_Game_Obstacles_ChooseLines</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a571"></span>
+<div class="comments">
+<div class="paragraph">
+The block goes off the right of the view.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_OffRight</td>
+<td class="address-2"><span id="a571"></span>A571</td>
+<td class="instruction">LD HL,$E75F</td>
+<td class="comment-1" rowspan="2">Mark the right of the buffer instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a574"></span>A574</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a576"></span>
+<div class="comments">
+<div class="paragraph">
+Each kind of obstacle has three lists of lines, for the sides which are facing the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_ChooseLines</td>
+<td class="address-2"><span id="a576"></span>A576</td>
+<td class="instruction">LD HL,($DE9C)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a596">Play_Game_Obstacles_FirstSide</a> if only the first side can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a579"></span>A579</td>
+<td class="instruction">LD DE,($DE9A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57d"></span>A57D</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57f"></span>A57F</td>
+<td class="instruction">JP P,<a href="A122.html#a596">Play_Game_Obstacles_FirstSide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a582"></span>A582</td>
+<td class="instruction">LD HL,($DE98)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a590">Play_Game_Obstacles_BothSides</a> if both sides can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a585"></span>A585</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a587"></span>A587</td>
+<td class="instruction">JP P,<a href="A122.html#a590">Play_Game_Obstacles_BothSides</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58a"></span>A58A</td>
+<td class="instruction">LD HL,$003C</td>
+<td class="comment-1" rowspan="1">Use the second list, for just the other side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58d"></span>A58D</td>
+<td class="instruction">JP <a href="A122.html#a59c">Play_Game_Obstacles_ChooseObstacle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a59c">Play_Game_Obstacles_ChooseObstacle</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a590"></span>
+<div class="comments">
+<div class="paragraph">
+A corner is facing the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_BothSides</td>
+<td class="address-2"><span id="a590"></span>A590</td>
+<td class="instruction">LD HL,$0078</td>
+<td class="comment-1" rowspan="1">Use the third list, for both sides.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a593"></span>A593</td>
+<td class="instruction">JP <a href="A122.html#a59c">Play_Game_Obstacles_ChooseObstacle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a59c">Play_Game_Obstacles_ChooseObstacle</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a596"></span>
+<div class="comments">
+<div class="paragraph">
+Only the first side is facing the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_FirstSide</td>
+<td class="address-2"><span id="a596"></span>A596</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="2">Use the first list. The value in <span class="register">DE</span> isn't used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a599"></span>A599</td>
+<td class="instruction">LD DE,$FF80</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Obstacles_ChooseObstacle</td>
+<td class="address-2"><span id="a59c"></span>A59C</td>
+<td class="instruction">LD BC,($FE02)</td>
+<td class="comment-1" rowspan="3">Move on to the right list for this kind of obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5a0"></span>A5A0</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5a1"></span>A5A1</td>
+<td class="instruction">LD ($FE02),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5a4"></span>A5A4</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5a5"></span>A5A5</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5a7"></span>A5A7</td>
+<td class="instruction">CALL <a href="805C.html">Draw_Lines</a></td>
+<td class="comment-1" rowspan="1">Call <a href="805C.html">Draw_Lines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5aa"></span>A5AA</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ac"></span>A5AC</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a5ae"></span>
+<div class="comments">
+<div class="paragraph">
+Add everything else to the picture.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Before the landscape is drawn</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="view-objects" src="../images/scr/view-objects.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView</td>
+<td class="address-2"><span id="a5ae"></span>A5AE</td>
+<td class="instruction">CALL <a href="8D68.html">Find_ClearSections</a></td>
+<td class="comment-1" rowspan="1">Find where the landscape can be copied quickly.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5b1"></span>A5B1</td>
+<td class="instruction">CALL <a href="8E08.html">Find_Landscape_BehindObjects</a></td>
+<td class="comment-1" rowspan="1">Find where the landscape has something in front of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5b4"></span>A5B4</td>
+<td class="instruction">CALL <a href="8E38.html">Draw_Landscape</a></td>
+<td class="comment-1" rowspan="1">Draw the easy parts of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5b7"></span>A5B7</td>
+<td class="instruction">CALL <a href="8F53.html">Draw_Landscape_BehindObjects</a></td>
+<td class="comment-1" rowspan="1">Draw the rest of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ba"></span>A5BA</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5bb"></span>A5BB</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5bd"></span>A5BD</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="3">Call <a href="AA5D.html">Draw_Explosions</a> if there are any explosions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5c0"></span>A5C0</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5c1"></span>A5C1</td>
+<td class="instruction">CALL NZ,<a href="AA5D.html">Draw_Explosions</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5c4"></span>A5C4</td>
+<td class="instruction">LD HL,$E740</td>
+<td class="comment-1" rowspan="2">Remove the mark from the left of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5c7"></span>A5C7</td>
+<td class="instruction">RES 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5c9"></span>A5C9</td>
+<td class="instruction">LD HL,$E75F</td>
+<td class="comment-1" rowspan="2">Remove the mark from the right of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5cc"></span>A5CC</td>
+<td class="instruction">RES 7,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a5ce"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">The finished picture</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="view-finished" src="../images/scr/view-finished.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ce"></span>A5CE</td>
+<td class="instruction">CALL <a href="8C3C.html">Display_View</a></td>
+<td class="comment-1" rowspan="1">Show the finished picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d1"></span>A5D1</td>
+<td class="instruction">LD HL,$84D0</td>
+<td class="comment-1" rowspan="4">Forget the enemy's edges, ready for the next picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d4"></span>A5D4</td>
+<td class="instruction">LD ($FE1C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d7"></span>A5D7</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d8"></span>A5D8</td>
+<td class="instruction">LD ($FE1E),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a5db"></span>
+<div class="comments">
+<div class="paragraph">
+Start the next picture by drawing the gunsight. It closes in when there's an enemy in it.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Normal</th>
+<th colspan="1" rowspan="1">Enemy in the gunsight</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="gunsight-normal" src="../images/scr/gunsight-normal.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="gunsight-closed" src="../images/scr/gunsight-closed.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5db"></span>A5DB</td>
+<td class="instruction">LD A,($FE58)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a625">Play_Game_DrawView_StraightCorners</a> if there's no enemy in the gunsight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5de"></span>A5DE</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5df"></span>A5DF</td>
+<td class="instruction">JP Z,<a href="A122.html#a625">Play_Game_DrawView_StraightCorners</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e2"></span>A5E2</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">The gunsight only closes in for one picture at a time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e3"></span>A5E3</td>
+<td class="instruction">LD ($FE58),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e6"></span>A5E6</td>
+<td class="instruction">LD HL,$E82C</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the top left corner of the gunsight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e9"></span>A5E9</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5eb"></span>A5EB</td>
+<td class="instruction">LD C,$40</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_DiagonalTopLeft_Loop</td>
+<td class="address-2"><span id="a5ed"></span>A5ED</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="6">Draw a diagonal line which slopes inwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ee"></span>A5EE</td>
+<td class="instruction">RR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f0"></span>A5F0</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f1"></span>A5F1</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f2"></span>A5F2</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f3"></span>A5F3</td>
+<td class="instruction">DJNZ <a href="A122.html#a5ed">Play_Game_DrawView_DiagonalTopLeft_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f5"></span>A5F5</td>
+<td class="instruction">LD HL,$E833</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the top right corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f8"></span>A5F8</td>
+<td class="instruction">LD C,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5fa"></span>A5FA</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_DiagonalTopRight_Loop</td>
+<td class="address-2"><span id="a5fc"></span>A5FC</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="6">Draw a diagonal line which slopes inwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5fd"></span>A5FD</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ff"></span>A5FF</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a600"></span>A600</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a601"></span>A601</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a602"></span>A602</td>
+<td class="instruction">DJNZ <a href="A122.html#a5fc">Play_Game_DrawView_DiagonalTopRight_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a604"></span>A604</td>
+<td class="instruction">LD HL,$EF0C</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the bottom left corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a607"></span>A607</td>
+<td class="instruction">LD C,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a609"></span>A609</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_DiagonalBottomLeft_Loop</td>
+<td class="address-2"><span id="a60b"></span>A60B</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="6">Draw a diagonal line which slopes inwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a60c"></span>A60C</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a60e"></span>A60E</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a60f"></span>A60F</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a610"></span>A610</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a611"></span>A611</td>
+<td class="instruction">DJNZ <a href="A122.html#a60b">Play_Game_DrawView_DiagonalBottomLeft_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a613"></span>A613</td>
+<td class="instruction">LD HL,$EF13</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the bottom right corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a616"></span>A616</td>
+<td class="instruction">LD C,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a618"></span>A618</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_DiagonalBottomRight_Loop</td>
+<td class="address-2"><span id="a61a"></span>A61A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="6">Draw a diagonal line which slopes inwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a61b"></span>A61B</td>
+<td class="instruction">RR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a61d"></span>A61D</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a61e"></span>A61E</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a61f"></span>A61F</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a620"></span>A620</td>
+<td class="instruction">DJNZ <a href="A122.html#a61a">Play_Game_DrawView_DiagonalBottomRight_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a622"></span>A622</td>
+<td class="instruction">JP <a href="A122.html#a64d">Play_Game_DrawView_GunsightLines</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a64d">Play_Game_DrawView_GunsightLines</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a625"></span>
+<div class="comments">
+<div class="paragraph">
+There's no enemy in the gunsight, so all four corners are straight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_StraightCorners</td>
+<td class="address-2"><span id="a625"></span>A625</td>
+<td class="instruction">LD HL,$E82C</td>
+<td class="comment-1" rowspan="5">Draw the top left corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a628"></span>A628</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_StraightTopLeft_Loop</td>
+<td class="address-2"><span id="a62a"></span>A62A</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a62c"></span>A62C</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a62d"></span>A62D</td>
+<td class="instruction">DJNZ <a href="A122.html#a62a">Play_Game_DrawView_StraightTopLeft_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a62f"></span>A62F</td>
+<td class="instruction">LD HL,$EF0C</td>
+<td class="comment-1" rowspan="5">Draw the bottom left corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a632"></span>A632</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_StraightBottomLeft_Loop</td>
+<td class="address-2"><span id="a634"></span>A634</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a636"></span>A636</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a637"></span>A637</td>
+<td class="instruction">DJNZ <a href="A122.html#a634">Play_Game_DrawView_StraightBottomLeft_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a639"></span>A639</td>
+<td class="instruction">LD HL,$E833</td>
+<td class="comment-1" rowspan="5">Draw the top right corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a63c"></span>A63C</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_StraightTopRight_Loop</td>
+<td class="address-2"><span id="a63e"></span>A63E</td>
+<td class="instruction">SET 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a640"></span>A640</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a641"></span>A641</td>
+<td class="instruction">DJNZ <a href="A122.html#a63e">Play_Game_DrawView_StraightTopRight_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a643"></span>A643</td>
+<td class="instruction">LD HL,$EF13</td>
+<td class="comment-1" rowspan="5">Draw the bottom right corner.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a646"></span>A646</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_StraightBottomRight_Loop</td>
+<td class="address-2"><span id="a648"></span>A648</td>
+<td class="instruction">SET 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a64a"></span>A64A</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a64b"></span>A64B</td>
+<td class="instruction">DJNZ <a href="A122.html#a648">Play_Game_DrawView_StraightBottomRight_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a64d"></span>
+<div class="comments">
+<div class="paragraph">
+The rest of the gunsight is always the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_GunsightLines</td>
+<td class="address-2"><span id="a64d"></span>A64D</td>
+<td class="instruction">LD HL,$E72C</td>
+<td class="comment-1" rowspan="6">Draw the line across the top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a650"></span>A650</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a652"></span>A652</td>
+<td class="instruction">LD A,$FF</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_TopLine_Loop</td>
+<td class="address-2"><span id="a654"></span>A654</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a655"></span>A655</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a656"></span>A656</td>
+<td class="instruction">DJNZ <a href="A122.html#a654">Play_Game_DrawView_TopLine_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a658"></span>A658</td>
+<td class="instruction">LD HL,$EF2C</td>
+<td class="comment-1" rowspan="5">Draw the line across the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a65b"></span>A65B</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_BottomLine_Loop</td>
+<td class="address-2"><span id="a65d"></span>A65D</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a65e"></span>A65E</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a65f"></span>A65F</td>
+<td class="instruction">DJNZ <a href="A122.html#a65d">Play_Game_DrawView_BottomLine_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a661"></span>A661</td>
+<td class="instruction">LD HL,$E710</td>
+<td class="comment-1" rowspan="5">Draw the line above the gunsight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a664"></span>A664</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_LineAbove_Loop</td>
+<td class="address-2"><span id="a666"></span>A666</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a668"></span>A668</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a669"></span>A669</td>
+<td class="instruction">DJNZ <a href="A122.html#a666">Play_Game_DrawView_LineAbove_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a66b"></span>A66B</td>
+<td class="instruction">LD HL,$F030</td>
+<td class="comment-1" rowspan="5">Draw the line below the gunsight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a66e"></span>A66E</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_DrawView_LineBelow_Loop</td>
+<td class="address-2"><span id="a670"></span>A670</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a672"></span>A672</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a673"></span>A673</td>
+<td class="instruction">DJNZ <a href="A122.html#a670">Play_Game_DrawView_LineBelow_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a675"></span>A675</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a677"></span>A677</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a679"></span>A679</td>
+<td class="instruction">LD A,($FEEC)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a685">Play_Game_Controls</a> if this is a real game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a67c"></span>A67C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a67d"></span>A67D</td>
+<td class="instruction">JP P,<a href="A122.html#a685">Play_Game_Controls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a680"></span>A680</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a681"></span>
+<div class="comments">
+<div class="paragraph">
+Unused. The demo returns above instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a681"></span>A681</td>
+<td class="instruction">JP <a href="A122.html#a692">Play_Game_Controls_StoreMovement</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a692">Play_Game_Controls_StoreMovement</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a684"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a684"></span>A684</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a685"></span>
+<div class="comments">
+<div class="paragraph">
+Find out what the player wants to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls</td>
+<td class="address-2"><span id="a685"></span>A685</td>
+<td class="instruction">CALL <a href="AD3E.html">Read_Joystick</a></td>
+<td class="comment-1" rowspan="1">Read the joystick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a688"></span>A688</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the joystick's movement on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a689"></span>A689</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a68b"></span>A68B</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a68d"></span>A68D</td>
+<td class="instruction">CALL <a href="9132.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="1">Read the keyboard.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a690"></span>A690</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Combine the two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a691"></span>A691</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a692"></span>
+<div class="comments">
+<div class="paragraph">
+Don't let the player drive through any of the obstacles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_StoreMovement</td>
+<td class="address-2"><span id="a692"></span>A692</td>
+<td class="instruction">LD ($FE56),A</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE56.html">Player_Movement</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a695"></span>A695</td>
+<td class="instruction">LD A,($FE99)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a6b0">Play_Game_Controls_TestSecondObstacle</a> if the first obstacle isn't directly in front or behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a698"></span>A698</td>
+<td class="instruction">ADD A,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a69a"></span>A69A</td>
+<td class="instruction">SUB $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a69c"></span>A69C</td>
+<td class="instruction">JP NC,<a href="A122.html#a6b0">Play_Game_Controls_TestSecondObstacle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a69f"></span>A69F</td>
+<td class="instruction">LD A,($FE9B)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the first obstacle is just behind, to stop the player from reversing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a2"></span>A6A2</td>
+<td class="instruction">ADD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a4"></span>A6A4</td>
+<td class="instruction">LD C,$BF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a6"></span>A6A6</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a9"></span>A6A9</td>
+<td class="instruction">SUB $0E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the first obstacle is just in front, to stop the player from moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ab"></span>A6AB</td>
+<td class="instruction">LD C,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ad"></span>A6AD</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_TestSecondObstacle</td>
+<td class="address-2"><span id="a6b0"></span>A6B0</td>
+<td class="instruction">LD A,($FE9D)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a6cb">Play_Game_Controls_TestThirdObstacle</a> if the second obstacle isn't directly in front or behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b3"></span>A6B3</td>
+<td class="instruction">ADD A,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b5"></span>A6B5</td>
+<td class="instruction">SUB $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b7"></span>A6B7</td>
+<td class="instruction">JP NC,<a href="A122.html#a6cb">Play_Game_Controls_TestThirdObstacle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ba"></span>A6BA</td>
+<td class="instruction">LD A,($FE9F)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the second obstacle is just behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6bd"></span>A6BD</td>
+<td class="instruction">ADD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6bf"></span>A6BF</td>
+<td class="instruction">LD C,$BF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c1"></span>A6C1</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c4"></span>A6C4</td>
+<td class="instruction">SUB $0E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the second obstacle is just in front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c6"></span>A6C6</td>
+<td class="instruction">LD C,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c8"></span>A6C8</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_TestThirdObstacle</td>
+<td class="address-2"><span id="a6cb"></span>A6CB</td>
+<td class="instruction">LD A,($FEA1)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a6e6">Play_Game_Controls_TestFourthObstacle</a> if the third obstacle isn't directly in front or behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ce"></span>A6CE</td>
+<td class="instruction">ADD A,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d0"></span>A6D0</td>
+<td class="instruction">SUB $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d2"></span>A6D2</td>
+<td class="instruction">JP NC,<a href="A122.html#a6e6">Play_Game_Controls_TestFourthObstacle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d5"></span>A6D5</td>
+<td class="instruction">LD A,($FEA3)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the third obstacle is just behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d8"></span>A6D8</td>
+<td class="instruction">ADD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6da"></span>A6DA</td>
+<td class="instruction">LD C,$BF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6dc"></span>A6DC</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6df"></span>A6DF</td>
+<td class="instruction">SUB $0E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the third obstacle is just in front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e1"></span>A6E1</td>
+<td class="instruction">LD C,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e3"></span>A6E3</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_TestFourthObstacle</td>
+<td class="address-2"><span id="a6e6"></span>A6E6</td>
+<td class="instruction">LD A,($FEA5)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a701">Play_Game_Controls_NotBlocked</a> if the fourth obstacle isn't directly in front or behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e9"></span>A6E9</td>
+<td class="instruction">ADD A,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6eb"></span>A6EB</td>
+<td class="instruction">SUB $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ed"></span>A6ED</td>
+<td class="instruction">JP NC,<a href="A122.html#a701">Play_Game_Controls_NotBlocked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f0"></span>A6F0</td>
+<td class="instruction">LD A,($FEA7)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the fourth obstacle is just behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f3"></span>A6F3</td>
+<td class="instruction">ADD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f5"></span>A6F5</td>
+<td class="instruction">LD C,$BF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f7"></span>A6F7</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6fa"></span>A6FA</td>
+<td class="instruction">SUB $0E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a70c">Play_Game_Controls_Blocked</a> if the fourth obstacle is just in front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6fc"></span>A6FC</td>
+<td class="instruction">LD C,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6fe"></span>A6FE</td>
+<td class="instruction">JP C,<a href="A122.html#a70c">Play_Game_Controls_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_NotBlocked</td>
+<td class="address-2"><span id="a701"></span>A701</td>
+<td class="instruction">LD HL,$CF9E</td>
+<td class="comment-1" rowspan="2">Remove the "MOTION OBSTRUCTED" image.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a704"></span>A704</td>
+<td class="instruction">CALL <a href="9476.html">Clear_PanelImage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a707"></span>A707</td>
+<td class="instruction">LD C,$FF</td>
+<td class="comment-1" rowspan="1">Allow any movement.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a709"></span>A709</td>
+<td class="instruction">JP <a href="A122.html#a714">Play_Game_Controls_LimitMovement</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a714">Play_Game_Controls_LimitMovement</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a70c"></span>
+<div class="comments">
+<div class="paragraph">
+There's an obstacle in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_Blocked</td>
+<td class="address-2"><span id="a70c"></span>A70C</td>
+<td class="instruction">LD HL,$CF9E</td>
+<td class="comment-1" rowspan="4">Draw the "MOTION OBSTRUCTED" image.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a70f"></span>A70F</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a710"></span>A710</td>
+<td class="instruction">CALL <a href="9452.html">Draw_PanelImage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a713"></span>A713</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Controls_LimitMovement</td>
+<td class="address-2"><span id="a714"></span>A714</td>
+<td class="instruction">LD A,($FE56)</td>
+<td class="comment-1" rowspan="3">Remove any movement which isn't allowed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a717"></span>A717</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a718"></span>A718</td>
+<td class="instruction">LD ($FE56),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a71b"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the player's turn. The landscape has 10 bytes in each column, so it scrolls by one or two columns.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a71b"></span>A71B</td>
+<td class="instruction">BIT 5,A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a728">Play_Game_ChooseTurn</a> if the player isn't turning left. Otherwise, there's no turn yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a71d"></span>A71D</td>
+<td class="instruction">LD DE,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a720"></span>A720</td>
+<td class="instruction">JR Z,<a href="A122.html#a728">Play_Game_ChooseTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a722"></span>A722</td>
+<td class="instruction">LD BC,$91EB</td>
+<td class="comment-1" rowspan="2">Use the left turn, which scrolls the landscape by one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a725"></span>A725</td>
+<td class="instruction">LD DE,$FFF0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a728"></span>
+<div class="comments">
+<div class="paragraph">
+The other three turns are checked in the same way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_ChooseTurn</td>
+<td class="address-2"><span id="a728"></span>A728</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a732">Play_Game_ChooseTurn_TestFastLeft</a> if the player isn't turning right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a72a"></span>A72A</td>
+<td class="instruction">JR Z,<a href="A122.html#a732">Play_Game_ChooseTurn_TestFastLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a72c"></span>A72C</td>
+<td class="instruction">LD BC,$924A</td>
+<td class="comment-1" rowspan="2">Use the right turn, which scrolls the landscape by one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a72f"></span>A72F</td>
+<td class="instruction">LD DE,$0010</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_ChooseTurn_TestFastLeft</td>
+<td class="address-2"><span id="a732"></span>A732</td>
+<td class="instruction">BIT 3,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a73c">Play_Game_ChooseTurn_TestFastRight</a> if the player isn't turning left quickly.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a734"></span>A734</td>
+<td class="instruction">JR Z,<a href="A122.html#a73c">Play_Game_ChooseTurn_TestFastRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a736"></span>A736</td>
+<td class="instruction">LD BC,$92AE</td>
+<td class="comment-1" rowspan="2">Use the fast left turn, which scrolls the landscape by two columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a739"></span>A739</td>
+<td class="instruction">LD DE,$FFE0</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_ChooseTurn_TestFastRight</td>
+<td class="address-2"><span id="a73c"></span>A73C</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a746">Play_Game_ChooseTurn_ScrollLandscape</a> if the player isn't turning right quickly.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a73e"></span>A73E</td>
+<td class="instruction">JR Z,<a href="A122.html#a746">Play_Game_ChooseTurn_ScrollLandscape</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a740"></span>A740</td>
+<td class="instruction">LD BC,$9312</td>
+<td class="comment-1" rowspan="2">Use the fast right turn, which scrolls the landscape by two columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a743"></span>A743</td>
+<td class="instruction">LD DE,$0020</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_ChooseTurn_ScrollLandscape</td>
+<td class="address-2"><span id="a746"></span>A746</td>
+<td class="instruction">LD HL,($FE2C)</td>
+<td class="comment-1" rowspan="2">Scroll the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a749"></span>A749</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a74a"></span>A74A</td>
+<td class="instruction">LD ($FE5C),BC</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE5C.html">Turn_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a74e"></span>A74E</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep a copy of the movement in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a74f"></span>A74F</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a757">Play_Game_ChooseTurn_TestLandscapeStart</a> if the landscape hasn't gone past its end.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a750"></span>A750</td>
+<td class="instruction">CP $79</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a752"></span>A752</td>
+<td class="instruction">JP M,<a href="A122.html#a757">Play_Game_ChooseTurn_TestLandscapeStart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a755"></span>A755</td>
+<td class="instruction">LD H,$69</td>
+<td class="comment-1" rowspan="1">Go back to the start of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_ChooseTurn_TestLandscapeStart</td>
+<td class="address-2"><span id="a757"></span>A757</td>
+<td class="instruction">CP $69</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a75e">Play_Game_ChooseTurn_StoreLandscape</a> if the landscape hasn't gone past its start.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a759"></span>A759</td>
+<td class="instruction">JP P,<a href="A122.html#a75e">Play_Game_ChooseTurn_StoreLandscape</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a75c"></span>A75C</td>
+<td class="instruction">LD H,$78</td>
+<td class="comment-1" rowspan="1">Go to the end of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_ChooseTurn_StoreLandscape</td>
+<td class="address-2"><span id="a75e"></span>A75E</td>
+<td class="instruction">LD ($FE2C),HL</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="FE2C.html">Landscape_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a761"></span>A761</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a76c">Play_Game_TestBackwards</a> if the player isn't moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a763"></span>A763</td>
+<td class="instruction">JP Z,<a href="A122.html#a76c">Play_Game_TestBackwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a766"></span>A766</td>
+<td class="instruction">LD DE,$FF80</td>
+<td class="comment-1" rowspan="1">Everything moves closer to the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a769"></span>A769</td>
+<td class="instruction">JP <a href="A122.html#a774">Play_Game_MoveObjects</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a774">Play_Game_MoveObjects</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a76c"></span>
+<div class="comments">
+<div class="paragraph">
+The player isn't moving forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TestBackwards</td>
+<td class="address-2"><span id="a76c"></span>A76C</td>
+<td class="instruction">BIT 6,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a7c8">Play_Game_TurnObjects</a> if the player isn't moving backwards either.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a76e"></span>A76E</td>
+<td class="instruction">JP Z,<a href="A122.html#a7c8">Play_Game_TurnObjects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a771"></span>A771</td>
+<td class="instruction">LD DE,$0080</td>
+<td class="comment-1" rowspan="1">Everything moves away from the player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a774"></span>
+<div class="comments">
+<div class="paragraph">
+Add this movement to the distance of every object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_MoveObjects</td>
+<td class="address-2"><span id="a774"></span>A774</td>
+<td class="instruction">LD HL,($FE9A)</td>
+<td class="comment-1" rowspan="3">Move the first obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a777"></span>A777</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a778"></span>A778</td>
+<td class="instruction">LD ($FE9A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a77b"></span>A77B</td>
+<td class="instruction">LD HL,($FE9E)</td>
+<td class="comment-1" rowspan="3">Move the second obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a77e"></span>A77E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a77f"></span>A77F</td>
+<td class="instruction">LD ($FE9E),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a782"></span>A782</td>
+<td class="instruction">LD HL,($FEA2)</td>
+<td class="comment-1" rowspan="3">Move the third obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a785"></span>A785</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a786"></span>A786</td>
+<td class="instruction">LD ($FEA2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a789"></span>A789</td>
+<td class="instruction">LD HL,($FEA6)</td>
+<td class="comment-1" rowspan="3">Move the fourth obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a78c"></span>A78C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a78d"></span>A78D</td>
+<td class="instruction">LD ($FEA6),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a790"></span>A790</td>
+<td class="instruction">LD HL,($FE60)</td>
+<td class="comment-1" rowspan="3">Move the tank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a793"></span>A793</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a794"></span>A794</td>
+<td class="instruction">LD ($FE60),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a797"></span>A797</td>
+<td class="instruction">LD HL,($FE90)</td>
+<td class="comment-1" rowspan="3">Move the saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a79a"></span>A79A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a79b"></span>A79B</td>
+<td class="instruction">LD ($FE90),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a79e"></span>A79E</td>
+<td class="instruction">LD HL,($DDBA)</td>
+<td class="comment-1" rowspan="3">Move the missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7a1"></span>A7A1</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7a2"></span>A7A2</td>
+<td class="instruction">LD ($DDBA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7a5"></span>A7A5</td>
+<td class="instruction">LD HL,($FED0)</td>
+<td class="comment-1" rowspan="3">Move the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7a8"></span>A7A8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7a9"></span>A7A9</td>
+<td class="instruction">LD ($FED0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7ac"></span>A7AC</td>
+<td class="instruction">LD HL,($DDCA)</td>
+<td class="comment-1" rowspan="6">Move the last two positions of the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7af"></span>A7AF</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7b0"></span>A7B0</td>
+<td class="instruction">LD ($DDCA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7b3"></span>A7B3</td>
+<td class="instruction">LD HL,($FEAE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7b6"></span>A7B6</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7b7"></span>A7B7</td>
+<td class="instruction">LD ($FEAE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7ba"></span>A7BA</td>
+<td class="instruction">LD HL,($DDD2)</td>
+<td class="comment-1" rowspan="6">Move the last two positions of the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7bd"></span>A7BD</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7be"></span>A7BE</td>
+<td class="instruction">LD ($DDD2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7c1"></span>A7C1</td>
+<td class="instruction">LD HL,($FEB6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7c4"></span>A7C4</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7c5"></span>A7C5</td>
+<td class="instruction">LD ($FEB6),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a7c8"></span>
+<div class="comments">
+<div class="paragraph">
+If the player is turning, then every object has to be turned too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TurnObjects</td>
+<td class="address-2"><span id="a7c8"></span>A7C8</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the movement again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7c9"></span>A7C9</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a911">Play_Game_Pause</a> if the player isn't turning.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7cb"></span>A7CB</td>
+<td class="instruction">JP Z,<a href="A122.html#a911">Play_Game_Pause</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7ce"></span>A7CE</td>
+<td class="instruction">LD HL,($FEA8)</td>
+<td class="comment-1" rowspan="7">Turn the first obstacle, along with the direction which all of the obstacles share.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7d1"></span>A7D1</td>
+<td class="instruction">LD DE,($FE98)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7d5"></span>A7D5</td>
+<td class="instruction">LD BC,($FE9A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7d9"></span>A7D9</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7dc"></span>A7DC</td>
+<td class="instruction">LD ($FEA8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7df"></span>A7DF</td>
+<td class="instruction">LD ($FE98),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7e3"></span>A7E3</td>
+<td class="instruction">LD ($FE9A),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7e7"></span>A7E7</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7e9"></span>A7E9</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7eb"></span>A7EB</td>
+<td class="instruction">LD DE,($FE9C)</td>
+<td class="comment-1" rowspan="5">Turn the second obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7ef"></span>A7EF</td>
+<td class="instruction">LD BC,($FE9E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7f3"></span>A7F3</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7f6"></span>A7F6</td>
+<td class="instruction">LD ($FE9C),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7fa"></span>A7FA</td>
+<td class="instruction">LD ($FE9E),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7fe"></span>A7FE</td>
+<td class="instruction">LD DE,($FEA0)</td>
+<td class="comment-1" rowspan="5">Turn the third obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a802"></span>A802</td>
+<td class="instruction">LD BC,($FEA2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a806"></span>A806</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a809"></span>A809</td>
+<td class="instruction">LD ($FEA0),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a80d"></span>A80D</td>
+<td class="instruction">LD ($FEA2),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a811"></span>A811</td>
+<td class="instruction">LD DE,($FEA4)</td>
+<td class="comment-1" rowspan="5">Turn the fourth obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a815"></span>A815</td>
+<td class="instruction">LD BC,($FEA6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a819"></span>A819</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a81c"></span>A81C</td>
+<td class="instruction">LD ($FEA4),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a820"></span>A820</td>
+<td class="instruction">LD ($FEA6),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a824"></span>A824</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a825"></span>A825</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a827"></span>A827</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a82a"></span>A82A</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a848">Play_Game_TurnObjects_Missile</a> if there isn't a tank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a82c"></span>A82C</td>
+<td class="instruction">JP Z,<a href="A122.html#a848">Play_Game_TurnObjects_Missile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a82f"></span>A82F</td>
+<td class="instruction">LD DE,($FE5E)</td>
+<td class="comment-1" rowspan="7">Turn the tank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a833"></span>A833</td>
+<td class="instruction">LD BC,($FE60)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a837"></span>A837</td>
+<td class="instruction">LD HL,($FE62)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a83a"></span>A83A</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a83d"></span>A83D</td>
+<td class="instruction">LD ($FE62),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a840"></span>A840</td>
+<td class="instruction">LD ($FE5E),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a844"></span>A844</td>
+<td class="instruction">LD ($FE60),BC</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TurnObjects_Missile</td>
+<td class="address-2"><span id="a848"></span>A848</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a84b"></span>A84B</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a871">Play_Game_TurnObjects_Saucer</a> if there isn't a missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a84d"></span>A84D</td>
+<td class="instruction">JP Z,<a href="A122.html#a871">Play_Game_TurnObjects_Saucer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a850"></span>A850</td>
+<td class="instruction">LD DE,($DD0A)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A122.html#a889">Play_Game_TurnObjects_PlayerShell</a> if the missile is behind the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a854"></span>A854</td>
+<td class="instruction">LD BC,($DDBA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a858"></span>A858</td>
+<td class="instruction">BIT 7,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a85a"></span>A85A</td>
+<td class="instruction">JP NZ,<a href="A122.html#a889">Play_Game_TurnObjects_PlayerShell</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a85d"></span>A85D</td>
+<td class="instruction">LD HL,($FE86)</td>
+<td class="comment-1" rowspan="5">Turn the missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a860"></span>A860</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a863"></span>A863</td>
+<td class="instruction">LD ($FE86),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a866"></span>A866</td>
+<td class="instruction">LD ($DDBA),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a86a"></span>A86A</td>
+<td class="instruction">LD ($DD0A),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a86e"></span>A86E</td>
+<td class="instruction">JP <a href="A122.html#a889">Play_Game_TurnObjects_PlayerShell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a889">Play_Game_TurnObjects_PlayerShell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a871"></span>
+<div class="comments">
+<div class="paragraph">
+There isn't a missile, but there could be a saucer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TurnObjects_Saucer</td>
+<td class="address-2"><span id="a871"></span>A871</td>
+<td class="instruction">AND %00100000</td>
+<td class="comment-1" rowspan="1">Keep only bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a873"></span>A873</td>
+<td class="instruction">JP Z,<a href="A122.html#a889">Play_Game_TurnObjects_PlayerShell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a889">Play_Game_TurnObjects_PlayerShell</a> if there isn't a saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a876"></span>A876</td>
+<td class="instruction">LD DE,($FE8E)</td>
+<td class="comment-1" rowspan="5">Turn the saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a87a"></span>A87A</td>
+<td class="instruction">LD BC,($FE90)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a87e"></span>A87E</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a881"></span>A881</td>
+<td class="instruction">LD ($FE8E),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a885"></span>A885</td>
+<td class="instruction">LD ($FE90),BC</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TurnObjects_PlayerShell</td>
+<td class="address-2"><span id="a889"></span>A889</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a88c"></span>A88C</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a88e"></span>A88E</td>
+<td class="instruction">JP Z,<a href="A122.html#a8c0">Play_Game_TurnObjects_EnemyShell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a8c0">Play_Game_TurnObjects_EnemyShell</a> if the player's shell isn't in the air.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a891"></span>A891</td>
+<td class="instruction">LD DE,($DD1A)</td>
+<td class="comment-1" rowspan="8">Fetch the last position of the shell, and stash how far it moved on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a895"></span>A895</td>
+<td class="instruction">LD HL,($FEAC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a898"></span>A898</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a89a"></span>A89A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a89b"></span>A89B</td>
+<td class="instruction">LD BC,($DDCA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a89f"></span>A89F</td>
+<td class="instruction">LD HL,($FEAE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a2"></span>A8A2</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a4"></span>A8A4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a5"></span>A8A5</td>
+<td class="instruction">LD HL,($FEB0)</td>
+<td class="comment-1" rowspan="5">Turn the shell, using its last position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a8"></span>A8A8</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ab"></span>A8AB</td>
+<td class="instruction">LD ($FEB0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ae"></span>A8AE</td>
+<td class="instruction">LD ($DD1A),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b2"></span>A8B2</td>
+<td class="instruction">LD ($DDCA),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b6"></span>A8B6</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="6">Restore how far it moved, to work out the next position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b7"></span>A8B7</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b8"></span>A8B8</td>
+<td class="instruction">LD ($FEAE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8bb"></span>A8BB</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8bc"></span>A8BC</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8bd"></span>A8BD</td>
+<td class="instruction">LD ($FEAC),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TurnObjects_EnemyShell</td>
+<td class="address-2"><span id="a8c0"></span>A8C0</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c3"></span>A8C3</td>
+<td class="instruction">AND %00000100</td>
+<td class="comment-1" rowspan="1">Keep only bit 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c5"></span>A8C5</td>
+<td class="instruction">JP Z,<a href="A122.html#a8f7">Play_Game_TurnObjects_Wreckage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a8f7">Play_Game_TurnObjects_Wreckage</a> if the enemy's shell isn't in the air.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c8"></span>A8C8</td>
+<td class="instruction">LD DE,($DD22)</td>
+<td class="comment-1" rowspan="8">Fetch the last position of the shell, and stash how far it moved on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8cc"></span>A8CC</td>
+<td class="instruction">LD HL,($FEB4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8cf"></span>A8CF</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d1"></span>A8D1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d2"></span>A8D2</td>
+<td class="instruction">LD BC,($DDD2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d6"></span>A8D6</td>
+<td class="instruction">LD HL,($FEB6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d9"></span>A8D9</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8db"></span>A8DB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8dc"></span>A8DC</td>
+<td class="instruction">LD HL,($FEB8)</td>
+<td class="comment-1" rowspan="5">Turn the shell, using its last position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8df"></span>A8DF</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e2"></span>A8E2</td>
+<td class="instruction">LD ($FEB8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e5"></span>A8E5</td>
+<td class="instruction">LD ($DDD2),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e9"></span>A8E9</td>
+<td class="instruction">LD ($DD22),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ed"></span>A8ED</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="6">Restore how far it moved, to work out the next position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ee"></span>A8EE</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ef"></span>A8EF</td>
+<td class="instruction">LD ($FEB6),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f2"></span>A8F2</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f3"></span>A8F3</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f4"></span>A8F4</td>
+<td class="instruction">LD ($FEB4),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_TurnObjects_Wreckage</td>
+<td class="address-2"><span id="a8f7"></span>A8F7</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a911">Play_Game_Pause</a> if there aren't any explosions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fa"></span>A8FA</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fb"></span>A8FB</td>
+<td class="instruction">JP Z,<a href="A122.html#a911">Play_Game_Pause</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fe"></span>A8FE</td>
+<td class="instruction">LD DE,($FECC)</td>
+<td class="comment-1" rowspan="5">Turn the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a902"></span>A902</td>
+<td class="instruction">LD BC,($FED0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a906"></span>A906</td>
+<td class="instruction">CALL <a href="91E6.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a909"></span>A909</td>
+<td class="instruction">LD ($FECC),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90d"></span>A90D</td>
+<td class="instruction">LD ($FED0),BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a911"></span>
+<div class="comments">
+<div class="paragraph">
+See if the player wants to pause the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Pause</td>
+<td class="address-2"><span id="a911"></span>A911</td>
+<td class="instruction">LD BC,$BFFE</td>
+<td class="comment-1" rowspan="1">Set up the port for the row of keys from ENTER to H.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a914"></span>A914</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a931">Play_Game_Continue</a> if H isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a916"></span>A916</td>
+<td class="instruction">AND %00010000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a918"></span>A918</td>
+<td class="instruction">JP NZ,<a href="A122.html#a931">Play_Game_Continue</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a91b"></span>A91B</td>
+<td class="instruction">LD A,$FE</td>
+<td class="comment-1" rowspan="4">Jump to <a href="B1F4.html">Display_TitleScreen</a> to abandon the game if CAPS SHIFT is being pressed as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a91d"></span>A91D</td>
+<td class="instruction">IN A,($FE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a91f"></span>A91F</td>
+<td class="instruction">AND %00000001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a921"></span>A921</td>
+<td class="instruction">JP Z,<a href="B1F4.html">Display_TitleScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a924"></span>A924</td>
+<td class="instruction">LD BC,$FDFE</td>
+<td class="comment-1" rowspan="1">Set up the port for the row of keys from A to G.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Pause_Loop</td>
+<td class="address-2"><span id="a927"></span>A927</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A122.html#a931">Play_Game_Continue</a> to carry on if S is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a929"></span>A929</td>
+<td class="instruction">AND %00000010</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a92b"></span>A92B</td>
+<td class="instruction">JP Z,<a href="A122.html#a931">Play_Game_Continue</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a92e"></span>
+<div class="comments">
+<div class="paragraph">
+The game is still paused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a92e"></span>A92E</td>
+<td class="instruction">JP <a href="A122.html#a927">Play_Game_Pause_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a927">Play_Game_Pause_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a931"></span>
+<div class="comments">
+<div class="paragraph">
+Go around the main loop again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Continue</td>
+<td class="address-2"><span id="a931"></span>A931</td>
+<td class="instruction">JP <a href="977E.html">Play_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="977E.html">Play_Game</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a934"></span>
+<div class="comments">
+<div class="paragraph">
+The player's shell has hit the saucer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_HitSaucer</td>
+<td class="address-2"><span id="a934"></span>A934</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a937"></span>A937</td>
+<td class="instruction">AND %11010111</td>
+<td class="comment-1" rowspan="2">Remove the saucer and the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a939"></span>A939</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a93c"></span>A93C</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="2">Add 05 thousand points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a93e"></span>A93E</td>
+<td class="instruction">CALL <a href="94AC.html">Add_Score</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a941"></span>A941</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a943"></span>A943</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a945"></span>A945</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a948"></span>A948</td>
+<td class="instruction">OR %00100000</td>
+<td class="comment-1" rowspan="2">Start the saucer's explosion.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94a"></span>A94A</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94d"></span>A94D</td>
+<td class="instruction">LD HL,($FE8E)</td>
+<td class="comment-1" rowspan="4">Put the wreckage where the saucer was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a950"></span>A950</td>
+<td class="instruction">LD ($FECC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a953"></span>A953</td>
+<td class="instruction">LD HL,($FE90)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a956"></span>A956</td>
+<td class="instruction">LD ($FED0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a959"></span>A959</td>
+<td class="instruction">LD HL,$0505</td>
+<td class="comment-1" rowspan="3">Set the number of points in each piece of wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a95c"></span>A95C</td>
+<td class="instruction">LD ($FED8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a95f"></span>A95F</td>
+<td class="instruction">LD ($FEDA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a962"></span>A962</td>
+<td class="instruction">LD HL,$D7CC</td>
+<td class="comment-1" rowspan="2">Use the lines of the saucer's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a965"></span>A965</td>
+<td class="instruction">LD ($FEDC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a968"></span>A968</td>
+<td class="instruction">LD HL,$DA1E</td>
+<td class="comment-1" rowspan="4">Use the points of the saucer's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a96b"></span>A96B</td>
+<td class="instruction">LD ($FEDE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a96e"></span>A96E</td>
+<td class="instruction">LD HL,$DB12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a971"></span>A971</td>
+<td class="instruction">LD ($FEE0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a974"></span>A974</td>
+<td class="instruction">LD HL,$DC06</td>
+<td class="comment-1" rowspan="2">Use the heights of the saucer's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a977"></span>A977</td>
+<td class="instruction">LD ($FEE2),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a97a"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the parts which are the same for every explosion.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_StartExplosion</td>
+<td class="address-2"><span id="a97a"></span>A97A</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="2">Start at ground level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a97d"></span>A97D</td>
+<td class="instruction">LD ($FECE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a980"></span>A980</td>
+<td class="instruction">LD HL,$00E0</td>
+<td class="comment-1" rowspan="2">The wreckage is thrown upwards to begin with.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a983"></span>A983</td>
+<td class="instruction">LD ($FED2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a986"></span>A986</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="9">All of the pieces start in the same place.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a989"></span>A989</td>
+<td class="instruction">LD ($FEBC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a98c"></span>A98C</td>
+<td class="instruction">LD ($FEC0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a98f"></span>A98F</td>
+<td class="instruction">LD ($FEC4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a992"></span>A992</td>
+<td class="instruction">LD ($FEC8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a995"></span>A995</td>
+<td class="instruction">LD ($FEBE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a998"></span>A998</td>
+<td class="instruction">LD ($FEC2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a99b"></span>A99B</td>
+<td class="instruction">LD ($FEC6),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a99e"></span>A99E</td>
+<td class="instruction">LD ($FECA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9a1"></span>A9A1</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set how long the explosion lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9a3"></span>A9A3</td>
+<td class="instruction">LD ($FED6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9a6"></span>A9A6</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9a7"></span>A9A7</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9a9"></span>A9A9</td>
+<td class="instruction">JP <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a9ac"></span>
+<div class="comments">
+<div class="paragraph">
+The player's shell has hit the tank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_HitTank</td>
+<td class="address-2"><span id="a9ac"></span>A9AC</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9af"></span>A9AF</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a> if the tank has gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b1"></span>A9B1</td>
+<td class="instruction">JP Z,<a href="A122.html#a36f">Play_Game_EnemyShell_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b4"></span>A9B4</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A122.html#a9bb">Play_Game_HitTank_AddScore</a> if it's an ordinary tank, which is worth 01 thousand points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b6"></span>A9B6</td>
+<td class="instruction">JP M,<a href="A122.html#a9bb">Play_Game_HitTank_AddScore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b9"></span>A9B9</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">A super tank is worth 03 thousand points.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_HitTank_AddScore</td>
+<td class="address-2"><span id="a9bb"></span>A9BB</td>
+<td class="instruction">CALL <a href="94AC.html">Add_Score</a></td>
+<td class="comment-1" rowspan="1">Add this to the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9be"></span>A9BE</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c0"></span>A9C0</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c2"></span>A9C2</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c5"></span>A9C5</td>
+<td class="instruction">AND %00110111</td>
+<td class="comment-1" rowspan="2">Remove the tank and the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c7"></span>A9C7</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9ca"></span>A9CA</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9cd"></span>A9CD</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="2">Start the tank's explosion.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9cf"></span>A9CF</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9d2"></span>A9D2</td>
+<td class="instruction">LD HL,($FE5E)</td>
+<td class="comment-1" rowspan="4">Put the wreckage where the tank was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9d5"></span>A9D5</td>
+<td class="instruction">LD ($FECC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9d8"></span>A9D8</td>
+<td class="instruction">LD HL,($FE60)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9db"></span>A9DB</td>
+<td class="instruction">LD ($FED0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9de"></span>A9DE</td>
+<td class="instruction">LD HL,$0806</td>
+<td class="comment-1" rowspan="4">Set the number of points in each piece of wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9e1"></span>A9E1</td>
+<td class="instruction">LD ($FEDA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9e4"></span>A9E4</td>
+<td class="instruction">LD HL,$0608</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9e7"></span>A9E7</td>
+<td class="instruction">LD ($FED8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9ea"></span>A9EA</td>
+<td class="instruction">LD HL,$D6B8</td>
+<td class="comment-1" rowspan="2">Use the lines of the tank's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9ed"></span>A9ED</td>
+<td class="instruction">LD ($FEDC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9f0"></span>A9F0</td>
+<td class="instruction">LD HL,$D9E6</td>
+<td class="comment-1" rowspan="4">Use the points of the tank's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9f3"></span>A9F3</td>
+<td class="instruction">LD ($FEDE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9f6"></span>A9F6</td>
+<td class="instruction">LD HL,$DADA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9f9"></span>A9F9</td>
+<td class="instruction">LD ($FEE0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9fc"></span>A9FC</td>
+<td class="instruction">LD HL,$DBCE</td>
+<td class="comment-1" rowspan="2">Use the heights of the tank's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9ff"></span>A9FF</td>
+<td class="instruction">LD ($FEE2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa02"></span>AA02</td>
+<td class="instruction">LD HL,($FE62)</td>
+<td class="comment-1" rowspan="2">Start by facing in the same direction as the tank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa05"></span>AA05</td>
+<td class="instruction">LD ($FED4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa08"></span>AA08</td>
+<td class="instruction">JP <a href="A122.html#a97a">Play_Game_StartExplosion</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a97a">Play_Game_StartExplosion</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aa0b"></span>
+<div class="comments">
+<div class="paragraph">
+The player's shell has hit the missile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_HitMissile</td>
+<td class="address-2"><span id="aa0b"></span>AA0B</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa0e"></span>AA0E</td>
+<td class="instruction">AND %11100111</td>
+<td class="comment-1" rowspan="2">Remove the missile and the shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa10"></span>AA10</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa13"></span>AA13</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa15"></span>AA15</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa17"></span>AA17</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa1a"></span>AA1A</td>
+<td class="instruction">OR %00010000</td>
+<td class="comment-1" rowspan="2">Start the missile's explosion.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa1c"></span>AA1C</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa1f"></span>AA1F</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="2">Add 02 thousand points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa21"></span>AA21</td>
+<td class="instruction">CALL <a href="94AC.html">Add_Score</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa24"></span>AA24</td>
+<td class="instruction">LD HL,($FE7C)</td>
+<td class="comment-1" rowspan="4">Put the wreckage where the missile was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa27"></span>AA27</td>
+<td class="instruction">LD ($FECC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa2a"></span>AA2A</td>
+<td class="instruction">LD HL,($FE80)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa2d"></span>AA2D</td>
+<td class="instruction">LD ($FED0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa30"></span>AA30</td>
+<td class="instruction">LD HL,$0404</td>
+<td class="comment-1" rowspan="4">Set the number of points in each piece of wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa33"></span>AA33</td>
+<td class="instruction">LD ($FED8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa36"></span>AA36</td>
+<td class="instruction">LD HL,$0604</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa39"></span>AA39</td>
+<td class="instruction">LD ($FEDA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa3c"></span>AA3C</td>
+<td class="instruction">LD HL,$D8B0</td>
+<td class="comment-1" rowspan="2">Use the lines of the missile's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa3f"></span>AA3F</td>
+<td class="instruction">LD ($FEDC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa42"></span>AA42</td>
+<td class="instruction">LD HL,$DA46</td>
+<td class="comment-1" rowspan="4">Use the points of the missile's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa45"></span>AA45</td>
+<td class="instruction">LD ($FEDE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa48"></span>AA48</td>
+<td class="instruction">LD HL,$DB3A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa4b"></span>AA4B</td>
+<td class="instruction">LD ($FEE0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa4e"></span>AA4E</td>
+<td class="instruction">LD HL,$DC2E</td>
+<td class="comment-1" rowspan="2">Use the heights of the missile's wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa51"></span>AA51</td>
+<td class="instruction">LD ($FEE2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa54"></span>AA54</td>
+<td class="instruction">LD HL,($FE86)</td>
+<td class="comment-1" rowspan="2">Start by facing in the same direction as the missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa57"></span>AA57</td>
+<td class="instruction">LD ($FED4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa5a"></span>AA5A</td>
+<td class="instruction">JP <a href="A122.html#a97a">Play_Game_StartExplosion</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A122.html#a97a">Play_Game_StartExplosion</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A0D6.html">A0D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a122">Map</a></td>
+<td class="next">
+Next: <a href="AA5D.html">AA5D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/41250.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

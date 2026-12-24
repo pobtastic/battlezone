@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="65253.html">65253</a>
+Prev: <a href="65268.html">65268</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#65319">Map</a></td>
 <td class="next">
@@ -93,25 +93,28 @@ Next: <a href="65322.html">65322</a>
 </td>
 </tr>
 </table>
-<div class="description">65319: Game Entry Point Alias</div>
+<div class="description">65319: Start Game (Alias)</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The last instruction of <a href="../loader/65280.html">Load_Game</a>, which starts the game once everything has loaded.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Alias_GameEntryPoint</td>
+<td class="asm-label">Start_Game_Alias</td>
 <td class="address-2"><span id="65319"></span>65319</td>
-<td class="instruction">JP <a href="46970.html">GameEntryPoint</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="46970.html">GameEntryPoint</a>.</td>
+<td class="instruction">JP <a href="46970.html">Enter_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46970.html">Enter_Game</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="65253.html">65253</a>
+Prev: <a href="65268.html">65268</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#65319">Map</a></td>
 <td class="next">
@@ -120,8 +123,8 @@ Next: <a href="65322.html">65322</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../../asm/FF27.html">Switch to hexadecimal</a>.</div>

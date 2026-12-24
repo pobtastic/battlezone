@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Game status buffer entry at DE32</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Game status buffer entry at DE32. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Game status buffer entry at DE32" />
+<meta property="og:description" content="Battlezone: Game status buffer entry at DE32. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/DE32.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/DE32.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Game status buffer entry at DE32",
+"name": "Battlezone: Game status buffer entry at DE32",
+"description": "Battlezone: Game status buffer entry at DE32. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/DE32.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at DE32"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/DE32.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DD82.html">DD82</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#de32">Map</a></td>
+<td class="next">
+Next: <a href="DE90.html">DE90</a>
+</td>
+</tr>
+</table>
+<div class="description">DE32: Moving Points</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Holds the positions and distances of the saucer, and the heights of the missile and of any wreckage. These all move without being turned.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_MovingPoints</td>
+<td class="address-1"><span id="de32"></span>DE32</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="2">The sideways positions of the saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de3a"></span>DE3A</td>
+<td class="instruction">DEFW $0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_MovingPoints_SaucerDistances</td>
+<td class="address-1"><span id="de3e"></span>DE3E</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="2">The distances of the saucer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de46"></span>DE46</td>
+<td class="instruction">DEFW $0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_MovingPoints_MissileHeights</td>
+<td class="address-1"><span id="de4a"></span>DE4A</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="2">The heights of the missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de52"></span>DE52</td>
+<td class="instruction">DEFW $0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_MovingPoints_WreckageHeights</td>
+<td class="address-1"><span id="de58"></span>DE58</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="7">The heights of the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de60"></span>DE60</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de68"></span>DE68</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de70"></span>DE70</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de78"></span>DE78</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de80"></span>DE80</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de88"></span>DE88</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DD82.html">DD82</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#de32">Map</a></td>
+<td class="next">
+Next: <a href="DE90.html">DE90</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/56882.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

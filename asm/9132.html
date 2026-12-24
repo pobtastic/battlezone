@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 9132</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 9132. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 9132" />
+<meta property="og:description" content="Battlezone: Routine at 9132. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/9132.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/9132.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 9132",
+"name": "Battlezone: Routine at 9132",
+"description": "Battlezone: Routine at 9132. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/9132.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9132"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/9132.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9123.html">9123</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9132">Map</a></td>
+<td class="next">
+Next: <a href="91D5.html">91D5</a>
+</td>
+</tr>
+</table>
+<div class="description">9132: Read Keyboard</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A122.html">Play_Game_Shells</a> and <a href="ADD4.html">Destroy_Player</a>.
+</div>
+<div class="paragraph">
+Each track has its own keys for forwards and backwards. The two tracks are combined to give a single movement.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Unused; the game clears this first</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Movement: bit 7 for forwards, bit 6 for backwards, bit 5 for left, bit 4 for right, bit 3 for a fast left turn, bit 2 for a fast right turn</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard</td>
+<td class="address-2"><span id="9132"></span>9132</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">Start with nothing pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9134"></span>9134</td>
+<td class="instruction">LD C,$FE</td>
+<td class="comment-1" rowspan="7">Read the two rows at the bottom left of the keyboard (CAPS SHIFT to V, and A to G).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9136"></span>9136</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9137"></span>9137</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9139"></span>9139</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913a"></span>913A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913b"></span>913B</td>
+<td class="instruction">LD B,$FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913d"></span>913D</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913f"></span>913F</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9132.html#9145">Read_Keyboard_TopLeft</a> if none of these are pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9140"></span>9140</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9141"></span>9141</td>
+<td class="instruction">JR Z,<a href="9132.html#9145">Read_Keyboard_TopLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9143"></span>9143</td>
+<td class="instruction">SET 3,D</td>
+<td class="comment-1" rowspan="1">The left track is moving backwards.</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TopLeft</td>
+<td class="address-2"><span id="9145"></span>9145</td>
+<td class="instruction">LD B,$FB</td>
+<td class="comment-1" rowspan="8">Read the two rows at the top left of the keyboard (Q to T, and 1 to 5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9147"></span>9147</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9149"></span>9149</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914a"></span>914A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914b"></span>914B</td>
+<td class="instruction">LD B,$F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914d"></span>914D</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914f"></span>914F</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9150"></span>9150</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9151"></span>9151</td>
+<td class="instruction">JR Z,<a href="9132.html#9155">Read_Keyboard_BottomRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9132.html#9155">Read_Keyboard_BottomRight</a> if none of these are pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9153"></span>9153</td>
+<td class="instruction">SET 4,D</td>
+<td class="comment-1" rowspan="1">The left track is moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_BottomRight</td>
+<td class="address-2"><span id="9155"></span>9155</td>
+<td class="instruction">LD B,$BF</td>
+<td class="comment-1" rowspan="8">Read the two rows at the bottom right of the keyboard (ENTER to H, and SPACE to B).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9157"></span>9157</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9159"></span>9159</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915a"></span>915A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915b"></span>915B</td>
+<td class="instruction">LD B,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915d"></span>915D</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915f"></span>915F</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9160"></span>9160</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9161"></span>9161</td>
+<td class="instruction">JR Z,<a href="9132.html#9165">Read_Keyboard_TopRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9132.html#9165">Read_Keyboard_TopRight</a> if none of these are pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9163"></span>9163</td>
+<td class="instruction">SET 2,D</td>
+<td class="comment-1" rowspan="1">The right track is moving backwards.</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TopRight</td>
+<td class="address-2"><span id="9165"></span>9165</td>
+<td class="instruction">LD B,$DF</td>
+<td class="comment-1" rowspan="9">Read the two rows at the top right of the keyboard (P to Y, and 9 to 6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9167"></span>9167</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9169"></span>9169</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916a"></span>916A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916b"></span>916B</td>
+<td class="instruction">LD B,$EF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916d"></span>916D</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916f"></span>916F</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9170"></span>9170</td>
+<td class="instruction">AND %11111110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9172"></span>9172</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9173"></span>9173</td>
+<td class="instruction">JR Z,<a href="9132.html#9177">Read_Keyboard_StoreFire</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9132.html#9177">Read_Keyboard_StoreFire</a> if none of these are pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9175"></span>9175</td>
+<td class="instruction">SET 1,D</td>
+<td class="comment-1" rowspan="1">The right track is moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_StoreFire</td>
+<td class="address-2"><span id="9177"></span>9177</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="5">Set the lowest bit if 0 is pressed to fire.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9179"></span>9179</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917a"></span>917A</td>
+<td class="instruction">AND %00000001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917c"></span>917C</td>
+<td class="instruction">JR Z,<a href="9132.html#917f">Read_Keyboard_TestRightTrack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917e"></span>917E</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="917f"></span>
+<div class="comments">
+<div class="paragraph">
+Pressing both directions for the same track cancels them out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TestRightTrack</td>
+<td class="address-2"><span id="917f"></span>917F</td>
+<td class="instruction">LD C,D</td>
+<td class="comment-1" rowspan="1">Keep a copy of the movement in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9180"></span>9180</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9132.html#918a">Read_Keyboard_TestLeftTrack</a> unless the right track is being told to move both ways.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9181"></span>9181</td>
+<td class="instruction">AND %00000110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9183"></span>9183</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9185"></span>9185</td>
+<td class="instruction">JR NZ,<a href="9132.html#918a">Read_Keyboard_TestLeftTrack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9187"></span>9187</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="3">Stop the right track.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9188"></span>9188</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9189"></span>9189</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TestLeftTrack</td>
+<td class="address-2"><span id="918a"></span>918A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9132.html#9194">Read_Keyboard_TestFire</a> unless the left track is being told to move both ways.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918b"></span>918B</td>
+<td class="instruction">AND %00011000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918d"></span>918D</td>
+<td class="instruction">CP $18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918f"></span>918F</td>
+<td class="instruction">JR NZ,<a href="9132.html#9194">Read_Keyboard_TestFire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9191"></span>9191</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="3">Stop the left track.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9192"></span>9192</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9193"></span>9193</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9194"></span>
+<div class="comments">
+<div class="paragraph">
+Deal with the fire button.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TestFire</td>
+<td class="address-2"><span id="9194"></span>9194</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9132.html#919e">Read_Keyboard_FindMovement</a> if fire isn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9195"></span>9195</td>
+<td class="instruction">AND %00000001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9197"></span>9197</td>
+<td class="instruction">JR Z,<a href="9132.html#919e">Read_Keyboard_FindMovement</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9199"></span>9199</td>
+<td class="instruction">LD ($FE54),A</td>
+<td class="comment-1" rowspan="1">Set *<a href="FE54.html">Fire_Pressed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919c"></span>919C</td>
+<td class="instruction">RES 0,C</td>
+<td class="comment-1" rowspan="1">Leave just the tracks.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="919e"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the tracks into a movement.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_FindMovement</td>
+<td class="address-2"><span id="919e"></span>919E</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9132.html#91a4">Read_Keyboard_TestRightForwards</a> if either track is moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919f"></span>919F</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a0"></span>91A0</td>
+<td class="instruction">JR NZ,<a href="9132.html#91a4">Read_Keyboard_TestRightForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a2"></span>91A2</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Nothing is moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a3"></span>91A3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91a4"></span>
+<div class="comments">
+<div class="paragraph">
+See what the right track is doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TestRightForwards</td>
+<td class="address-2"><span id="91a4"></span>91A4</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9132.html#91b7">Read_Keyboard_TestRightBackwards</a> unless the right track is moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a6"></span>91A6</td>
+<td class="instruction">JR Z,<a href="9132.html#91b7">Read_Keyboard_TestRightBackwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a8"></span>91A8</td>
+<td class="instruction">BIT 3,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9132.html#91af">Read_Keyboard_RightForwards</a> unless the left track is moving backwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91aa"></span>91AA</td>
+<td class="instruction">JR Z,<a href="9132.html#91af">Read_Keyboard_RightForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ac"></span>91AC</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">The tracks are moving in opposite directions, so turn left quickly.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ae"></span>91AE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91af"></span>
+<div class="comments">
+<div class="paragraph">
+The right track is moving forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_RightForwards</td>
+<td class="address-2"><span id="91af"></span>91AF</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="3">Return with forwards if the left track is too.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b1"></span>91B1</td>
+<td class="instruction">BIT 4,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b3"></span>91B3</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b4"></span>91B4</td>
+<td class="instruction">LD A,$A0</td>
+<td class="comment-1" rowspan="1">Only the right track is moving, so go forwards and turn left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b6"></span>91B6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91b7"></span>
+<div class="comments">
+<div class="paragraph">
+The right track isn't moving forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_TestRightBackwards</td>
+<td class="address-2"><span id="91b7"></span>91B7</td>
+<td class="instruction">BIT 2,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9132.html#91ca">Read_Keyboard_LeftOnly</a> unless the right track is moving backwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b9"></span>91B9</td>
+<td class="instruction">JR Z,<a href="9132.html#91ca">Read_Keyboard_LeftOnly</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91bb"></span>91BB</td>
+<td class="instruction">BIT 4,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9132.html#91c2">Read_Keyboard_RightBackwards</a> unless the left track is moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91bd"></span>91BD</td>
+<td class="instruction">JR Z,<a href="9132.html#91c2">Read_Keyboard_RightBackwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91bf"></span>91BF</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="1">The tracks are moving in opposite directions, so turn right quickly.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91c1"></span>91C1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91c2"></span>
+<div class="comments">
+<div class="paragraph">
+The right track is moving backwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_RightBackwards</td>
+<td class="address-2"><span id="91c2"></span>91C2</td>
+<td class="instruction">LD A,$40</td>
+<td class="comment-1" rowspan="3">Return with backwards if the left track is too.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91c4"></span>91C4</td>
+<td class="instruction">BIT 3,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91c6"></span>91C6</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91c7"></span>91C7</td>
+<td class="instruction">LD A,$50</td>
+<td class="comment-1" rowspan="1">Only the right track is moving, so go backwards and turn right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91c9"></span>91C9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91ca"></span>
+<div class="comments">
+<div class="paragraph">
+Only the left track is moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_LeftOnly</td>
+<td class="address-2"><span id="91ca"></span>91CA</td>
+<td class="instruction">BIT 3,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9132.html#91d1">Read_Keyboard_LeftForwards</a> if the left track is moving forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91cc"></span>91CC</td>
+<td class="instruction">JR Z,<a href="9132.html#91d1">Read_Keyboard_LeftForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ce"></span>91CE</td>
+<td class="instruction">LD A,$60</td>
+<td class="comment-1" rowspan="1">Go backwards and turn left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91d0"></span>91D0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91d1"></span>
+<div class="comments">
+<div class="paragraph">
+The left track is moving forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Keyboard_LeftForwards</td>
+<td class="address-2"><span id="91d1"></span>91D1</td>
+<td class="instruction">LD A,$90</td>
+<td class="comment-1" rowspan="1">Go forwards and turn right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91d3"></span>91D3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91d4"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91d4"></span>91D4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9123.html">9123</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9132">Map</a></td>
+<td class="next">
+Next: <a href="91D5.html">91D5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/37170.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

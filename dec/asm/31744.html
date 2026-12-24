@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at 31744</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at 31744. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at 31744" />
+<meta property="og:description" content="Battlezone: Data at 31744. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/31744.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/31744.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at 31744",
+"name": "Battlezone: Data at 31744",
+"description": "Battlezone: Data at 31744. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/31744.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 31744"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/31744.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31488.html">31488</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31744">Map</a></td>
+<td class="next">
+Next: <a href="32768.html">32768</a>
+</td>
+</tr>
+</table>
+<div class="description">31744: Sine And Cosine Table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+For each of the 256 angles in a complete turn there's a word for the cosine, and then a word for the sine. The top bit is the sign, and the other bits are a fraction. <a href="35050.html">Rotate_Points</a> uses this to turn a model.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_SineCosine</td>
+<td class="address-1"><span id="31744"></span>31744</td>
+<td class="instruction">DEFW 32767,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31748"></span>31748</td>
+<td class="instruction">DEFW 32757,804</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31752"></span>31752</td>
+<td class="instruction">DEFW 32727,1607</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31756"></span>31756</td>
+<td class="instruction">DEFW 32678,2410</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31760"></span>31760</td>
+<td class="instruction">DEFW 32609,3211</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31764"></span>31764</td>
+<td class="instruction">DEFW <a href="31744.html#32520">32520</a>,4011</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31768"></span>31768</td>
+<td class="instruction">DEFW <a href="31744.html#32412">32412</a>,4807</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31772"></span>31772</td>
+<td class="instruction">DEFW <a href="31744.html#32284">32284</a>,5601</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31776"></span>31776</td>
+<td class="instruction">DEFW 32137,6392</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31780"></span>31780</td>
+<td class="instruction">DEFW 31970,7179</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31784"></span>31784</td>
+<td class="instruction">DEFW 31785,7961</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31788"></span>31788</td>
+<td class="instruction">DEFW 31580,8739</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31792"></span>31792</td>
+<td class="instruction">DEFW 31356,9511</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31796"></span>31796</td>
+<td class="instruction">DEFW <a href="26880.html#31113">31113</a>,10278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31800"></span>31800</td>
+<td class="instruction">DEFW 30851,11038</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31804"></span>31804</td>
+<td class="instruction">DEFW 30571,11792</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31808"></span>31808</td>
+<td class="instruction">DEFW 30272,12539</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31812"></span>31812</td>
+<td class="instruction">DEFW 29955,13278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31816"></span>31816</td>
+<td class="instruction">DEFW 29621,14009</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31820"></span>31820</td>
+<td class="instruction">DEFW 29268,14732</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31824"></span>31824</td>
+<td class="instruction">DEFW <a href="26880.html#28897">28897</a>,15446</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31828"></span>31828</td>
+<td class="instruction">DEFW 28510,16150</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31832"></span>31832</td>
+<td class="instruction">DEFW <a href="26880.html#28105">28105</a>,16845</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31836"></span>31836</td>
+<td class="instruction">DEFW 27683,17530</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31840"></span>31840</td>
+<td class="instruction">DEFW 27244,18204</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31844"></span>31844</td>
+<td class="instruction">DEFW 26789,18867</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31848"></span>31848</td>
+<td class="instruction">DEFW <a href="25344.html#26318">26318</a>,19519</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31852"></span>31852</td>
+<td class="instruction">DEFW 25831,20159</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31856"></span>31856</td>
+<td class="instruction">DEFW 25329,20787</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31860"></span>31860</td>
+<td class="instruction">DEFW 24811,21402</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31864"></span>31864</td>
+<td class="instruction">DEFW 24278,22004</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31868"></span>31868</td>
+<td class="instruction">DEFW 23731,22594</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31872"></span>31872</td>
+<td class="instruction">DEFW 23169,23169</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31876"></span>31876</td>
+<td class="instruction">DEFW 22594,23731</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31880"></span>31880</td>
+<td class="instruction">DEFW 22004,24278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31884"></span>31884</td>
+<td class="instruction">DEFW 21402,24811</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31888"></span>31888</td>
+<td class="instruction">DEFW 20787,25329</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31892"></span>31892</td>
+<td class="instruction">DEFW 20159,25831</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31896"></span>31896</td>
+<td class="instruction">DEFW 19519,26318</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31900"></span>31900</td>
+<td class="instruction">DEFW 18867,26789</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31904"></span>31904</td>
+<td class="instruction">DEFW 18204,27244</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31908"></span>31908</td>
+<td class="instruction">DEFW 17530,27683</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31912"></span>31912</td>
+<td class="instruction">DEFW 16845,28105</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31916"></span>31916</td>
+<td class="instruction">DEFW 16150,28510</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31920"></span>31920</td>
+<td class="instruction">DEFW 15446,28897</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31924"></span>31924</td>
+<td class="instruction">DEFW 14732,29268</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31928"></span>31928</td>
+<td class="instruction">DEFW 14009,29621</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31932"></span>31932</td>
+<td class="instruction">DEFW 13278,29955</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31936"></span>31936</td>
+<td class="instruction">DEFW 12539,30272</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31940"></span>31940</td>
+<td class="instruction">DEFW 11792,30571</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31944"></span>31944</td>
+<td class="instruction">DEFW 11038,30851</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31948"></span>31948</td>
+<td class="instruction">DEFW 10278,31113</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31952"></span>31952</td>
+<td class="instruction">DEFW 9511,31356</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31956"></span>31956</td>
+<td class="instruction">DEFW 8739,31580</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31960"></span>31960</td>
+<td class="instruction">DEFW 7961,31785</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31964"></span>31964</td>
+<td class="instruction">DEFW 7179,31970</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31968"></span>31968</td>
+<td class="instruction">DEFW 6392,32137</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31972"></span>31972</td>
+<td class="instruction">DEFW 5601,32284</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31976"></span>31976</td>
+<td class="instruction">DEFW 4807,32412</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31980"></span>31980</td>
+<td class="instruction">DEFW 4011,32520</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31984"></span>31984</td>
+<td class="instruction">DEFW 3211,32609</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31988"></span>31988</td>
+<td class="instruction">DEFW 2410,32678</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31992"></span>31992</td>
+<td class="instruction">DEFW 1607,32727</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31996"></span>31996</td>
+<td class="instruction">DEFW 804,32757</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32000"></span>32000</td>
+<td class="instruction">DEFW <a href="32768.html">Create_LookupTables</a>,32767</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32004"></span>32004</td>
+<td class="instruction">DEFW <a href="32860.html#33572">Draw_SteepLine_Left_Skip_TestColumn</a>,32757</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32008"></span>32008</td>
+<td class="instruction">DEFW 34375,32727</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32012"></span>32012</td>
+<td class="instruction">DEFW <a href="35050.html#35178">35178</a>,32678</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32016"></span>32016</td>
+<td class="instruction">DEFW 35979,32609</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32020"></span>32020</td>
+<td class="instruction">DEFW <a href="36691.html#36779">36779</a>,32520</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32024"></span>32024</td>
+<td class="instruction">DEFW <a href="37350.html#37575">37575</a>,32412</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32028"></span>32028</td>
+<td class="instruction">DEFW <a href="38250.html#38369">38369</a>,32284</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32032"></span>32032</td>
+<td class="instruction">DEFW <a href="38782.html#39160">39160</a>,32137</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32036"></span>32036</td>
+<td class="instruction">DEFW 39947,31970</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32040"></span>32040</td>
+<td class="instruction">DEFW <a href="38782.html#40729">40729</a>,31785</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32044"></span>32044</td>
+<td class="instruction">DEFW 41507,31580</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32048"></span>32048</td>
+<td class="instruction">DEFW 42279,31356</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32052"></span>32052</td>
+<td class="instruction">DEFW 43046,31113</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32056"></span>32056</td>
+<td class="instruction">DEFW 43806,30851</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32060"></span>32060</td>
+<td class="instruction">DEFW 44560,30571</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32064"></span>32064</td>
+<td class="instruction">DEFW <a href="44500.html#45307">45307</a>,30272</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32068"></span>32068</td>
+<td class="instruction">DEFW <a href="45813.html#46046">46046</a>,29955</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32072"></span>32072</td>
+<td class="instruction">DEFW <a href="46710.html#46777">Print_Instructions_SecondPage_WaitForKey</a>,29621</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32076"></span>32076</td>
+<td class="instruction">DEFW 47500,29268</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32080"></span>32080</td>
+<td class="instruction">DEFW 48214,28897</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32084"></span>32084</td>
+<td class="instruction">DEFW 48918,28510</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32088"></span>32088</td>
+<td class="instruction">DEFW 49613,28105</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32092"></span>32092</td>
+<td class="instruction">DEFW 50298,27683</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32096"></span>32096</td>
+<td class="instruction">DEFW <a href="50931.html#50972">50972</a>,27244</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32100"></span>32100</td>
+<td class="instruction">DEFW <a href="51482.html#51635">51635</a>,26789</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32104"></span>32104</td>
+<td class="instruction">DEFW 52287,26318</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32108"></span>32108</td>
+<td class="instruction">DEFW 52927,25831</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32112"></span>32112</td>
+<td class="instruction">DEFW 53555,25329</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32116"></span>32116</td>
+<td class="instruction">DEFW 54170,24811</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32120"></span>32120</td>
+<td class="instruction">DEFW 54772,24278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32124"></span>32124</td>
+<td class="instruction">DEFW 55362,23731</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32128"></span>32128</td>
+<td class="instruction">DEFW 55937,23169</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32132"></span>32132</td>
+<td class="instruction">DEFW 56499,22594</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32136"></span>32136</td>
+<td class="instruction">DEFW 57046,22004</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32140"></span>32140</td>
+<td class="instruction">DEFW 57579,21402</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32144"></span>32144</td>
+<td class="instruction">DEFW 58097,20787</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32148"></span>32148</td>
+<td class="instruction">DEFW 58599,20159</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32152"></span>32152</td>
+<td class="instruction">DEFW 59086,19519</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32156"></span>32156</td>
+<td class="instruction">DEFW 59557,18867</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32160"></span>32160</td>
+<td class="instruction">DEFW 60012,18204</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32164"></span>32164</td>
+<td class="instruction">DEFW 60451,17530</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32168"></span>32168</td>
+<td class="instruction">DEFW 60873,16845</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32172"></span>32172</td>
+<td class="instruction">DEFW 61278,16150</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32176"></span>32176</td>
+<td class="instruction">DEFW 61665,15446</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32180"></span>32180</td>
+<td class="instruction">DEFW 62036,14732</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32184"></span>32184</td>
+<td class="instruction">DEFW 62389,14009</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32188"></span>32188</td>
+<td class="instruction">DEFW 62723,13278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32192"></span>32192</td>
+<td class="instruction">DEFW 63040,12539</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32196"></span>32196</td>
+<td class="instruction">DEFW 63339,11792</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32200"></span>32200</td>
+<td class="instruction">DEFW 63619,11038</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32204"></span>32204</td>
+<td class="instruction">DEFW 63881,10278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32208"></span>32208</td>
+<td class="instruction">DEFW 64124,9511</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32212"></span>32212</td>
+<td class="instruction">DEFW 64348,8739</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32216"></span>32216</td>
+<td class="instruction">DEFW 64553,7961</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32220"></span>32220</td>
+<td class="instruction">DEFW 64738,7179</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32224"></span>32224</td>
+<td class="instruction">DEFW 64905,6392</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32228"></span>32228</td>
+<td class="instruction">DEFW <a href="65052.html">Enemy_RightEdge</a>,5601</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32232"></span>32232</td>
+<td class="instruction">DEFW <a href="65180.html">SecondObstacle_Sideways</a>,4807</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32236"></span>32236</td>
+<td class="instruction">DEFW <a href="65268.html#65288">65288</a>,4011</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32240"></span>32240</td>
+<td class="instruction">DEFW 65377,3211</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32244"></span>32244</td>
+<td class="instruction">DEFW 65446,2410</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32248"></span>32248</td>
+<td class="instruction">DEFW 65495,1607</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32252"></span>32252</td>
+<td class="instruction">DEFW 65525,804</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32256"></span>32256</td>
+<td class="instruction">DEFW 65535,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32260"></span>32260</td>
+<td class="instruction">DEFW 65525,33572</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32264"></span>32264</td>
+<td class="instruction">DEFW 65495,34375</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32268"></span>32268</td>
+<td class="instruction">DEFW 65446,35178</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32272"></span>32272</td>
+<td class="instruction">DEFW 65377,35979</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32276"></span>32276</td>
+<td class="instruction">DEFW <a href="65268.html#65288">65288</a>,36779</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32280"></span>32280</td>
+<td class="instruction">DEFW <a href="65180.html">SecondObstacle_Sideways</a>,37575</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32284"></span>32284</td>
+<td class="instruction">DEFW <a href="65052.html">Enemy_RightEdge</a>,38369</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32288"></span>32288</td>
+<td class="instruction">DEFW 64905,39160</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32292"></span>32292</td>
+<td class="instruction">DEFW 64738,39947</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32296"></span>32296</td>
+<td class="instruction">DEFW 64553,40729</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32300"></span>32300</td>
+<td class="instruction">DEFW 64348,41507</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32304"></span>32304</td>
+<td class="instruction">DEFW 64124,42279</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32308"></span>32308</td>
+<td class="instruction">DEFW 63881,43046</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32312"></span>32312</td>
+<td class="instruction">DEFW 63619,43806</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32316"></span>32316</td>
+<td class="instruction">DEFW 63339,44560</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32320"></span>32320</td>
+<td class="instruction">DEFW 63040,45307</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32324"></span>32324</td>
+<td class="instruction">DEFW 62723,46046</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32328"></span>32328</td>
+<td class="instruction">DEFW 62389,46777</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32332"></span>32332</td>
+<td class="instruction">DEFW 62036,47500</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32336"></span>32336</td>
+<td class="instruction">DEFW 61665,48214</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32340"></span>32340</td>
+<td class="instruction">DEFW 61278,48918</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32344"></span>32344</td>
+<td class="instruction">DEFW 60873,49613</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32348"></span>32348</td>
+<td class="instruction">DEFW 60451,50298</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32352"></span>32352</td>
+<td class="instruction">DEFW 60012,50972</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32356"></span>32356</td>
+<td class="instruction">DEFW 59557,51635</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32360"></span>32360</td>
+<td class="instruction">DEFW 59086,52287</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32364"></span>32364</td>
+<td class="instruction">DEFW 58599,52927</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32368"></span>32368</td>
+<td class="instruction">DEFW 58097,53555</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32372"></span>32372</td>
+<td class="instruction">DEFW 57579,54170</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32376"></span>32376</td>
+<td class="instruction">DEFW 57046,54772</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32380"></span>32380</td>
+<td class="instruction">DEFW 56499,55362</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32384"></span>32384</td>
+<td class="instruction">DEFW 55937,55937</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32388"></span>32388</td>
+<td class="instruction">DEFW 55362,56499</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32392"></span>32392</td>
+<td class="instruction">DEFW 54772,57046</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32396"></span>32396</td>
+<td class="instruction">DEFW 54170,57579</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32400"></span>32400</td>
+<td class="instruction">DEFW 53555,58097</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32404"></span>32404</td>
+<td class="instruction">DEFW 52927,58599</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32408"></span>32408</td>
+<td class="instruction">DEFW 52287,59086</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32412"></span>32412</td>
+<td class="instruction">DEFW <a href="51482.html#51635">51635</a>,59557</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32416"></span>32416</td>
+<td class="instruction">DEFW <a href="50931.html#50972">50972</a>,60012</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32420"></span>32420</td>
+<td class="instruction">DEFW 50298,60451</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32424"></span>32424</td>
+<td class="instruction">DEFW 49613,60873</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32428"></span>32428</td>
+<td class="instruction">DEFW 48918,61278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32432"></span>32432</td>
+<td class="instruction">DEFW 48214,61665</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32436"></span>32436</td>
+<td class="instruction">DEFW 47500,62036</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32440"></span>32440</td>
+<td class="instruction">DEFW <a href="46710.html#46777">Print_Instructions_SecondPage_WaitForKey</a>,62389</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32444"></span>32444</td>
+<td class="instruction">DEFW <a href="45813.html#46046">46046</a>,62723</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32448"></span>32448</td>
+<td class="instruction">DEFW <a href="44500.html#45307">45307</a>,63040</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32452"></span>32452</td>
+<td class="instruction">DEFW 44560,63339</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32456"></span>32456</td>
+<td class="instruction">DEFW 43806,63619</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32460"></span>32460</td>
+<td class="instruction">DEFW 43046,63881</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32464"></span>32464</td>
+<td class="instruction">DEFW 42279,64124</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32468"></span>32468</td>
+<td class="instruction">DEFW 41507,64348</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32472"></span>32472</td>
+<td class="instruction">DEFW <a href="38782.html#40729">40729</a>,64553</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32476"></span>32476</td>
+<td class="instruction">DEFW 39947,64738</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32480"></span>32480</td>
+<td class="instruction">DEFW <a href="38782.html#39160">39160</a>,64905</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32484"></span>32484</td>
+<td class="instruction">DEFW <a href="38250.html#38369">38369</a>,65052</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32488"></span>32488</td>
+<td class="instruction">DEFW <a href="37350.html#37575">37575</a>,65180</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32492"></span>32492</td>
+<td class="instruction">DEFW <a href="36691.html#36779">36779</a>,65288</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32496"></span>32496</td>
+<td class="instruction">DEFW 35979,65377</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32500"></span>32500</td>
+<td class="instruction">DEFW <a href="35050.html#35178">35178</a>,65446</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32504"></span>32504</td>
+<td class="instruction">DEFW 34375,65495</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32508"></span>32508</td>
+<td class="instruction">DEFW <a href="32860.html#33572">Draw_SteepLine_Left_Skip_TestColumn</a>,65525</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32512"></span>32512</td>
+<td class="instruction">DEFW 0,65535</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32516"></span>32516</td>
+<td class="instruction">DEFW 804,65525</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32520"></span>32520</td>
+<td class="instruction">DEFW 1607,65495</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32524"></span>32524</td>
+<td class="instruction">DEFW 2410,65446</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32528"></span>32528</td>
+<td class="instruction">DEFW 3211,65377</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32532"></span>32532</td>
+<td class="instruction">DEFW 4011,65288</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32536"></span>32536</td>
+<td class="instruction">DEFW 4807,65180</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32540"></span>32540</td>
+<td class="instruction">DEFW 5601,65052</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32544"></span>32544</td>
+<td class="instruction">DEFW 6392,64905</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32548"></span>32548</td>
+<td class="instruction">DEFW 7179,64738</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32552"></span>32552</td>
+<td class="instruction">DEFW 7961,64553</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32556"></span>32556</td>
+<td class="instruction">DEFW 8739,64348</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32560"></span>32560</td>
+<td class="instruction">DEFW 9511,64124</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32564"></span>32564</td>
+<td class="instruction">DEFW 10278,63881</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32568"></span>32568</td>
+<td class="instruction">DEFW 11038,63619</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32572"></span>32572</td>
+<td class="instruction">DEFW 11792,63339</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32576"></span>32576</td>
+<td class="instruction">DEFW 12539,63040</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32580"></span>32580</td>
+<td class="instruction">DEFW 13278,62723</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32584"></span>32584</td>
+<td class="instruction">DEFW 14009,62389</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32588"></span>32588</td>
+<td class="instruction">DEFW 14732,62036</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32592"></span>32592</td>
+<td class="instruction">DEFW 15446,61665</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32596"></span>32596</td>
+<td class="instruction">DEFW 16150,61278</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32600"></span>32600</td>
+<td class="instruction">DEFW 16845,60873</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32604"></span>32604</td>
+<td class="instruction">DEFW 17530,60451</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32608"></span>32608</td>
+<td class="instruction">DEFW 18204,60012</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32612"></span>32612</td>
+<td class="instruction">DEFW 18867,59557</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32616"></span>32616</td>
+<td class="instruction">DEFW 19519,59086</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32620"></span>32620</td>
+<td class="instruction">DEFW 20159,58599</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32624"></span>32624</td>
+<td class="instruction">DEFW 20787,58097</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32628"></span>32628</td>
+<td class="instruction">DEFW 21402,57579</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32632"></span>32632</td>
+<td class="instruction">DEFW 22004,57046</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32636"></span>32636</td>
+<td class="instruction">DEFW 22594,56499</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32640"></span>32640</td>
+<td class="instruction">DEFW 23169,55937</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32644"></span>32644</td>
+<td class="instruction">DEFW 23731,55362</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32648"></span>32648</td>
+<td class="instruction">DEFW 24278,54772</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32652"></span>32652</td>
+<td class="instruction">DEFW 24811,54170</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32656"></span>32656</td>
+<td class="instruction">DEFW 25329,53555</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32660"></span>32660</td>
+<td class="instruction">DEFW 25831,52927</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32664"></span>32664</td>
+<td class="instruction">DEFW <a href="25344.html#26318">26318</a>,52287</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32668"></span>32668</td>
+<td class="instruction">DEFW 26789,51635</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32672"></span>32672</td>
+<td class="instruction">DEFW 27244,50972</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32676"></span>32676</td>
+<td class="instruction">DEFW 27683,50298</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32680"></span>32680</td>
+<td class="instruction">DEFW <a href="26880.html#28105">28105</a>,49613</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32684"></span>32684</td>
+<td class="instruction">DEFW 28510,48918</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32688"></span>32688</td>
+<td class="instruction">DEFW <a href="26880.html#28897">28897</a>,48214</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32692"></span>32692</td>
+<td class="instruction">DEFW 29268,47500</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32696"></span>32696</td>
+<td class="instruction">DEFW 29621,46777</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32700"></span>32700</td>
+<td class="instruction">DEFW 29955,46046</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32704"></span>32704</td>
+<td class="instruction">DEFW 30272,45307</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32708"></span>32708</td>
+<td class="instruction">DEFW 30571,44560</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32712"></span>32712</td>
+<td class="instruction">DEFW 30851,43806</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32716"></span>32716</td>
+<td class="instruction">DEFW <a href="26880.html#31113">31113</a>,43046</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32720"></span>32720</td>
+<td class="instruction">DEFW 31356,42279</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32724"></span>32724</td>
+<td class="instruction">DEFW 31580,41507</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32728"></span>32728</td>
+<td class="instruction">DEFW 31785,40729</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32732"></span>32732</td>
+<td class="instruction">DEFW 31970,39947</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32736"></span>32736</td>
+<td class="instruction">DEFW 32137,39160</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32740"></span>32740</td>
+<td class="instruction">DEFW <a href="31744.html#32284">32284</a>,38369</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32744"></span>32744</td>
+<td class="instruction">DEFW <a href="31744.html#32412">32412</a>,37575</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32748"></span>32748</td>
+<td class="instruction">DEFW <a href="31744.html#32520">32520</a>,36779</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32752"></span>32752</td>
+<td class="instruction">DEFW 32609,35979</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32756"></span>32756</td>
+<td class="instruction">DEFW 32678,35178</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32760"></span>32760</td>
+<td class="instruction">DEFW 32727,34375</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32764"></span>32764</td>
+<td class="instruction">DEFW 32757,33572</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31488.html">31488</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31744">Map</a></td>
+<td class="next">
+Next: <a href="32768.html">32768</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/7C00.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Game status buffer entry at DCD2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Game status buffer entry at DCD2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Game status buffer entry at DCD2" />
+<meta property="og:description" content="Battlezone: Game status buffer entry at DCD2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/DCD2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/DCD2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Game status buffer entry at DCD2",
+"name": "Battlezone: Game status buffer entry at DCD2",
+"description": "Battlezone: Game status buffer entry at DCD2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/DCD2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at DCD2"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/DCD2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DCC6.html">DCC6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dcd2">Map</a></td>
+<td class="next">
+Next: <a href="DD82.html">DD82</a>
+</td>
+</tr>
+</table>
+<div class="description">DCD2: Sideways Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Holds the sideways position of every point which is being drawn. Each kind of object has its own part of this, and some of the positions are kept for the next time around the main loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways</td>
+<td class="address-1"><span id="dcd2"></span>DCD2</td>
+<td class="instruction">DEFW $0013,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="4">The tank. The super tank only uses the first 18 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcda"></span>DCDA</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dce2"></span>DCE2</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcea"></span>DCEA</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_LogoAndTitle</td>
+<td class="address-1"><span id="dcf2"></span>DCF2</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="3">Only used by the logo and the title, which start at <a href="DCD2.html">Workspace_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcfa"></span>DCFA</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd02"></span>DD02</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_Missile</td>
+<td class="address-1"><span id="dd0a"></span>DD0A</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="2">The missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd12"></span>DD12</td>
+<td class="instruction">DEFW $0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_PlayerShell</td>
+<td class="address-1"><span id="dd18"></span>DD18</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="4">The player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd1a"></span>DD1A</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd1c"></span>DD1C</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd1e"></span>DD1E</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_EnemyShell</td>
+<td class="address-1"><span id="dd20"></span>DD20</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="4">The enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd22"></span>DD22</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd24"></span>DD24</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd26"></span>DD26</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_Obstacle</td>
+<td class="address-1"><span id="dd28"></span>DD28</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="2">The nearest obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd30"></span>DD30</td>
+<td class="instruction">DEFW $0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_Wreckage</td>
+<td class="address-1"><span id="dd36"></span>DD36</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="7">The wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd3e"></span>DD3E</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd46"></span>DD46</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd4e"></span>DD4E</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd56"></span>DD56</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd5e"></span>DD5E</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd66"></span>DD66</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label">Workspace_Sideways_ShellBurst</td>
+<td class="address-1"><span id="dd6e"></span>DD6E</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="3">A shell which has just burst.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd76"></span>DD76</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd7e"></span>DD7E</td>
+<td class="instruction">DEFW $0000,$0000</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DCC6.html">DCC6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dcd2">Map</a></td>
+<td class="next">
+Next: <a href="DD82.html">DD82</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/56530.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

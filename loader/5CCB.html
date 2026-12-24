@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Data at 5CCB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Data at 5CCB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Data at 5CCB" />
+<meta property="og:description" content="Battlezone: Data at 5CCB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/loader/5CCB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/loader/5CCB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Data at 5CCB",
+"name": "Battlezone: Data at 5CCB",
+"description": "Battlezone: Data at 5CCB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/loader/5CCB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 5CCB"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/loader/5CCB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="loader-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+</td>
+<td class="up">Up: <a href="loader.html#5ccb">Map</a></td>
+<td class="next">
+Next: <a href="FD3F.html">FD3F</a>
+</td>
+</tr>
+</table>
+<div class="description">5CCB: BASIC Loader</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The first program on the tape. It starts by itself from line 10, loads the machine code from the next file, and then runs it. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Line</th>
+<th colspan="1" rowspan="1">BASIC</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">The copyright message</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1">POKE 23693,0: POKE 23624,0: OUT 254,0: CLEAR 25343</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">LOAD ""CODE</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1">POKE 23693,71: POKE 23624,71: CLS</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">40</td>
+<td class="centre" colspan="1" rowspan="1">PRINT USR 65280</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="5ccb"></span>
+<div class="comments">
+<div class="paragraph">
+Line 0 is never run. It's only there to be seen by anyone who lists the program.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">BASIC_Loader</td>
+<td class="address-1"><span id="5ccb"></span>5CCB</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Line number (0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ccd"></span>5CCD</td>
+<td class="instruction">DEFW $02A5</td>
+<td class="comment-1" rowspan="1">Line length.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="5ccf"></span>
+<div class="comments">
+<div class="paragraph">
+This moves the text to the top left of the screen, so that it's printed over the line number.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ccf"></span>5CCF</td>
+<td class="instruction">DEFB $16,$00,$00</td>
+<td class="comment-1" rowspan="1">AT 0,0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5cd2"></span>5CD2</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5cf2"></span>5CF2</td>
+<td class="instruction">DEFM "--------------------------------"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d12"></span>5D12</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d32"></span>5D32</td>
+<td class="instruction">DEFM "            BATTLEZONE          "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d52"></span>5D52</td>
+<td class="instruction">DEFM "        ",$7F," QUICKSILVA 1984       "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d72"></span>5D72</td>
+<td class="instruction">DEFM "           ",$7F," ATARI 1984         "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d92"></span>5D92</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5db2"></span>5DB2</td>
+<td class="instruction">DEFM "      PROGRAM BY BILL WITTS     "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5dd2"></span>5DD2</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5df2"></span>5DF2</td>
+<td class="instruction">DEFM "       ALL RIGHTS RESERVED      "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5e12"></span>5E12</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5e32"></span>5E32</td>
+<td class="instruction">DEFM "UNAUTHORISED   COPYING,  HIRING,"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5e52"></span>5E52</td>
+<td class="instruction">DEFM "LENDING,  PUBLIC PERFORMANCE AND"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5e72"></span>5E72</td>
+<td class="instruction">DEFM "BROADCASTING OF THIS CASSETTE IS"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5e92"></span>5E92</td>
+<td class="instruction">DEFM "PROHIBITED.     THE    PUBLISHER"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5eb2"></span>5EB2</td>
+<td class="instruction">DEFM "ASSUMES  NO  RESPONSIBILITY  FOR"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ed2"></span>5ED2</td>
+<td class="instruction">DEFM "ERRORS, NOR LIABILITY FOR DAMAGE"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ef2"></span>5EF2</td>
+<td class="instruction">DEFM "ARISING FROM ITS USE.           "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f12"></span>5F12</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f32"></span>5F32</td>
+<td class="instruction">DEFM "--------------------------------"</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f52"></span>5F52</td>
+<td class="instruction">DEFM "                                "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f72"></span>5F72</td>
+<td class="instruction">DEFM " "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f73"></span>5F73</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">End of the line.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="5f74"></span>
+<div class="comments">
+<div class="paragraph">
+Line 10 sets everything to black on black, so nothing can be seen while the next file loads. This hides its name, which is "HELLO?". It also keeps BASIC below <a href="../asm/6300.html">Graphics_RadarSweep</a>, where the game goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f74"></span>5F74</td>
+<td class="instruction">DEFB $00,$0A</td>
+<td class="comment-1" rowspan="1">Line number (10).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f76"></span>5F76</td>
+<td class="instruction">DEFW $004A</td>
+<td class="comment-1" rowspan="1">Line length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f78"></span>5F78</td>
+<td class="instruction">DEFB $F4,$32,$33,$36,$39,$33,$0E,$00</td>
+<td class="comment-1" rowspan="3">Write INK:BLACK, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f80"></span>5F80</td>
+<td class="instruction">DEFB $00,$8D,$5C,$00,$2C,$30,$0E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f88"></span>5F88</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$3A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f8d"></span>5F8D</td>
+<td class="instruction">DEFB $F4,$32,$33,$36,$32,$34,$0E,$00</td>
+<td class="comment-1" rowspan="3">Write INK:BLACK, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f95"></span>5F95</td>
+<td class="instruction">DEFB $00,$48,$5C,$00,$2C,$30,$0E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5f9d"></span>5F9D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$3A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fa2"></span>5FA2</td>
+<td class="instruction">DEFB $DF,$32,$35,$34,$0E,$00,$00,$FE</td>
+<td class="comment-1" rowspan="3">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5faa"></span>5FAA</td>
+<td class="instruction">DEFB $00,$00,$2C,$30,$0E,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fb2"></span>5FB2</td>
+<td class="instruction">DEFB $00,$00,$3A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fb5"></span>5FB5</td>
+<td class="instruction">DEFB $FD,$32,$35,$33,$34,$33,$0E,$00</td>
+<td class="comment-1" rowspan="2">Set the top of BASIC's memory to 62FF, and clear the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fbd"></span>5FBD</td>
+<td class="instruction">DEFB $00,$FF,$62,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fc1"></span>5FC1</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">End of the line.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="5fc2"></span>
+<div class="comments">
+<div class="paragraph">
+Line 20 loads 0300 bytes to FD00, which is the rest of the loader.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fc2"></span>5FC2</td>
+<td class="instruction">DEFB $00,$14</td>
+<td class="comment-1" rowspan="1">Line number (20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fc4"></span>5FC4</td>
+<td class="instruction">DEFW $0005</td>
+<td class="comment-1" rowspan="1">Line length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fc6"></span>5FC6</td>
+<td class="instruction">DEFB $EF,$22,$22,$AF</td>
+<td class="comment-1" rowspan="1">Load the next file.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fca"></span>5FCA</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">End of the line.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="5fcb"></span>
+<div class="comments">
+<div class="paragraph">
+Line 30 gets the colours ready for the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fcb"></span>5FCB</td>
+<td class="instruction">DEFB $00,$1E</td>
+<td class="comment-1" rowspan="1">Line number (30).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fcd"></span>5FCD</td>
+<td class="instruction">DEFW $002E</td>
+<td class="comment-1" rowspan="1">Line length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fcf"></span>5FCF</td>
+<td class="instruction">DEFB $F4,$32,$33,$36,$39,$33,$0E,$00</td>
+<td class="comment-1" rowspan="3">Write INK:WHITE, PAPER:BLACK (BRIGHT) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fd7"></span>5FD7</td>
+<td class="instruction">DEFB $00,$8D,$5C,$00,$2C,$37,$31,$0E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fdf"></span>5FDF</td>
+<td class="instruction">DEFB $00,$00,$47,$00,$00,$3A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fe5"></span>5FE5</td>
+<td class="instruction">DEFB $F4,$32,$33,$36,$32,$34,$0E,$00</td>
+<td class="comment-1" rowspan="3">Write INK:WHITE, PAPER:BLACK (BRIGHT) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fed"></span>5FED</td>
+<td class="instruction">DEFB $00,$48,$5C,$00,$2C,$37,$31,$0E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ff5"></span>5FF5</td>
+<td class="instruction">DEFB $00,$00,$47,$00,$00,$3A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ffb"></span>5FFB</td>
+<td class="instruction">DEFB $FB</td>
+<td class="comment-1" rowspan="1">Clear the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ffc"></span>5FFC</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">End of the line.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="5ffd"></span>
+<div class="comments">
+<div class="paragraph">
+Line 40 never prints anything, as the machine code doesn't return.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ffd"></span>5FFD</td>
+<td class="instruction">DEFB $00,$28</td>
+<td class="comment-1" rowspan="1">Line number (40).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5fff"></span>5FFF</td>
+<td class="instruction">DEFW $000E</td>
+<td class="comment-1" rowspan="1">Line length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6001"></span>6001</td>
+<td class="instruction">DEFB $F5,$C0,$36,$35,$32,$38,$30,$0E</td>
+<td class="comment-1" rowspan="2">Run <a href="FF00.html">Load_Game</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6009"></span>6009</td>
+<td class="instruction">DEFB $00,$00,$00,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="600e"></span>600E</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">End of the line.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+</td>
+<td class="up">Up: <a href="loader.html#5ccb">Map</a></td>
+<td class="next">
+Next: <a href="FD3F.html">FD3F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/loader/23755.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

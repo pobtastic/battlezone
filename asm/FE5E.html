@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE5A.html">FE5A</a>
+Prev: <a href="FE5C.html">FE5C</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe5e">Map</a></td>
 <td class="next">
@@ -93,24 +93,28 @@ Next: <a href="FE60.html">FE60</a>
 </td>
 </tr>
 </table>
-<div class="description">FE5E: Game status buffer entry at FE5E</div>
+<div class="description">FE5E: Tank Sideways</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The sideways position of the tank, or of the super tank.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Tank_Sideways</td>
 <td class="address-1"><span id="fe5e"></span>FE5E</td>
-<td class="instruction">DEFB $00,$00</td>
+<td class="instruction">DEFW $0000</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE5A.html">FE5A</a>
+Prev: <a href="FE5C.html">FE5C</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe5e">Map</a></td>
 <td class="next">
@@ -119,8 +123,8 @@ Next: <a href="FE60.html">FE60</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/65118.html">Switch to decimal</a>.</div>

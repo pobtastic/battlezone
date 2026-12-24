@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Graphics</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Graphics" />
+<meta property="og:description" content="Battlezone: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/graphics/graphics.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/graphics/graphics.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Graphics",
+"name": "Battlezone: Graphics",
+"description": "Battlezone: Graphics. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/graphics/graphics.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Graphics"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/graphics/graphics.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Graphics</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#gameplay">Gameplay</a></li>
+<li><a href="#logo">Quicksilva Logo</a></li>
+<li><a href="#title">Game Title</a></li>
+<li><a href="#tank">Tank</a></li>
+<li><a href="#super-tank">Super Tank</a></li>
+<li><a href="#saucer">Saucer</a></li>
+<li><a href="#missile">Missile</a></li>
+<li><a href="#shell">Shell</a></li>
+<li><a href="#obstacles">Obstacles</a></li>
+<li><a href="#wreckage">Wreckage</a></li>
+<li><a href="#landscape">Landscape</a></li>
+<li><a href="#radar">Radar</a></li>
+<li><a href="#panel">Panel</a></li>
+<li><a href="#cracks">Cracks</a></li>
+<li><a href="#blood">Blood</a></li>
+</ul>
+<div><span id="gameplay"></span></div>
+<div class="box box-1">
+<div class="box-title">Gameplay</div>
+<div class="paragraph">
+This is the game's own code playing a few seconds of a new game. The player
+turns to the right, fires, and hits the tank. The pieces fall, and then the next
+enemy arrives.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="gameplay-animation" src="../images/udgs/gameplay-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="logo"></span></div>
+<div class="box box-2">
+<div class="box-title">Quicksilva Logo</div>
+<div class="paragraph">
+The logo at <a href="../asm/C91A.html">Model_Logo_Lines</a>, which <a href="../asm/B1F4.html">Display_TitleScreen</a> spins towards the player.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="logo-spin-animation" src="../images/udgs/logo-spin-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+This is the author's drawing of it, from the design notes. The scale down the
+side has the same heights as the finished logo at <a href="../asm/CA28.html">Model_Logo_Heights</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-logo" src="../images/notes/design-logo.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="title"></span></div>
+<div class="box box-1">
+<div class="box-title">Game Title</div>
+<div class="paragraph">
+The two words of the title, which are moved separately by <a href="../asm/B2F5.html">Display_GameTitle</a>. They start so
+close to the player that nothing can be seen, so the first few frames have been
+left out.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="title-animation" src="../images/udgs/title-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+This is the author's drawing of it, from the design notes. The number of points
+and lines is written next to each word, and they're still the same in the
+finished game: 26 points and 30 lines for "BATTLE", and 23 of each for "ZONE".
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-title" src="../images/notes/design-title.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="tank"></span></div>
+<div class="box box-2">
+<div class="box-title">Tank</div>
+<div class="paragraph">
+The ordinary tank is worth 1000 points. It has 10 points at <a href="../asm/D98A.html">Model_Tank_Forwards</a>, and is
+drawn by <a href="../asm/977E.html#9b48">Play_Game_DrawTank</a>.
+</div>
+<div class="paragraph">
+The back of a tank is never seen. For half of each turn <a href="../asm/977E.html#9b86">Play_Game_DrawTank_SetPosition</a> uses the mirror
+image instead, so the tank looks as if it's turning back again.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-spin-animation" src="../images/udgs/tank-spin-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+There are five lists of lines, and the game picks the one which hides whatever
+shouldn't be seen.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-right" src="../images/scr/tank-right.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-front-right" src="../images/scr/tank-front-right.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-front" src="../images/scr/tank-front.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-front-left" src="../images/scr/tank-front-left.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-left" src="../images/scr/tank-left.png"/></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+This is one of the author's drawings of the tank, from above and from the side.
+It has the same 16 numbered points as the finished tank, but the front was made
+much wider later on.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-tank" src="../images/notes/design-tank.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="super-tank"></span></div>
+<div class="box box-1">
+<div class="box-title">Super Tank</div>
+<div class="paragraph">
+The super tank is worth 3000 points. It only has 0C points, at <a href="../asm/D9AA.html">Model_SuperTank_Forwards</a>, and
+turns twice as fast as the ordinary tank.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="super-tank-spin-animation" src="../images/udgs/super-tank-spin-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="super-tank-right" src="../images/scr/super-tank-right.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="super-tank-front" src="../images/scr/super-tank-front.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="super-tank-left" src="../images/scr/super-tank-left.png"/></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The drawing at the bottom of this page of the design notes is the super tank
+from the side, and the one at the top right shows it from the end. The 12 points
+have the same numbers and positions as they do in the finished game.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-super-tank" src="../images/notes/design-super-tank.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="saucer"></span></div>
+<div class="box box-2">
+<div class="box-title">Saucer</div>
+<div class="paragraph">
+The saucer at <a href="../asm/DC66.html">Model_Saucer_Sideways</a> is worth 5000 points. It doesn't have to be turned, as
+each of its four frames has its own set of points.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="saucer-1" src="../images/scr/saucer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="saucer-2" src="../images/scr/saucer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="saucer-3" src="../images/scr/saucer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="saucer-4" src="../images/scr/saucer-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="saucer-animation" src="../images/udgs/saucer-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+In the design notes the saucer has six corners when it's seen from above. The
+finished saucer only has four of them, along with the points for the top and the
+bottom, and "1 2 3 4 7 8" is written in the corner of the drawing.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-saucer" src="../images/notes/design-saucer.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="missile"></span></div>
+<div class="box box-1">
+<div class="box-title">Missile</div>
+<div class="paragraph">
+The missile at <a href="../asm/D9C2.html">Model_Missile_Forwards</a> is worth 2000 points. This one is being flown by
+<a href="../asm/977E.html#9e3d">Play_Game_Missile</a>. It drops out of the sky, and then zigzags towards the player.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="missile-attack-animation" src="../images/udgs/missile-attack-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="missile-right" src="../images/scr/missile-right.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="missile-front" src="../images/scr/missile-front.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="missile-left" src="../images/scr/missile-left.png"/></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+This is the author's drawing of the missile from the side. The length of 1056
+which is written underneath is the same in the finished game.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-missile" src="../images/notes/design-missile.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="shell"></span></div>
+<div class="box box-2">
+<div class="box-title">Shell</div>
+<div class="paragraph">
+The shell at <a href="../asm/D9D0.html">Model_Shell_Forwards</a>, and the burst at <a href="../asm/DA6A.html">Model_ShellBurst_Forwards</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shell" src="../images/scr/shell.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shell-burst" src="../images/scr/shell-burst.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="obstacles"></span></div>
+<div class="box box-1">
+<div class="box-title">Obstacles</div>
+<div class="paragraph">
+The cube, the pyramid and the low block. Each has three lists of lines, one for
+each view.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="cube-1" src="../images/scr/cube-1.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="cube-2" src="../images/scr/cube-2.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="cube-3" src="../images/scr/cube-3.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pyramid-1" src="../images/scr/pyramid-1.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pyramid-2" src="../images/scr/pyramid-2.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pyramid-3" src="../images/scr/pyramid-3.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="low-block-1" src="../images/scr/low-block-1.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="low-block-2" src="../images/scr/low-block-2.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="low-block-3" src="../images/scr/low-block-3.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="wreckage"></span></div>
+<div class="box box-2">
+<div class="box-title">Wreckage</div>
+<div class="paragraph">
+The four pieces of a tank, a saucer and a missile after they've been hit. These
+are moved by <a href="../asm/AA5D.html">Draw_Explosions</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tank-wreckage-animation" src="../images/udgs/tank-wreckage-animation.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="saucer-wreckage-animation" src="../images/udgs/saucer-wreckage-animation.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="missile-wreckage-animation" src="../images/udgs/missile-wreckage-animation.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="landscape"></span></div>
+<div class="box box-1">
+<div class="box-title">Landscape</div>
+<div class="paragraph">
+The mountains at <a href="../asm/6900.html">Graphics_Landscape</a>, as they look while the player makes a complete turn.
+The volcano is part of the same picture.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-pan-animation" src="../images/udgs/landscape-pan-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="radar"></span></div>
+<div class="box box-2">
+<div class="box-title">Radar</div>
+<div class="paragraph">
+The 18 frames of the radar's sweep at <a href="../asm/6300.html">Graphics_RadarSweep</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="radar-animation" src="../images/udgs/radar-animation.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="panel"></span></div>
+<div class="box box-1">
+<div class="box-title">Panel</div>
+<div class="paragraph">
+The images which are shown above the view.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="panel" src="../images/scr/panel.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="panel-messages" src="../images/scr/panel-messages.png"/></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Each of the separate images:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="high-score" src="../images/udgs/high-score.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="score" src="../images/udgs/score.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-in-range" src="../images/udgs/enemy-in-range.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="motion-obstructed" src="../images/udgs/motion-obstructed.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-to-right" src="../images/udgs/enemy-to-right.png"/></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-to-left" src="../images/udgs/enemy-to-left.png"/></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-to-rear" src="../images/udgs/enemy-to-rear.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="cracks"></span></div>
+<div class="box box-2">
+<div class="box-title">Cracks</div>
+<div class="paragraph">
+The view cracks in three stages when the player has been hit (see <a href="../asm/ADD4.html">Destroy_Player</a>).
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="cracked-animation" src="../images/udgs/cracked-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="blood"></span></div>
+<div class="box box-1">
+<div class="box-title">Blood</div>
+<div class="paragraph">
+Blood drips down the screen at the end of a game (see <a href="../asm/ADD4.html#ae90">Game_Over</a>). Each of the
+20 drips has its own speed, from <a href="../asm/CC7C.html">Blood_Speeds</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="blood-animation" src="../images/udgs/blood-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+This is the author's sketch of the idea, from the design notes.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="design-blood" src="../images/notes/design-blood.png"/></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/graphics/graphics.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

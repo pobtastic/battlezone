@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -89,21 +89,25 @@ Prev: <a href="65120.html">65120</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#65122">Map</a></td>
 <td class="next">
-Next: <a href="65128.html">65128</a>
+Next: <a href="65124.html">65124</a>
 </td>
 </tr>
 </table>
-<div class="description">65122: Game status buffer entry at FE62</div>
+<div class="description">65122: Tank Direction</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The direction the tank is facing. A complete turn is 512.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Tank_Direction</td>
 <td class="address-1"><span id="65122"></span>65122</td>
-<td class="instruction">DEFB 0,0,0,0,0,0</td>
+<td class="instruction">DEFW 0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -114,13 +118,13 @@ Prev: <a href="65120.html">65120</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#65122">Map</a></td>
 <td class="next">
-Next: <a href="65128.html">65128</a>
+Next: <a href="65124.html">65124</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../../asm/FE62.html">Switch to hexadecimal</a>.</div>

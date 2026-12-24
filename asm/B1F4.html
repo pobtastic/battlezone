@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="AD3E.html">AD3E</a>
+Prev: <a href="ADD4.html">ADD4</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b1f4">Map</a></td>
 <td class="next">
@@ -93,564 +93,777 @@ Next: <a href="B2F5.html">B2F5</a>
 </td>
 </tr>
 </table>
-<div class="description">B1F4: Routine at B1F4</div>
+<div class="description">B1F4: Display Title Screen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="977E.html">977E</a>, <a href="AD0C.html">AD0C</a>, <a href="AD3E.html">AD3E</a> and <a href="B676.html">B676</a>.
+Used by the routines at <a href="A122.html">Play_Game_Shells</a>, <a href="AD0C.html">Initialise_Game</a>, <a href="ADD4.html">Destroy_Player</a> and <a href="B676.html">Print_Instructions</a>.
+</div>
+<div class="paragraph">
+Spins the QS logo into view above "QUICKSILVA PRESENTS", and then goes on to the title and the demo. The player can start a game at any time by pressing S.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Display_TitleScreen</td>
 <td class="address-2"><span id="b1f4"></span>B1F4</td>
 <td class="instruction">LD A,$12</td>
 <td class="comment-1" rowspan="4">FLASH: OFF.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1f6"></span>B1F6</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1f7"></span>B1F7</td>
 <td class="instruction">SUB A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1f8"></span>B1F8</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1f9"></span>B1F9</td>
 <td class="instruction">LD A,$13</td>
 <td class="comment-1" rowspan="4">BRIGHT: ON.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1fb"></span>B1FB</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1fc"></span>B1FC</td>
 <td class="instruction">LD A,$01</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1fe"></span>B1FE</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b1ff"></span>B1FF</td>
 <td class="instruction">LD A,$14</td>
 <td class="comment-1" rowspan="4">INVERSE: OFF.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b201"></span>B201</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b202"></span>B202</td>
 <td class="instruction">SUB A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b203"></span>B203</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b204"></span>B204</td>
 <td class="instruction">LD A,$15</td>
 <td class="comment-1" rowspan="4">OVER: OFF.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b206"></span>B206</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b207"></span>B207</td>
 <td class="instruction">SUB A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b208"></span>B208</td>
 <td class="instruction">RST $10</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b209"></span>B209</td>
-<td class="instruction">CALL <a href="8000.html">$8000</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8000.html">8000</a>.</td>
+<td class="instruction">CALL <a href="8000.html">Create_LookupTables</a></td>
+<td class="comment-1" rowspan="1">Create the lookup tables.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b20c"></span>
+<div class="comments">
+<div class="paragraph">
+Start with an empty screen, and with every variable set to zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b20c"></span>B20C</td>
 <td class="instruction">LD HL,$4000</td>
-<td class="comment-1" rowspan="5">Write 00 to 1800 bytes of the screen buffer, starting at 4000.</td>
+<td class="comment-1" rowspan="5">Clear the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b20f"></span>B20F</td>
 <td class="instruction">LD DE,$4001</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b212"></span>B212</td>
 <td class="instruction">LD BC,$17FF</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b215"></span>B215</td>
 <td class="instruction">LD (HL),$00</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b217"></span>B217</td>
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b219"></span>B219</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="5">Write INK:
-GREEN,
-PAPER:
-BLACK
-(BRIGHT)
- to 0300 bytes of the attribute buffer, starting at 5800.</td>
+<td class="comment-1" rowspan="5">Write INK:GREEN, PAPER:BLACK (BRIGHT) to the whole attribute buffer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b21c"></span>B21C</td>
 <td class="instruction">LD DE,$5801</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b21f"></span>B21F</td>
 <td class="instruction">LD (HL),$44</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b221"></span>B221</td>
 <td class="instruction">LD BC,$02FF</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b224"></span>B224</td>
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b226"></span>B226</td>
 <td class="instruction">LD HL,$FE00</td>
-<td class="comment-1" rowspan="5">Write 00 to 00FF bytes, starting from <a href="FE00.html">FE00</a>.</td>
+<td class="comment-1" rowspan="5">Clear all of the variables from <a href="FE00.html">Stored_StackPointer</a> to <a href="FEF4.html">FEFF</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b229"></span>B229</td>
 <td class="instruction">LD DE,$FE01</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b22c"></span>B22C</td>
 <td class="instruction">LD (HL),$00</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b22e"></span>B22E</td>
 <td class="instruction">LD BC,$00FF</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b231"></span>B231</td>
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
-<td class="address-1"><span id="b233"></span>B233</td>
-<td class="instruction">LD HL,$C8B4</td>
-<td class="comment-1" rowspan="2">Write <a href="C9B4.html">C8B4</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+<td class="routine-comment" colspan="5">
+<span id="b233"></span>
+<div class="comments">
+<div class="paragraph">
+The text is printed using the game's own font.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b233"></span>B233</td>
+<td class="instruction">LD HL,$C8B4</td>
+<td class="comment-1" rowspan="2">Write <a href="CABC.html">Font</a>-0208 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b236"></span>B236</td>
 <td class="instruction">LD ($5C36),HL</td>
 </tr>
 <tr>
-<td class="address-1"><span id="b239"></span>B239</td>
-<td class="instruction">LD HL,$6400</td>
-<td class="comment-1" rowspan="2">Write 6400 to *<a href="FE60.html">FE60</a>.</td>
+<td class="routine-comment" colspan="5">
+<span id="b239"></span>
+<div class="comments">
+<div class="paragraph">
+The logo starts in the distance, and flies towards the player.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b239"></span>B239</td>
+<td class="instruction">LD HL,$6400</td>
+<td class="comment-1" rowspan="2">Start the logo a long way off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b23c"></span>B23C</td>
 <td class="instruction">LD ($FE60),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b23f"></span>B23F</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="3">Write 0000 to: <ul class="">
-<li><a href="FE5E.html">FE5E</a></li>
-<li><a href="FE62.html">FE62</a></li>
-</ul></td>
+<td class="comment-1" rowspan="3">Start the logo in the middle, facing forwards.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b242"></span>B242</td>
 <td class="instruction">LD ($FE5E),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b245"></span>B245</td>
 <td class="instruction">LD ($FE62),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b248"></span>B248</td>
 <td class="instruction">LD A,$30</td>
-<td class="comment-1" rowspan="2">Write 30 to *<a href="FE68.html">FE68</a>.</td>
+<td class="comment-1" rowspan="2">Set a counter for the 30 frames.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b24a"></span>B24A</td>
 <td class="instruction">LD ($FE68),A</td>
 </tr>
 <tr>
-<td class="address-2"><span id="b24d"></span>B24D</td>
-<td class="instruction">LD HL,$CA28</td>
-<td class="comment-1" rowspan="2">Write CA28 to *<a href="FE42.html">FE42</a>.</td>
+<td class="routine-comment" colspan="5">
+<span id="b24d"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one frame of the logo.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">Display_TitleScreen_Logo</td>
+<td class="address-2"><span id="b24d"></span>B24D</td>
+<td class="instruction">LD HL,$CA28</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE42.html">Model_ForwardsPointer</a> at <a href="CA28.html">Model_Logo_Heights</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b250"></span>B250</td>
 <td class="instruction">LD ($FE42),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b253"></span>B253</td>
 <td class="instruction">LD HL,$CA5E</td>
-<td class="comment-1" rowspan="2">Write CA5E to *<a href="FE46.html">FE46</a>.</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE46.html">Model_SidewaysPointer</a> at <a href="CA5E.html">Model_Flat_Depths</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b256"></span>B256</td>
 <td class="instruction">LD ($FE46),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b259"></span>B259</td>
 <td class="instruction">LD A,($FE62)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Spin the logo.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b25c"></span>B25C</td>
 <td class="instruction">ADD A,$10</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b25e"></span>B25E</td>
 <td class="instruction">LD ($FE62),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b261"></span>B261</td>
 <td class="instruction">LD HL,($FE60)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Move the logo closer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b264"></span>B264</td>
 <td class="instruction">LD DE,$FE0C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b267"></span>B267</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b268"></span>B268</td>
 <td class="instruction">LD ($FE60),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b26b"></span>B26B</td>
 <td class="instruction">LD HL,($FE5E)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Copy *<a href="FE5E.html">Tank_Sideways</a> to *<a href="FE4A.html">Object_Sideways</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b26e"></span>B26E</td>
 <td class="instruction">LD ($FE4A),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b271"></span>B271</td>
 <td class="instruction">LD HL,($FE60)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Copy *<a href="FE60.html">Tank_Distance</a> to *<a href="FE4C.html">Object_Distance</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b274"></span>B274</td>
 <td class="instruction">LD ($FE4C),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b277"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the logo, and then work out where it appears.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b277"></span>B277</td>
 <td class="instruction">LD HL,$DD06</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point *<a href="FE32.html">SidewaysPositions_Pointer</a> at <a href="DCD2.html">DD06</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b27a"></span>B27A</td>
 <td class="instruction">LD ($FE32),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b27d"></span>B27D</td>
 <td class="instruction">LD HL,$DDB6</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point *<a href="FE36.html">Distances_Pointer</a> at <a href="DD82.html">DDB6</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b280"></span>B280</td>
 <td class="instruction">LD ($FE36),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b283"></span>B283</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Fetch the angle and the number of points.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b284"></span>B284</td>
 <td class="instruction">LD A,$1A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b286"></span>B286</td>
-<td class="instruction">CALL <a href="88EA.html">$88EA</a></td>
-<td class="comment-1" rowspan="1">Call <a href="88EA.html">88EA</a>.</td>
+<td class="instruction">CALL <a href="88EA.html">Rotate_Points</a></td>
+<td class="comment-1" rowspan="1">Turn the points. The logo's heights take the place of its sideways positions, so that it spins forwards instead of around.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b289"></span>B289</td>
 <td class="instruction">LD HL,($FE32)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Use the results as the heights.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b28c"></span>B28C</td>
 <td class="instruction">LD ($FE34),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b28f"></span>B28F</td>
 <td class="instruction">LD HL,$C9F2</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Use the logo's real sideways positions.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b292"></span>B292</td>
 <td class="instruction">LD ($FE32),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b295"></span>B295</td>
 <td class="instruction">LD HL,$DEC4</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point *<a href="FE38.html">ScreenColumns_Pointer</a> at <a href="DE90.html">DEC4</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b298"></span>B298</td>
 <td class="instruction">LD ($FE38),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b29b"></span>B29B</td>
 <td class="instruction">LD HL,$DEFC</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point *<a href="FE3A.html">ScreenRows_Pointer</a> at <a href="DEC8.html">DEFC</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b29e"></span>B29E</td>
 <td class="instruction">LD ($FE3A),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2a1"></span>B2A1</td>
 <td class="instruction">LD A,$16</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=16.</td>
+<td class="comment-1" rowspan="2">Work out where the points appear on the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2a3"></span>B2A3</td>
-<td class="instruction">CALL <a href="8660.html">$8660</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8660.html">8660</a>.</td>
+<td class="instruction">CALL <a href="8660.html">Project_Points</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b2a6"></span>
+<div class="comments">
+<div class="paragraph">
+The player can skip all of this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2a6"></span>B2A6</td>
 <td class="instruction">LD A,$FD</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
 </tr>
 <tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FD</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2a8"></span>B2A8</td>
 <td class="instruction">IN A,($FE)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2aa"></span>B2AA</td>
-<td class="instruction">AND $02</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">AND %00000010</td>
+<td class="comment-1" rowspan="1">Keep only bit 1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2ac"></span>B2AC</td>
-<td class="instruction">JP Z,<a href="AD3E.html#b0bc">$B0BC</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="ADD4.html#b0bc">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ADD4.html#b0bc">Start_Game</a> to start a game if S is being pressed.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b2af"></span>
+<div class="comments">
+<div class="paragraph">
+Draw this frame, and show it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2af"></span>B2AF</td>
 <td class="instruction">LD HL,$C91A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Draw the logo.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2b2"></span>B2B2</td>
 <td class="instruction">LD ($FE02),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2b5"></span>B2B5</td>
-<td class="instruction">CALL <a href="805C.html">$805C</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="805C.html">Draw_Lines</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2b8"></span>B2B8</td>
-<td class="instruction">CALL <a href="8C3C.html">$8C3C</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="8C3C.html">Display_View</a></td>
+<td class="comment-1" rowspan="1">Show the picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2bb"></span>B2BB</td>
 <td class="instruction">LD A,($FE68)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Count this frame, and jump back to <a href="B1F4.html#b24d">Display_TitleScreen_Logo</a> until they're all done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2be"></span>B2BE</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2bf"></span>B2BF</td>
 <td class="instruction">LD ($FE68),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2c2"></span>B2C2</td>
-<td class="instruction">JP NZ,<a href="B1F4.html#b24d">$B24D</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP NZ,<a href="B1F4.html#b24d">Display_TitleScreen_Logo</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b2c5"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="logo-finished" src="../images/scr/logo-finished.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The logo has stopped moving, so print the text.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2c5"></span>B2C5</td>
 <td class="instruction">LD B,$1A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="CE12.html">Messaging_QuicksilvaPresents</a>, and set the number of characters.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2c7"></span>B2C7</td>
 <td class="instruction">LD HL,$CE12</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Display_TitleScreen_Presents_Loop</td>
 <td class="address-2"><span id="b2ca"></span>B2CA</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="8">Print "QUICKSILVA PRESENTS".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2cb"></span>B2CB</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2cc"></span>B2CC</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2cd"></span>B2CD</td>
 <td class="instruction">RST $10</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2ce"></span>B2CE</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2cf"></span>B2CF</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2d0"></span>B2D0</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2d1"></span>B2D1</td>
-<td class="instruction">DJNZ <a href="B1F4.html#b2ca">$B2CA</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="B1F4.html#b2ca">Display_TitleScreen_Presents_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b2d3"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="presents" src="../images/scr/presents.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2d3"></span>B2D3</td>
 <td class="instruction">LD A,$14</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set how many times to go through the colours.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="b2d5"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="B2F5.html">B2F5</a>.
+This entry point is used by the routine at <a href="B2F5.html">Display_GameTitle</a>.
+</div>
+<div class="paragraph">
+Go through the colours in one direction, from GREEN to WHITE.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Cycle_Colours</td>
 <td class="address-2"><span id="b2d5"></span>B2D5</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Move on to the next colour, and jump to <a href="B2F5.html">Display_GameTitle</a> if that was the last one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2d8"></span>B2D8</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2d9"></span>B2D9</td>
 <td class="instruction">BIT 3,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2db"></span>B2DB</td>
-<td class="instruction">JP NZ,<a href="B2F5.html">$B2F5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP NZ,<a href="B2F5.html">Display_GameTitle</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2de"></span>B2DE</td>
 <td class="instruction">LD DE,$5801</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Set the whole screen to this colour.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2e1"></span>B2E1</td>
 <td class="instruction">LD BC,$02FF</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2e4"></span>B2E4</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2e6"></span>B2E6</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2e7"></span>B2E7</td>
 <td class="instruction">LD A,$FD</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
 </tr>
 <tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FD</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2e9"></span>B2E9</td>
 <td class="instruction">IN A,($FE)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2eb"></span>B2EB</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Keep the keys in <span class="register">C</span>, and restore the counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2ec"></span>B2EC</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2ed"></span>B2ED</td>
 <td class="instruction">BIT 1,C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="ADD4.html#b0bc">Start_Game</a> to start a game if S is being pressed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2ef"></span>B2EF</td>
-<td class="instruction">JP Z,<a href="AD3E.html#b0bc">$B0BC</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP Z,<a href="ADD4.html#b0bc">Start_Game</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2f2"></span>B2F2</td>
-<td class="instruction">JP <a href="B1F4.html#b2d5">$B2D5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B1F4.html#b2d5">B2D5</a>.</td>
+<td class="instruction">JP <a href="B1F4.html#b2d5">Cycle_Colours</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B1F4.html#b2d5">Cycle_Colours</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="AD3E.html">AD3E</a>
+Prev: <a href="ADD4.html">ADD4</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b1f4">Map</a></td>
 <td class="next">
@@ -659,8 +872,8 @@ Next: <a href="B2F5.html">B2F5</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/45556.html">Switch to decimal</a>.</div>

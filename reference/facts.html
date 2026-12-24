@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Trivia" />
+<meta property="og:description" content="Battlezone: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/reference/facts.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/reference/facts.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Trivia",
+"name": "Battlezone: Trivia",
+"description": "Battlezone: Trivia. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/reference/facts.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Trivia"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/reference/facts.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Facts">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Trivia</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#designNotes">The Design Notes</a></li>
+<li><a href="#howItWorks">How It Works</a></li>
+<li><a href="#lookingBack">Looking Back</a></li>
+<li><a href="#spectrums">Five Spectrums</a></li>
+<li><a href="#centre">The Centre Of The World</a></li>
+<li><a href="#nextEnemy">Picking The Next Enemy</a></li>
+<li><a href="#hiding">Nowhere To Hide</a></li>
+<li><a href="#zigzag">Zigzagging Missiles</a></li>
+<li><a href="#lowBlock">One Obstacle Makes Three</a></li>
+<li><a href="#gunboatAttack">Gunboat Attack</a></li>
+</ul>
+<div><span id="designNotes"></span></div>
+<div class="box box-1">
+<div class="box-title">The Design Notes</div>
+<div class="paragraph">
+The game's author kept the original design notes, which were written between
+1982 and 1984, and has kindly given permission for them to be used here. The
+author was 17 or 18 at the time, and Battlezone was the first big program they'd
+ever written.
+</div>
+<div class="paragraph">
+Most of the code was written out by hand in a red exercise book, tested on
+paper, and only then typed into an assembler. Some of the simpler parts were
+typed straight in, so they were never written down.
+</div>
+<div class="paragraph">
+The models were drawn on squared paper, from the front, the side and above, with
+a number next to each point. Some of these drawings are on the
+<a href="../graphics/graphics.html">Graphics</a> page. The names which were used for the routines, the
+variables and the models are all listed on the
+<a href="names.html">Original Names</a> page.
+</div>
+<div class="paragraph">
+The author hadn't expected anybody to read the notes again, "let alone put them
+on public display!" The scanned pages are
+<a rel="noopener nofollow" href="https://github.com/pobtastic/zx-battlezone">available on GitHub</a>.
+</div>
+</div>
+<div><span id="howItWorks"></span></div>
+<div class="box box-2">
+<div class="box-title">How It Works</div>
+<div class="paragraph">
+The author has also written down how the game works, from memory, 40 years
+later. The game is entirely machine code, and the interrupts are turned off so
+that the stack pointer can be used to step through tables quickly.
+</div>
+<div class="paragraph">
+Every model is a list of points. These are turned to face the right way (see
+<a href="../asm/88EA.html">Rotate_Points</a>), moved to their place in the world, and then divided by their distance
+to find where they appear on the screen (see <a href="../asm/8660.html">Project_Points</a>). Only the
+lines which can be seen from that side are drawn, which hides the back of the
+model and saves time as well.
+</div>
+<div class="paragraph">
+The author wasn't sure about the order in which everything happens. This is what
+the finished game does for each picture:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>Checks whether it's time for a missile or a saucer (see <a href="../asm/977E.html">Play_Game</a>).</li>
+<li>Fires any new shells, for the player and for the enemy.</li>
+<li>Moves and draws the enemy tank, the saucer and the missile.</li>
+<li>Moves and draws the shells (see <a href="../asm/A122.html">Play_Game_Shells</a>).</li>
+<li>Draws the nearest obstacle. Only one is ever drawn.</li>
+<li>Draws the landscape, around everything which is in front of it (see <a href="../asm/8E38.html">Draw_Landscape</a> and <a href="../asm/8F53.html">Draw_Landscape_BehindObjects</a>).</li>
+<li>Draws any explosions (see <a href="../asm/AA5D.html">Draw_Explosions</a>).</li>
+<li>Copies the finished picture to the screen, and clears the buffer (see <a href="../asm/8C3C.html">Display_View</a>).</li>
+<li>Draws the gunsight, ready for the next picture.</li>
+<li>Reads the joystick and the keyboard (see <a href="../asm/AD3E.html">Read_Joystick</a> and <a href="../asm/9132.html">Read_Keyboard</a>).</li>
+<li>Moves and turns the whole world around the player (see <a href="../asm/91E6.html">Turn_Object</a>).</li>
+</ul>
+</div>
+</div>
+<div><span id="lookingBack"></span></div>
+<div class="box box-1">
+<div class="box-title">Looking Back</div>
+<div class="paragraph">
+The author has a few regrets about how the picture gets to the screen (see
+<a href="../asm/8C3C.html">Display_View</a>). They used <code>LDIR</code> to copy the buffer, and didn't know at the
+time that there are faster ways to do it, or that clearing the buffer "could be
+done far quicker" too.
+</div>
+<div class="paragraph">
+They call this "really annoying", as they think that it takes up most of the
+time. That outweighs all of the work which went into speeding up the rest of the
+game, "at great cost to intelligibility and development time".
+</div>
+<div class="paragraph">
+The multiplying and dividing were "massive overkill" as well, as they're far
+more precise than the game needs.
+</div>
+</div>
+<div><span id="spectrums"></span></div>
+<div class="box box-2">
+<div class="box-title">Five Spectrums</div>
+<div class="paragraph">
+One page of the design notes has a table which the author describes as "a
+history of my Spectrum ownership". They got through five of them between 1982
+and 1984, and two of those broke down on the day they arrived.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">No.</th>
+<th colspan="1" rowspan="1">Ordered</th>
+<th colspan="1" rowspan="1">Received</th>
+<th colspan="1" rowspan="1">Broke Down</th>
+<th colspan="1" rowspan="1">Sent Back</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">25 April 1982</td>
+<td class="centre" colspan="1" rowspan="1">2 July 1982</td>
+<td class="centre" colspan="1" rowspan="1">2 July 1982</td>
+<td class="centre" colspan="1" rowspan="1">8 July 1982</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">25 April 1982</td>
+<td class="centre" colspan="1" rowspan="1">15 September 1982</td>
+<td class="centre" colspan="1" rowspan="1">10 July 1983</td>
+<td class="centre" colspan="1" rowspan="1">6 December 1983</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">20 July 1983</td>
+<td class="centre" colspan="1" rowspan="1">15 August 1983</td>
+<td class="centre" colspan="1" rowspan="1">-</td>
+<td class="centre" colspan="1" rowspan="1">About 10 March 1984</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">-</td>
+<td class="centre" colspan="1" rowspan="1">12 February 1984</td>
+<td class="centre" colspan="1" rowspan="1">12 February 1984</td>
+<td class="centre" colspan="1" rowspan="1">25 February 1984</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">-</td>
+<td class="centre" colspan="1" rowspan="1">25 February 1984</td>
+<td class="centre" colspan="1" rowspan="1">8 September 1984</td>
+<td class="centre" colspan="1" rowspan="1">-</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="centre"></span></div>
+<div class="box box-1">
+<div class="box-title">The Centre Of The World</div>
+<div class="paragraph">
+The player never goes anywhere. They're always at the centre of the world,
+looking straight ahead, and it's everything else which moves and turns around
+them (see <a href="../asm/91E6.html">Turn_Object</a>).
+</div>
+<div class="paragraph">
+Positions are only ever adjusted from where they were before, so small errors
+build up. The author points out that this "can lead to surprises" in a long
+game.
+</div>
+</div>
+<div><span id="nextEnemy"></span></div>
+<div class="box box-2">
+<div class="box-title">Picking The Next Enemy</div>
+<div class="paragraph">
+The next enemy depends on the score, and sometimes on what the last enemy was
+(see <a href="../asm/956A.html#9644">Create_Enemy</a>).
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Score</th>
+<th colspan="1" rowspan="1">Tank</th>
+<th colspan="1" rowspan="1">Super Tank</th>
+<th colspan="1" rowspan="1">Missile</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Less than 5000</td>
+<td class="centre" colspan="1" rowspan="1">Always</td>
+<td class="centre" colspan="1" rowspan="1">Never</td>
+<td class="centre" colspan="1" rowspan="1">Never</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5000 to 24000, after a missile</td>
+<td class="centre" colspan="1" rowspan="1">1 in 4</td>
+<td class="centre" colspan="1" rowspan="1">Never</td>
+<td class="centre" colspan="1" rowspan="1">3 in 4</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5000 to 24000, after anything else</td>
+<td class="centre" colspan="1" rowspan="1">3 in 4</td>
+<td class="centre" colspan="1" rowspan="1">Never</td>
+<td class="centre" colspan="1" rowspan="1">1 in 4</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">25000 or more</td>
+<td class="centre" colspan="1" rowspan="1">2 in 8</td>
+<td class="centre" colspan="1" rowspan="1">3 in 8</td>
+<td class="centre" colspan="1" rowspan="1">3 in 8</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The design notes have a page about this called "Existences". Its numbers are the
+same until the last row, which was going to be 1 in 8 for a tank, 4 in 8 for a
+super tank, and 3 in 8 for a missile.
+</div>
+<div class="paragraph">
+The saucer was also going to wait until the enemy had been around for 256
+frames. In the finished game it can turn up as soon as there's no enemy in view.
+</div>
+</div>
+<div><span id="hiding"></span></div>
+<div class="box box-1">
+<div class="box-title">Nowhere To Hide</div>
+<div class="paragraph">
+It isn't possible to avoid an enemy for ever. Whenever a tank has to pick its
+next move, the longer it's been around the more likely it is to attack. After
+0100 frames an ordinary tank always does.
+</div>
+<div class="paragraph">
+If no enemy can be seen after 0200 frames, then a missile is sent
+instead.
+</div>
+<div class="paragraph">
+The design notes have a page about how the tanks move, called "Strategems".
+There, the chance of an attack only goes up half as quickly, and any other move
+is half as long as it is in the finished game.
+</div>
+</div>
+<div><span id="zigzag"></span></div>
+<div class="box box-2">
+<div class="box-title">Zigzagging Missiles</div>
+<div class="paragraph">
+The first missile always flies straight. The second can zigzag once, the third
+can zigzag twice, and so on, as <a href="../asm/956A.html#972e">Create_Missile</a> sets the number of zigzags from the
+number of missiles so far.
+</div>
+<div class="paragraph">
+The design notes have the same rule, and even the same 3 in 4 chance of starting
+a zigzag, but most of the distances were changed later:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Missile</th>
+<th colspan="1" rowspan="1">Design Notes</th>
+<th colspan="1" rowspan="1">Finished Game</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Starting distance</td>
+<td class="centre" colspan="1" rowspan="1">25600</td>
+<td class="centre" colspan="1" rowspan="1">25600</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Starting height</td>
+<td class="centre" colspan="1" rowspan="1">2400</td>
+<td class="centre" colspan="1" rowspan="1">3600</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Starting position</td>
+<td class="centre" colspan="1" rowspan="1">Straight ahead</td>
+<td class="centre" colspan="1" rowspan="1">Up to 3840 to one side</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Falls each frame</td>
+<td class="centre" colspan="1" rowspan="1">160</td>
+<td class="centre" colspan="1" rowspan="1">200</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Flies each frame</td>
+<td class="centre" colspan="1" rowspan="1">512</td>
+<td class="centre" colspan="1" rowspan="1">480</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Climbs each frame, over an obstacle</td>
+<td class="centre" colspan="1" rowspan="1">512</td>
+<td class="centre" colspan="1" rowspan="1">160</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="lowBlock"></span></div>
+<div class="box box-1">
+<div class="box-title">One Obstacle Makes Three</div>
+<div class="paragraph">
+There are four obstacles: two cubes, a pyramid and a low block. They all share
+the points of the low block. The cubes and the pyramid are made by moving some
+of the points once they're on the screen (see <a href="../asm/A122.html#a4e1">Play_Game_Obstacles_Visible</a>).
+</div>
+<div class="paragraph">
+The low block is the only one of them which the player can fire over.
+</div>
+</div>
+<div><span id="gunboatAttack"></span></div>
+<div class="box box-2">
+<div class="box-title">Gunboat Attack</div>
+<div class="paragraph">
+There are some points at <a href="../asm/C876.html">C876</a> which nothing uses. According to the design
+notes these are for the words "GUNBOAT ATTACK". Some of them were replaced by
+the points for the title "BATTLEZONE".
+</div>
+</div>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/reference/facts.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

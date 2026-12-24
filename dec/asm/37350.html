@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 37350</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 37350. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 37350" />
+<meta property="og:description" content="Battlezone: Routine at 37350. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/37350.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/37350.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 37350",
+"name": "Battlezone: Routine at 37350",
+"description": "Battlezone: Routine at 37350. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/37350.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37350"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/37350.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37333.html">37333</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37350">Map</a></td>
+<td class="next">
+Next: <a href="37751.html">37751</a>
+</td>
+</tr>
+</table>
+<div class="description">37350: Turn Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="41250.html">Play_Game_Shells</a>.
+</div>
+<div class="paragraph">
+When the player turns, everything else has to move around them instead. This jumps to one of the four turning routines, which was chosen by <a href="41250.html#42792">Play_Game_ChooseTurn</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Direction the object is facing</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Sideways position of the object</td>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">Distance to the object</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">New direction</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">New sideways position</td>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">New distance</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object</td>
+<td class="address-2"><span id="37350"></span>37350</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37351"></span>37351</td>
+<td class="instruction">LD HL,(65116)</td>
+<td class="comment-1" rowspan="2">Jump to the address held at *<a href="65116.html">Turn_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37354"></span>37354</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37355"></span>
+<div class="comments">
+<div class="paragraph">
+The player is turning left. For a small turn, each position only needs a small fraction of the other one added to it or taken away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left</td>
+<td class="address-1"><span id="37355"></span>37355</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="4">Turn the object by one step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37356"></span>37356</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37357"></span>37357</td>
+<td class="instruction">RES 1,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37359"></span>37359</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37360"></span>37360</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37361"></span>37361</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37362"></span>37362</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the distance positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37363"></span>37363</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37364"></span>37364</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37365"></span>37365</td>
+<td class="instruction">JP P,<a href="37350.html#37370">Turn_Object_Left_MultiplyDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37368"></span>37368</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37369"></span>37369</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left_MultiplyDistance</td>
+<td class="address-2"><span id="37370"></span>37370</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="12">Multiply it to find how far the object moves sideways.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37372"></span>37372</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37374"></span>37374</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37376"></span>37376</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37377"></span>37377</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37379"></span>37379</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37381"></span>37381</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37383"></span>37383</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37384"></span>37384</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37385"></span>37385</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37387"></span>37387</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37388"></span>37388</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37389"></span>37389</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37397">Turn_Object_Left_MoveLeft</a> if the distance is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37391"></span>37391</td>
+<td class="instruction">JR NZ,<a href="37350.html#37397">Turn_Object_Left_MoveLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37393"></span>37393</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37394"></span>37394</td>
+<td class="instruction">JP <a href="37350.html#37401">Turn_Object_Left_FindDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37401">Turn_Object_Left_FindDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37397"></span>
+<div class="comments">
+<div class="paragraph">
+The object is behind the player, so it moves the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left_MoveLeft</td>
+<td class="address-2"><span id="37397"></span>37397</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37398"></span>37398</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37399"></span>37399</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37401"></span>
+<div class="comments">
+<div class="paragraph">
+Now find how much the distance changes, using the original sideways position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left_FindDistance</td>
+<td class="address-2"><span id="37401"></span>37401</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37402"></span>37402</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37403"></span>37403</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37404"></span>37404</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the sideways position positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37405"></span>37405</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37406"></span>37406</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37407"></span>37407</td>
+<td class="instruction">JP P,<a href="37350.html#37412">Turn_Object_Left_MultiplySideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37410"></span>37410</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37411"></span>37411</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left_MultiplySideways</td>
+<td class="address-2"><span id="37412"></span>37412</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="12">Multiply it to find how much the distance changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37414"></span>37414</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37416"></span>37416</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37418"></span>37418</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37419"></span>37419</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37421"></span>37421</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37423"></span>37423</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37425"></span>37425</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37426"></span>37426</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37427"></span>37427</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37429"></span>37429</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37430"></span>37430</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37431"></span>37431</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37439">Turn_Object_Left_MoveCloser</a> if the sideways position is positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37433"></span>37433</td>
+<td class="instruction">JR Z,<a href="37350.html#37439">Turn_Object_Left_MoveCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37435"></span>37435</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object further away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37436"></span>37436</td>
+<td class="instruction">JP <a href="37350.html#37443">Turn_Object_Left_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37443">Turn_Object_Left_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37439"></span>
+<div class="comments">
+<div class="paragraph">
+The object is to the right of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left_MoveCloser</td>
+<td class="address-2"><span id="37439"></span>37439</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37440"></span>37440</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37441"></span>37441</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37443"></span>
+<div class="comments">
+<div class="paragraph">
+Return the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Left_Finish</td>
+<td class="address-2"><span id="37443"></span>37443</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="4">Move the distance into <span class="register">BC</span>, and restore the new sideways position and direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37444"></span>37444</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37445"></span>37445</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37446"></span>37446</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37447"></span>37447</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37448"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37448"></span>37448</td>
+<td class="instruction">DEFS 2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37450"></span>
+<div class="comments">
+<div class="paragraph">
+The player is turning right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right</td>
+<td class="address-1"><span id="37450"></span>37450</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="5">Turn the object by one step the other way, and jump to <a href="37350.html#37460">Turn_Object_Right_StoreDirection</a> if this is still valid.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37451"></span>37451</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37452"></span>37452</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37453"></span>37453</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37454"></span>37454</td>
+<td class="instruction">JP P,<a href="37350.html#37460">Turn_Object_Right_StoreDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37457"></span>37457</td>
+<td class="instruction">LD HL,511</td>
+<td class="comment-1" rowspan="1">Wrap around to the highest direction.</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_StoreDirection</td>
+<td class="address-2"><span id="37460"></span>37460</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37461"></span>37461</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37462"></span>37462</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37463"></span>37463</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the distance positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37464"></span>37464</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37465"></span>37465</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37466"></span>37466</td>
+<td class="instruction">JP P,<a href="37350.html#37471">Turn_Object_Right_MultiplyDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37469"></span>37469</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37470"></span>37470</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_MultiplyDistance</td>
+<td class="address-2"><span id="37471"></span>37471</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="12">Multiply it to find how far the object moves sideways.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37473"></span>37473</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37475"></span>37475</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37477"></span>37477</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37478"></span>37478</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37480"></span>37480</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37482"></span>37482</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37484"></span>37484</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37485"></span>37485</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37486"></span>37486</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37488"></span>37488</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37489"></span>37489</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37490"></span>37490</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37498">Turn_Object_Right_MoveLeft</a> if the distance is positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37492"></span>37492</td>
+<td class="instruction">JR Z,<a href="37350.html#37498">Turn_Object_Right_MoveLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37494"></span>37494</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37495"></span>37495</td>
+<td class="instruction">JP <a href="37350.html#37502">Turn_Object_Right_FindDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37502">Turn_Object_Right_FindDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37498"></span>
+<div class="comments">
+<div class="paragraph">
+The object is in front of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_MoveLeft</td>
+<td class="address-2"><span id="37498"></span>37498</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37499"></span>37499</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37500"></span>37500</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37502"></span>
+<div class="comments">
+<div class="paragraph">
+Now find how much the distance changes, using the original sideways position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_FindDistance</td>
+<td class="address-2"><span id="37502"></span>37502</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37503"></span>37503</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37504"></span>37504</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37505"></span>37505</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the sideways position positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37506"></span>37506</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37507"></span>37507</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37508"></span>37508</td>
+<td class="instruction">JP P,<a href="37350.html#37513">Turn_Object_Right_MultiplySideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37511"></span>37511</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37512"></span>37512</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_MultiplySideways</td>
+<td class="address-2"><span id="37513"></span>37513</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="12">Multiply it to find how much the distance changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37515"></span>37515</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37517"></span>37517</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37519"></span>37519</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37520"></span>37520</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37522"></span>37522</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37524"></span>37524</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37526"></span>37526</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37527"></span>37527</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37528"></span>37528</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37530"></span>37530</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37531"></span>37531</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37532"></span>37532</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37540">Turn_Object_Right_MoveCloser</a> if the sideways position is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37534"></span>37534</td>
+<td class="instruction">JR NZ,<a href="37350.html#37540">Turn_Object_Right_MoveCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37536"></span>37536</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object further away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37537"></span>37537</td>
+<td class="instruction">JP <a href="37350.html#37544">Turn_Object_Right_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37544">Turn_Object_Right_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37540"></span>
+<div class="comments">
+<div class="paragraph">
+The object is to the left of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_MoveCloser</td>
+<td class="address-2"><span id="37540"></span>37540</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37541"></span>37541</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37542"></span>37542</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37544"></span>
+<div class="comments">
+<div class="paragraph">
+Return the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_Right_Finish</td>
+<td class="address-2"><span id="37544"></span>37544</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="4">Move the distance into <span class="register">BC</span>, and restore the new sideways position and direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37545"></span>37545</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37546"></span>37546</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37547"></span>37547</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37548"></span>37548</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37549"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37549"></span>37549</td>
+<td class="instruction">DEFS 1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37550"></span>
+<div class="comments">
+<div class="paragraph">
+The player is turning left quickly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft</td>
+<td class="address-1"><span id="37550"></span>37550</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="5">Turn the object by two steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37551"></span>37551</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37552"></span>37552</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37553"></span>37553</td>
+<td class="instruction">RES 1,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37555"></span>37555</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37556"></span>37556</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37557"></span>37557</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37558"></span>37558</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the distance positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37559"></span>37559</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37560"></span>37560</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37561"></span>37561</td>
+<td class="instruction">JP P,<a href="37350.html#37566">Turn_Object_FastLeft_MultiplyDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37564"></span>37564</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37565"></span>37565</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft_MultiplyDistance</td>
+<td class="address-2"><span id="37566"></span>37566</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="13">Multiply it to find how far the object moves sideways, which is twice as far as in <a href="37350.html#37355">Turn_Object_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37568"></span>37568</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37570"></span>37570</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37572"></span>37572</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37573"></span>37573</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37575"></span>37575</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37577"></span>37577</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37579"></span>37579</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37580"></span>37580</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37581"></span>37581</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37583"></span>37583</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37584"></span>37584</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37585"></span>37585</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37586"></span>37586</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37594">Turn_Object_FastLeft_MoveLeft</a> if the distance is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37588"></span>37588</td>
+<td class="instruction">JR NZ,<a href="37350.html#37594">Turn_Object_FastLeft_MoveLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37590"></span>37590</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37591"></span>37591</td>
+<td class="instruction">JP <a href="37350.html#37598">Turn_Object_FastLeft_FindDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37598">Turn_Object_FastLeft_FindDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37594"></span>
+<div class="comments">
+<div class="paragraph">
+The object is behind the player, so it moves the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft_MoveLeft</td>
+<td class="address-2"><span id="37594"></span>37594</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37595"></span>37595</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37596"></span>37596</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37598"></span>
+<div class="comments">
+<div class="paragraph">
+Now find how much the distance changes, using the original sideways position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft_FindDistance</td>
+<td class="address-2"><span id="37598"></span>37598</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37599"></span>37599</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37600"></span>37600</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37601"></span>37601</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the sideways position positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37602"></span>37602</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37603"></span>37603</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37604"></span>37604</td>
+<td class="instruction">JP P,<a href="37350.html#37609">Turn_Object_FastLeft_MultiplySideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37607"></span>37607</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37608"></span>37608</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft_MultiplySideways</td>
+<td class="address-2"><span id="37609"></span>37609</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="13">Multiply it to find how much the distance changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37611"></span>37611</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37613"></span>37613</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37615"></span>37615</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37616"></span>37616</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37618"></span>37618</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37620"></span>37620</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37622"></span>37622</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37623"></span>37623</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37624"></span>37624</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37626"></span>37626</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37627"></span>37627</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37628"></span>37628</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37629"></span>37629</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37637">Turn_Object_FastLeft_MoveCloser</a> if the sideways position is positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37631"></span>37631</td>
+<td class="instruction">JR Z,<a href="37350.html#37637">Turn_Object_FastLeft_MoveCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37633"></span>37633</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object further away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37634"></span>37634</td>
+<td class="instruction">JP <a href="37350.html#37641">Turn_Object_FastLeft_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37641">Turn_Object_FastLeft_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37637"></span>
+<div class="comments">
+<div class="paragraph">
+The object is to the right of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft_MoveCloser</td>
+<td class="address-2"><span id="37637"></span>37637</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37638"></span>37638</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37639"></span>37639</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37641"></span>
+<div class="comments">
+<div class="paragraph">
+Return the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastLeft_Finish</td>
+<td class="address-2"><span id="37641"></span>37641</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="4">Move the distance into <span class="register">BC</span>, and restore the new sideways position and direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37642"></span>37642</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37643"></span>37643</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37644"></span>37644</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37645"></span>37645</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37646"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37646"></span>37646</td>
+<td class="instruction">DEFS 4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37650"></span>
+<div class="comments">
+<div class="paragraph">
+The player is turning right quickly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight</td>
+<td class="address-1"><span id="37650"></span>37650</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="6">Turn the object by two steps the other way, and jump to <a href="37350.html#37660">Turn_Object_FastRight_StoreDirection</a> if this is still valid.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37651"></span>37651</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37652"></span>37652</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37653"></span>37653</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37654"></span>37654</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37655"></span>37655</td>
+<td class="instruction">JP P,<a href="37350.html#37660">Turn_Object_FastRight_StoreDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37658"></span>37658</td>
+<td class="instruction">LD H,1</td>
+<td class="comment-1" rowspan="1">Wrap around to the highest directions.</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_StoreDirection</td>
+<td class="address-2"><span id="37660"></span>37660</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37661"></span>37661</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37662"></span>37662</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37663"></span>37663</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the distance positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37664"></span>37664</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37665"></span>37665</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37666"></span>37666</td>
+<td class="instruction">JP P,<a href="37350.html#37671">Turn_Object_FastRight_MultiplyDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37669"></span>37669</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37670"></span>37670</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_MultiplyDistance</td>
+<td class="address-2"><span id="37671"></span>37671</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="13">Multiply it to find how far the object moves sideways, which is twice as far as in <a href="37350.html#37450">Turn_Object_Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37673"></span>37673</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37675"></span>37675</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37677"></span>37677</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37678"></span>37678</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37680"></span>37680</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37682"></span>37682</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37684"></span>37684</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37685"></span>37685</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37686"></span>37686</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37688"></span>37688</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37689"></span>37689</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37690"></span>37690</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37691"></span>37691</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37699">Turn_Object_FastRight_MoveLeft</a> if the distance is positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37693"></span>37693</td>
+<td class="instruction">JR Z,<a href="37350.html#37699">Turn_Object_FastRight_MoveLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37695"></span>37695</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37696"></span>37696</td>
+<td class="instruction">JP <a href="37350.html#37703">Turn_Object_FastRight_FindDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37703">Turn_Object_FastRight_FindDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37699"></span>
+<div class="comments">
+<div class="paragraph">
+The object is in front of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_MoveLeft</td>
+<td class="address-2"><span id="37699"></span>37699</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37700"></span>37700</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37701"></span>37701</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37703"></span>
+<div class="comments">
+<div class="paragraph">
+Now find how much the distance changes, using the original sideways position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_FindDistance</td>
+<td class="address-2"><span id="37703"></span>37703</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37704"></span>37704</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37705"></span>37705</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37706"></span>37706</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="6">Make the high byte of the sideways position positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37707"></span>37707</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37708"></span>37708</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37709"></span>37709</td>
+<td class="instruction">JP P,<a href="37350.html#37714">Turn_Object_FastRight_MultiplySideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37712"></span>37712</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37713"></span>37713</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_MultiplySideways</td>
+<td class="address-2"><span id="37714"></span>37714</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="13">Multiply it to find how much the distance changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37716"></span>37716</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37718"></span>37718</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37720"></span>37720</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37721"></span>37721</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37723"></span>37723</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37725"></span>37725</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37727"></span>37727</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37728"></span>37728</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37729"></span>37729</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37731"></span>37731</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37732"></span>37732</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37733"></span>37733</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37734"></span>37734</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37350.html#37742">Turn_Object_FastRight_MoveCloser</a> if the sideways position is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37736"></span>37736</td>
+<td class="instruction">JR NZ,<a href="37350.html#37742">Turn_Object_FastRight_MoveCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37738"></span>37738</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move the object further away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37739"></span>37739</td>
+<td class="instruction">JP <a href="37350.html#37746">Turn_Object_FastRight_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37350.html#37746">Turn_Object_FastRight_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37742"></span>
+<div class="comments">
+<div class="paragraph">
+The object is to the left of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_MoveCloser</td>
+<td class="address-2"><span id="37742"></span>37742</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Move the object closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37743"></span>37743</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37744"></span>37744</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37746"></span>
+<div class="comments">
+<div class="paragraph">
+Return the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Object_FastRight_Finish</td>
+<td class="address-2"><span id="37746"></span>37746</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="4">Move the distance into <span class="register">BC</span>, and restore the new sideways position and direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37747"></span>37747</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37748"></span>37748</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37749"></span>37749</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37750"></span>37750</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37333.html">37333</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37350">Map</a></td>
+<td class="next">
+Next: <a href="37751.html">37751</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/91E6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

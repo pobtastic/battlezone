@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE38.html">FE38</a>
+Prev: <a href="FE3E.html">FE3E</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe40">Map</a></td>
 <td class="next">
@@ -93,24 +93,34 @@ Next: <a href="FE42.html">FE42</a>
 </td>
 </tr>
 </table>
-<div class="description">FE40: Game status buffer entry at FE40</div>
+<div class="description">FE40: Points To Project</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The number of points for <a href="8660.html">Project_Points</a>, not counting the first four.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Points_ToProject</td>
 <td class="address-1"><span id="fe40"></span>FE40</td>
-<td class="instruction">DEFB $00,$00</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe41"></span>FE41</td>
+<td class="instruction">DEFB $00</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE38.html">FE38</a>
+Prev: <a href="FE3E.html">FE3E</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#fe40">Map</a></td>
 <td class="next">
@@ -119,8 +129,8 @@ Next: <a href="FE42.html">FE42</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/65088.html">Switch to decimal</a>.</div>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Text at 49865</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Text at 49865. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Text at 49865" />
+<meta property="og:description" content="Battlezone: Text at 49865. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/49865.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/49865.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Text at 49865",
+"name": "Battlezone: Text at 49865",
+"description": "Battlezone: Text at 49865. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/49865.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at 49865"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/49865.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49846.html">49846</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49865">Map</a></td>
+<td class="next">
+Next: <a href="50159.html">50159</a>
+</td>
+</tr>
+</table>
+<div class="description">49865: Messaging: Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The first page of instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Controls</td>
+<td class="address-1"><span id="49865"></span>49865</td>
+<td class="instruction">DEFB 22,0,0</td>
+<td class="comment-1" rowspan="1">PRINT AT (0, 0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49868"></span>49868</td>
+<td class="instruction">DEFM "CONTROLS:"</td>
+<td class="comment-1" rowspan="1">"CONTROLS:".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49877"></span>49877</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Newlines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49880"></span>49880</td>
+<td class="instruction">DEFM "YOUR TANK HAS TWO CATERPILLAR"</td>
+<td class="comment-1" rowspan="1">"YOUR TANK HAS TWO CATERPILLAR".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49909"></span>49909</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49910"></span>49910</td>
+<td class="instruction">DEFM "TRACKS. THESE CAN BE CONTROLLED"</td>
+<td class="comment-1" rowspan="1">"TRACKS. THESE CAN BE CONTROLLED".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49941"></span>49941</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49942"></span>49942</td>
+<td class="instruction">DEFM "INDIVIDUALLY."</td>
+<td class="comment-1" rowspan="1">"INDIVIDUALLY.".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49955"></span>49955</td>
+<td class="instruction">DEFB 13,13</td>
+<td class="comment-1" rowspan="1">Newlines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49957"></span>49957</td>
+<td class="instruction">DEFM "LEFT TRACK:"</td>
+<td class="comment-1" rowspan="1">"LEFT TRACK:".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49968"></span>49968</td>
+<td class="instruction">DEFB 13,13</td>
+<td class="comment-1" rowspan="1">Newlines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49970"></span>49970</td>
+<td class="instruction">DEFM "1-5 &amp; Q-T"</td>
+<td class="comment-1" rowspan="1">"1-5 & Q-T".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49979"></span>49979</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Move to the next half of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49980"></span>49980</td>
+<td class="instruction">DEFM "  = FORWARD"</td>
+<td class="comment-1" rowspan="1">"&#160;&#160;= FORWARD".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49991"></span>49991</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49992"></span>49992</td>
+<td class="instruction">DEFM "A-G &amp; "</td>
+<td class="comment-1" rowspan="1">"A-G & ".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49998"></span>49998</td>
+<td class="instruction">DEFB 20,1</td>
+<td class="comment-1" rowspan="1">INVERSE: ON.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50000"></span>50000</td>
+<td class="instruction">DEFM "CAPS"</td>
+<td class="comment-1" rowspan="1">"CAPS".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50004"></span>50004</td>
+<td class="instruction">DEFB 20,0</td>
+<td class="comment-1" rowspan="1">INVERSE: OFF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50006"></span>50006</td>
+<td class="instruction">DEFM "-V"</td>
+<td class="comment-1" rowspan="1">"-V".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50008"></span>50008</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Move to the next half of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50009"></span>50009</td>
+<td class="instruction">DEFM "  = REVERSE"</td>
+<td class="comment-1" rowspan="1">"&#160;&#160;= REVERSE".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50020"></span>50020</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Newlines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50023"></span>50023</td>
+<td class="instruction">DEFM "RIGHT TRACK:"</td>
+<td class="comment-1" rowspan="1">"RIGHT TRACK:".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50035"></span>50035</td>
+<td class="instruction">DEFB 13,13</td>
+<td class="comment-1" rowspan="1">Newlines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50037"></span>50037</td>
+<td class="instruction">DEFM "6-9 &amp; Y-P"</td>
+<td class="comment-1" rowspan="1">"6-9 & Y-P".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50046"></span>50046</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Move to the next half of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50047"></span>50047</td>
+<td class="instruction">DEFM "  = FORWARD"</td>
+<td class="comment-1" rowspan="1">"&#160;&#160;= FORWARD".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50058"></span>50058</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50059"></span>50059</td>
+<td class="instruction">DEFM "J-"</td>
+<td class="comment-1" rowspan="1">"J-".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50061"></span>50061</td>
+<td class="instruction">DEFB 20,1</td>
+<td class="comment-1" rowspan="1">INVERSE: ON.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50063"></span>50063</td>
+<td class="instruction">DEFM "ENTER"</td>
+<td class="comment-1" rowspan="1">"ENTER".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50068"></span>50068</td>
+<td class="instruction">DEFB 20,0</td>
+<td class="comment-1" rowspan="1">INVERSE: OFF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50070"></span>50070</td>
+<td class="instruction">DEFM " &amp; B-"</td>
+<td class="comment-1" rowspan="1">" & B-".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50075"></span>50075</td>
+<td class="instruction">DEFB 20,1</td>
+<td class="comment-1" rowspan="1">INVERSE: ON.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50077"></span>50077</td>
+<td class="instruction">DEFM "SPC"</td>
+<td class="comment-1" rowspan="1">"SPC".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50080"></span>50080</td>
+<td class="instruction">DEFB 20,0</td>
+<td class="comment-1" rowspan="1">INVERSE: OFF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50082"></span>50082</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Move to the next half of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50083"></span>50083</td>
+<td class="instruction">DEFM "  = REVERSE"</td>
+<td class="comment-1" rowspan="1">"&#160;&#160;= REVERSE".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50094"></span>50094</td>
+<td class="instruction">DEFB 22,18,15</td>
+<td class="comment-1" rowspan="1">PRINT AT (18, 15).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50097"></span>50097</td>
+<td class="instruction">DEFM "0  = FIRE"</td>
+<td class="comment-1" rowspan="1">"0&#160;&#160;= FIRE".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50106"></span>50106</td>
+<td class="instruction">DEFB 22,20,4</td>
+<td class="comment-1" rowspan="1">PRINT AT (20, 4).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50109"></span>50109</td>
+<td class="instruction">DEFM "H = HOLD    S = START"</td>
+<td class="comment-1" rowspan="1">"H = HOLD&#160;&#160;&#160;&#160;S = START".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50130"></span>50130</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50131"></span>50131</td>
+<td class="instruction">DEFM "     "</td>
+<td class="comment-1" rowspan="1">"&#160;&#160;&#160;&#160;&#160;".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50136"></span>50136</td>
+<td class="instruction">DEFB 20,1</td>
+<td class="comment-1" rowspan="1">INVERSE: ON.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50138"></span>50138</td>
+<td class="instruction">DEFM "CAPS"</td>
+<td class="comment-1" rowspan="1">"CAPS".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50142"></span>50142</td>
+<td class="instruction">DEFB 20,0</td>
+<td class="comment-1" rowspan="1">INVERSE: OFF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50144"></span>50144</td>
+<td class="instruction">DEFM " H = ABORT GAME"</td>
+<td class="comment-1" rowspan="1">" H = ABORT GAME".</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49846.html">49846</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49865">Map</a></td>
+<td class="next">
+Next: <a href="50159.html">50159</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/C2C9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

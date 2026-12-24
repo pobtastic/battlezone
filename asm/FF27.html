@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FEE5.html">FEE5</a>
+Prev: <a href="FEF4.html">FEF4</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#ff27">Map</a></td>
 <td class="next">
@@ -93,25 +93,28 @@ Next: <a href="FF2A.html">FF2A</a>
 </td>
 </tr>
 </table>
-<div class="description">FF27: Game Entry Point Alias</div>
+<div class="description">FF27: Start Game (Alias)</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The last instruction of <a href="../loader/FF00.html">Load_Game</a>, which starts the game once everything has loaded.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Alias_GameEntryPoint</td>
+<td class="asm-label">Start_Game_Alias</td>
 <td class="address-2"><span id="ff27"></span>FF27</td>
-<td class="instruction">JP <a href="B77A.html">GameEntryPoint</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B77A.html">GameEntryPoint</a>.</td>
+<td class="instruction">JP <a href="B77A.html">Enter_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B77A.html">Enter_Game</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FEE5.html">FEE5</a>
+Prev: <a href="FEF4.html">FEF4</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#ff27">Map</a></td>
 <td class="next">
@@ -120,8 +123,8 @@ Next: <a href="FF2A.html">FF2A</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/65319.html">Switch to decimal</a>.</div>

@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 43613</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 43613. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 43613" />
+<meta property="og:description" content="Battlezone: Routine at 43613. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/43613.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/43613.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 43613",
+"name": "Battlezone: Routine at 43613",
+"description": "Battlezone: Routine at 43613. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/43613.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43613"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/43613.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41250.html">41250</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43613">Map</a></td>
+<td class="next">
+Next: <a href="44224.html">44224</a>
+</td>
+</tr>
+</table>
+<div class="description">43613: Draw Explosions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="41250.html">Play_Game_Shells</a>.
+</div>
+<div class="paragraph">
+Moves and draws the wreckage of whatever the player hit. It's made of four pieces, which spread out and spin as they rise and then fall.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The explosions from *<a href="65132.html">Active_Explosions</a></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43613"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">A tank which has just been hit</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="explosion" src="../../images/scr/explosion.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions</td>
+<td class="address-2"><span id="43613"></span>43613</td>
+<td class="instruction">AND %00001100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2 and 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43615"></span>43615</td>
+<td class="instruction">CALL NZ,<a href="43613.html#44066">Draw_ShellBurst</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43613.html#44066">Draw_ShellBurst</a> if a shell has burst.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43618"></span>43618</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43620"></span>43620</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43622"></span>43622</td>
+<td class="instruction">LD A,(65132)</td>
+<td class="comment-1" rowspan="3">Return if there's no wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43625"></span>43625</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43626"></span>43626</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43627"></span>
+<div class="comments">
+<div class="paragraph">
+Spread the pieces out. Each one moves in a different direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43627"></span>43627</td>
+<td class="instruction">LD DE,80</td>
+<td class="comment-1" rowspan="1">Fetch the faster of the two speeds.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43630"></span>43630</td>
+<td class="instruction">LD HL,(65222)</td>
+<td class="comment-1" rowspan="3">Move the third piece away from the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43633"></span>43633</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43634"></span>43634</td>
+<td class="instruction">LD (65222),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43637"></span>43637</td>
+<td class="instruction">LD HL,(65224)</td>
+<td class="comment-1" rowspan="3">Move the fourth piece to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43640"></span>43640</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43641"></span>43641</td>
+<td class="instruction">LD (65224),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43644"></span>43644</td>
+<td class="instruction">LD DE,30</td>
+<td class="comment-1" rowspan="1">Fetch the slower speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43647"></span>43647</td>
+<td class="instruction">LD HL,(65226)</td>
+<td class="comment-1" rowspan="3">Move the fourth piece away from the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43650"></span>43650</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43651"></span>43651</td>
+<td class="instruction">LD (65226),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43654"></span>43654</td>
+<td class="instruction">LD HL,(65212)</td>
+<td class="comment-1" rowspan="3">Move the first piece to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43657"></span>43657</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43658"></span>43658</td>
+<td class="instruction">LD (65212),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43661"></span>43661</td>
+<td class="instruction">LD DE,65456</td>
+<td class="comment-1" rowspan="1">Fetch the faster speed, in the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43664"></span>43664</td>
+<td class="instruction">LD HL,(65214)</td>
+<td class="comment-1" rowspan="3">Move the first piece towards the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43667"></span>43667</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43668"></span>43668</td>
+<td class="instruction">LD (65214),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43671"></span>43671</td>
+<td class="instruction">LD HL,(65216)</td>
+<td class="comment-1" rowspan="3">Move the second piece to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43674"></span>43674</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43675"></span>43675</td>
+<td class="instruction">LD (65216),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43678"></span>43678</td>
+<td class="instruction">LD DE,65506</td>
+<td class="comment-1" rowspan="1">Fetch the slower speed, in the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43681"></span>43681</td>
+<td class="instruction">LD HL,(65218)</td>
+<td class="comment-1" rowspan="3">Move the second piece towards the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43684"></span>43684</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43685"></span>43685</td>
+<td class="instruction">LD (65218),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43688"></span>43688</td>
+<td class="instruction">LD HL,(65220)</td>
+<td class="comment-1" rowspan="3">Move the third piece to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43691"></span>43691</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43692"></span>43692</td>
+<td class="instruction">LD (65220),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43695"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the wreckage, using the lists for whichever enemy was hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43695"></span>43695</td>
+<td class="instruction">LD HL,(65246)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65246.html">Wreckage_ForwardsPointer</a> to *<a href="65090.html">Model_ForwardsPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43698"></span>43698</td>
+<td class="instruction">LD (65090),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43701"></span>43701</td>
+<td class="instruction">LD HL,(65248)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65248.html">Wreckage_SidewaysPointer</a> to *<a href="65094.html">Model_SidewaysPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43704"></span>43704</td>
+<td class="instruction">LD (65094),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43707"></span>43707</td>
+<td class="instruction">LD HL,56686</td>
+<td class="comment-1" rowspan="2">Point *<a href="65074.html">SidewaysPositions_Pointer</a> at <a href="56530.html">56686</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43710"></span>43710</td>
+<td class="instruction">LD (65074),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43713"></span>43713</td>
+<td class="instruction">LD HL,56862</td>
+<td class="comment-1" rowspan="2">Point *<a href="65078.html">Distances_Pointer</a> at <a href="56706.html">56862</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43716"></span>43716</td>
+<td class="instruction">LD (65078),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43719"></span>43719</td>
+<td class="instruction">LD A,(65238)</td>
+<td class="comment-1" rowspan="4">Count down, and jump to <a href="43613.html#44033">Draw_Explosions_Finished</a> if the explosion is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43722"></span>43722</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43723"></span>43723</td>
+<td class="instruction">LD (65238),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43726"></span>43726</td>
+<td class="instruction">JP Z,<a href="43613.html#44033">Draw_Explosions_Finished</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43729"></span>43729</td>
+<td class="instruction">LD HL,(65236)</td>
+<td class="comment-1" rowspan="4">Spin the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43732"></span>43732</td>
+<td class="instruction">LD DE,52</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43735"></span>43735</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43736"></span>43736</td>
+<td class="instruction">LD (65236),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43739"></span>43739</td>
+<td class="instruction">LD DE,(65240)</td>
+<td class="comment-1" rowspan="4">Add up the number of points in all four pieces.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43743"></span>43743</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43744"></span>43744</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43745"></span>43745</td>
+<td class="instruction">LD DE,(65242)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43749"></span>43749</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="2">Include the last two pieces.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43750"></span>43750</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43751"></span>43751</td>
+<td class="instruction">LD HL,(65228)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65228.html">Wreckage_Sideways</a> to *<a href="65098.html">Object_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43754"></span>43754</td>
+<td class="instruction">LD (65098),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43757"></span>43757</td>
+<td class="instruction">LD HL,(65232)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65232.html">Wreckage_Distance</a> to *<a href="65100.html">Object_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43760"></span>43760</td>
+<td class="instruction">LD (65100),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43763"></span>43763</td>
+<td class="instruction">LD HL,(65236)</td>
+<td class="comment-1" rowspan="5">Turn the points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43766"></span>43766</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43768"></span>43768</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43770"></span>43770</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43772"></span>43772</td>
+<td class="instruction">CALL <a href="35050.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43775"></span>43775</td>
+<td class="instruction">LD A,(65130)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="65130.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43778"></span>43778</td>
+<td class="instruction">AND %11010000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43613.html#43795">Draw_Explosions_SetPointers</a> if there's an enemy, as that keeps the radar moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43780"></span>43780</td>
+<td class="instruction">JP NZ,<a href="43613.html#43795">Draw_Explosions_SetPointers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43783"></span>43783</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="3">Move the radar's sweep, with just the player at the centre.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43786"></span>43786</td>
+<td class="instruction">LD DE,1024</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43789"></span>43789</td>
+<td class="instruction">CALL <a href="37050.html">Update_Radar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43792"></span>43792</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43793"></span>43793</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43795"></span>
+<div class="comments">
+<div class="paragraph">
+The four pieces are turned as one object, and then pulled apart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_SetPointers</td>
+<td class="address-2"><span id="43795"></span>43795</td>
+<td class="instruction">LD HL,57032</td>
+<td class="comment-1" rowspan="4">Set where the screen positions go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43798"></span>43798</td>
+<td class="instruction">LD (65080),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43801"></span>43801</td>
+<td class="instruction">LD HL,57088</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43804"></span>43804</td>
+<td class="instruction">LD (65082),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43807"></span>43807</td>
+<td class="instruction">LD (65024),SP</td>
+<td class="comment-1" rowspan="2">Point <span class="register">SP</span> at the end of the sideways positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43811"></span>43811</td>
+<td class="instruction">LD SP,56686</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43814"></span>
+<div class="comments">
+<div class="paragraph">
+Move each piece away from the centre, starting with the sideways positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43814"></span>43814</td>
+<td class="instruction">LD DE,(65212)</td>
+<td class="comment-1" rowspan="4">Fetch how far the first piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43818"></span>43818</td>
+<td class="instruction">LD BC,(65240)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43822"></span>43822</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43823"></span>43823</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FirstSideways_Loop</td>
+<td class="address-2"><span id="43824"></span>43824</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the first piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43825"></span>43825</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43826"></span>43826</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43827"></span>43827</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43828"></span>43828</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43829"></span>43829</td>
+<td class="instruction">DJNZ <a href="43613.html#43824">Draw_Explosions_FirstSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43831"></span>43831</td>
+<td class="instruction">LD DE,(65216)</td>
+<td class="comment-1" rowspan="2">Fetch how far the second piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43835"></span>43835</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_SecondSideways_Loop</td>
+<td class="address-2"><span id="43836"></span>43836</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the second piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43837"></span>43837</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43838"></span>43838</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43839"></span>43839</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43840"></span>43840</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43841"></span>43841</td>
+<td class="instruction">DJNZ <a href="43613.html#43836">Draw_Explosions_SecondSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43843"></span>43843</td>
+<td class="instruction">LD DE,(65220)</td>
+<td class="comment-1" rowspan="4">Fetch how far the third piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43847"></span>43847</td>
+<td class="instruction">LD BC,(65242)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43851"></span>43851</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43852"></span>43852</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_ThirdSideways_Loop</td>
+<td class="address-2"><span id="43853"></span>43853</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the third piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43854"></span>43854</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43855"></span>43855</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43856"></span>43856</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43857"></span>43857</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43858"></span>43858</td>
+<td class="instruction">DJNZ <a href="43613.html#43853">Draw_Explosions_ThirdSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43860"></span>43860</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="2">Fetch how far the fourth piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43861"></span>43861</td>
+<td class="instruction">LD DE,(65224)</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FourthSideways_Loop</td>
+<td class="address-2"><span id="43865"></span>43865</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the fourth piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43866"></span>43866</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43867"></span>43867</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43868"></span>43868</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43869"></span>43869</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43870"></span>43870</td>
+<td class="instruction">DJNZ <a href="43613.html#43865">Draw_Explosions_FourthSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43872"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the distances.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43872"></span>43872</td>
+<td class="instruction">LD SP,56862</td>
+<td class="comment-1" rowspan="5">Fetch how far the first piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43875"></span>43875</td>
+<td class="instruction">LD DE,(65214)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43879"></span>43879</td>
+<td class="instruction">LD BC,(65240)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43883"></span>43883</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43884"></span>43884</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FirstDistances_Loop</td>
+<td class="address-2"><span id="43885"></span>43885</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the first piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43886"></span>43886</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43887"></span>43887</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43888"></span>43888</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43889"></span>43889</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43890"></span>43890</td>
+<td class="instruction">DJNZ <a href="43613.html#43885">Draw_Explosions_FirstDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43892"></span>43892</td>
+<td class="instruction">LD DE,(65218)</td>
+<td class="comment-1" rowspan="2">Fetch how far the second piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43896"></span>43896</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_SecondDistances_Loop</td>
+<td class="address-2"><span id="43897"></span>43897</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the second piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43898"></span>43898</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43899"></span>43899</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43900"></span>43900</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43901"></span>43901</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43902"></span>43902</td>
+<td class="instruction">DJNZ <a href="43613.html#43897">Draw_Explosions_SecondDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43904"></span>43904</td>
+<td class="instruction">LD DE,(65222)</td>
+<td class="comment-1" rowspan="4">Fetch how far the third piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43908"></span>43908</td>
+<td class="instruction">LD BC,(65242)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43912"></span>43912</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43913"></span>43913</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_ThirdDistances_Loop</td>
+<td class="address-2"><span id="43914"></span>43914</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the third piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43915"></span>43915</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43916"></span>43916</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43917"></span>43917</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43918"></span>43918</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43919"></span>43919</td>
+<td class="instruction">DJNZ <a href="43613.html#43914">Draw_Explosions_ThirdDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43921"></span>43921</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="2">Fetch how far the fourth piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43922"></span>43922</td>
+<td class="instruction">LD DE,(65226)</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FourthDistances_Loop</td>
+<td class="address-2"><span id="43926"></span>43926</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the fourth piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43927"></span>43927</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43928"></span>43928</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43929"></span>43929</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43930"></span>43930</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43931"></span>43931</td>
+<td class="instruction">DJNZ <a href="43613.html#43926">Draw_Explosions_FourthDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43933"></span>
+<div class="comments">
+<div class="paragraph">
+Move the wreckage up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43933"></span>43933</td>
+<td class="instruction">LD HL,(65234)</td>
+<td class="comment-1" rowspan="4">Gravity slows the wreckage as it rises, and then pulls it back down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43936"></span>43936</td>
+<td class="instruction">LD DE,19</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43939"></span>43939</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43941"></span>43941</td>
+<td class="instruction">LD (65234),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43944"></span>43944</td>
+<td class="instruction">LD DE,(65230)</td>
+<td class="comment-1" rowspan="3">Change the height by this speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43948"></span>43948</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43949"></span>43949</td>
+<td class="instruction">LD (65230),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43952"></span>
+<div class="comments">
+<div class="paragraph">
+Every point moves up or down by the same amount.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43952"></span>43952</td>
+<td class="instruction">LD DE,(65230)</td>
+<td class="comment-1" rowspan="8">Point <span class="register">SP</span> at the end of the heights, and count the points in all four pieces.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43956"></span>43956</td>
+<td class="instruction">LD SP,56976</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43959"></span>43959</td>
+<td class="instruction">LD BC,(65240)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43963"></span>43963</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43964"></span>43964</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43965"></span>43965</td>
+<td class="instruction">LD BC,(65242)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43969"></span>43969</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43970"></span>43970</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43971"></span>43971</td>
+<td class="instruction">LD BC,(65250)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the heights of the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43975"></span>43975</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Keep the counter in the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43976"></span>43976</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_Heights_Loop</td>
+<td class="address-2"><span id="43977"></span>43977</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43978"></span>43978</td>
+<td class="instruction">LD A,(BC)</td>
+<td class="comment-1" rowspan="8">Add the height to the next point, and store the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43979"></span>43979</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43980"></span>43980</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43981"></span>43981</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43982"></span>43982</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43983"></span>43983</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43984"></span>43984</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43985"></span>43985</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43986"></span>43986</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43987"></span>43987</td>
+<td class="instruction">DJNZ <a href="43613.html#43977">Draw_Explosions_Heights_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="43613.html#43977">Draw_Explosions_Heights_Loop</a> until it reaches zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43989"></span>43989</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43990"></span>43990</td>
+<td class="instruction">LD (65076),SP</td>
+<td class="comment-1" rowspan="2">Remember where the heights ended up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43994"></span>43994</td>
+<td class="instruction">LD SP,(65024)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43998"></span>
+<div class="comments">
+<div class="paragraph">
+The points are ready, so draw them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43998"></span>43998</td>
+<td class="instruction">LD HL,(65244)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65244.html">Wreckage_LinesPointer</a> to *<a href="65026.html">LineList_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44001"></span>44001</td>
+<td class="instruction">LD (65026),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44004"></span>44004</td>
+<td class="instruction">LD HL,(65240)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="65240.html">Wreckage_FirstSizes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44007"></span>44007</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44009"></span>44009</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44011"></span>44011</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="5">Add up the number of points, without the first four.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44012"></span>44012</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44013"></span>44013</td>
+<td class="instruction">LD HL,(65242)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44016"></span>44016</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44017"></span>44017</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44018"></span>44018</td>
+<td class="instruction">SUB 4</td>
+<td class="comment-1" rowspan="2">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44020"></span>44020</td>
+<td class="instruction">CALL <a href="34400.html">Project_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44023"></span>44023</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if the wreckage can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44024"></span>44024</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44025"></span>44025</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44026"></span>44026</td>
+<td class="instruction">CALL <a href="32860.html">Draw_Lines</a></td>
+<td class="comment-1" rowspan="1">Draw the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44029"></span>44029</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44030"></span>44030</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44032"></span>44032</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44033"></span>
+<div class="comments">
+<div class="paragraph">
+The explosion is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_Finished</td>
+<td class="address-2"><span id="44033"></span>44033</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="65238.html">Wreckage_Time</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44034"></span>44034</td>
+<td class="instruction">LD (65238),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44037"></span>44037</td>
+<td class="instruction">LD A,(65132)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43613.html#44050">Draw_Explosions_RestoreEnemy</a> unless it was the saucer which exploded.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44040"></span>44040</td>
+<td class="instruction">AND %11010000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44042"></span>44042</td>
+<td class="instruction">JP NZ,<a href="43613.html#44050">Draw_Explosions_RestoreEnemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44045"></span>44045</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">The explosions are finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44046"></span>44046</td>
+<td class="instruction">LD (65132),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44049"></span>44049</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44050"></span>
+<div class="comments">
+<div class="paragraph">
+An enemy has been destroyed, so bring on another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_RestoreEnemy</td>
+<td class="address-2"><span id="44050"></span>44050</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Put the old enemy back, as <a href="38250.html#38468">Create_Enemy</a> needs to know what it was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44051"></span>44051</td>
+<td class="instruction">LD A,(65130)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44054"></span>44054</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44055"></span>44055</td>
+<td class="instruction">LD (65130),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44058"></span>44058</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">The explosions are finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44059"></span>44059</td>
+<td class="instruction">LD (65132),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44062"></span>44062</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address, as this doesn't go back to the main loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44063"></span>44063</td>
+<td class="instruction">JP <a href="38250.html#38468">Create_Enemy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38250.html#38468">Create_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44066"></span>
+<div class="comments">
+<div class="paragraph">
+A shell has burst.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_ShellBurst</td>
+<td class="address-2"><span id="44066"></span>44066</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43613.html#44104">Draw_ShellBurst_EnemyShell</a> if it's the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44068"></span>44068</td>
+<td class="instruction">JP Z,<a href="43613.html#44104">Draw_ShellBurst_EnemyShell</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44071"></span>44071</td>
+<td class="instruction">LD A,(65130)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="65130.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44074"></span>44074</td>
+<td class="instruction">AND %11110111</td>
+<td class="comment-1" rowspan="2">Remove the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44076"></span>44076</td>
+<td class="instruction">LD (65130),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44079"></span>44079</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44081"></span>44081</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44083"></span>44083</td>
+<td class="instruction">LD HL,(56602)</td>
+<td class="comment-1" rowspan="6">Use the position of the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44086"></span>44086</td>
+<td class="instruction">LD (65262),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44089"></span>44089</td>
+<td class="instruction">LD HL,(56778)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44092"></span>44092</td>
+<td class="instruction">LD (65264),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44095"></span>44095</td>
+<td class="instruction">LD HL,(65200)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44098"></span>44098</td>
+<td class="instruction">LD (65266),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44101"></span>44101</td>
+<td class="instruction">JP <a href="43613.html#44122">Draw_ShellBurst_SetPointers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43613.html#44122">Draw_ShellBurst_SetPointers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44104"></span>
+<div class="comments">
+<div class="paragraph">
+This is the enemy's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_ShellBurst_EnemyShell</td>
+<td class="address-2"><span id="44104"></span>44104</td>
+<td class="instruction">LD HL,(56610)</td>
+<td class="comment-1" rowspan="6">Use the position of the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44107"></span>44107</td>
+<td class="instruction">LD (65262),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44110"></span>44110</td>
+<td class="instruction">LD HL,(56786)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44113"></span>44113</td>
+<td class="instruction">LD (65264),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44116"></span>44116</td>
+<td class="instruction">LD HL,(65208)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44119"></span>44119</td>
+<td class="instruction">LD (65266),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44122"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the burst, which is the same for both shells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_ShellBurst_SetPointers</td>
+<td class="address-2"><span id="44122"></span>44122</td>
+<td class="instruction">LD HL,55914</td>
+<td class="comment-1" rowspan="2">Point *<a href="65090.html">Model_ForwardsPointer</a> at <a href="55914.html">Model_ShellBurst_Forwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44125"></span>44125</td>
+<td class="instruction">LD (65090),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44128"></span>44128</td>
+<td class="instruction">LD A,(65132)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="65132.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44131"></span>44131</td>
+<td class="instruction">AND %11110000</td>
+<td class="comment-1" rowspan="2">The burst only lasts for one picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44133"></span>44133</td>
+<td class="instruction">LD (65132),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44136"></span>44136</td>
+<td class="instruction">LD HL,56158</td>
+<td class="comment-1" rowspan="2">Point *<a href="65094.html">Model_SidewaysPointer</a> at <a href="56158.html">Model_ShellBurst_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44139"></span>44139</td>
+<td class="instruction">LD (65094),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44142"></span>44142</td>
+<td class="instruction">LD HL,56706</td>
+<td class="comment-1" rowspan="2">Point *<a href="65074.html">SidewaysPositions_Pointer</a> at <a href="56706.html">Workspace_Distances</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44145"></span>44145</td>
+<td class="instruction">LD (65074),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44148"></span>44148</td>
+<td class="instruction">LD HL,56882</td>
+<td class="comment-1" rowspan="2">Point *<a href="65078.html">Distances_Pointer</a> at <a href="56882.html">Workspace_MovingPoints</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44151"></span>44151</td>
+<td class="instruction">LD (65078),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44154"></span>44154</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="1">The burst has 10 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44156"></span>44156</td>
+<td class="instruction">LD HL,(65262)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65262.html">ShellBurst_Sideways</a> to *<a href="65098.html">Object_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44159"></span>44159</td>
+<td class="instruction">LD (65098),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44162"></span>44162</td>
+<td class="instruction">LD HL,(65264)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="65264.html">ShellBurst_Distance</a> to *<a href="65100.html">Object_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44165"></span>44165</td>
+<td class="instruction">LD (65100),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44168"></span>44168</td>
+<td class="instruction">LD HL,(65266)</td>
+<td class="comment-1" rowspan="4">Turn the points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44171"></span>44171</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44173"></span>44173</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44175"></span>44175</td>
+<td class="instruction">CALL <a href="35050.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44178"></span>44178</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44179"></span>44179</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44181"></span>44181</td>
+<td class="instruction">LD HL,56996</td>
+<td class="comment-1" rowspan="7">Set where the heights are, and where the screen positions go. <span class="register">A</span> holds the number of points after the first four.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44184"></span>44184</td>
+<td class="instruction">LD (65080),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44187"></span>44187</td>
+<td class="instruction">LD HL,57052</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44190"></span>44190</td>
+<td class="instruction">LD (65082),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44193"></span>44193</td>
+<td class="instruction">LD A,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44195"></span>44195</td>
+<td class="instruction">LD HL,56402</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44198"></span>44198</td>
+<td class="instruction">LD (65076),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44201"></span>
+<div class="comments">
+<div class="paragraph">
+The burst is only drawn if the player can see it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44201"></span>44201</td>
+<td class="instruction">CALL <a href="34400.html">Project_Points</a></td>
+<td class="comment-1" rowspan="1">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44204"></span>44204</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if the burst can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44205"></span>44205</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44206"></span>44206</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44207"></span>44207</td>
+<td class="instruction">LD HL,55644</td>
+<td class="comment-1" rowspan="2">Point *<a href="65026.html">LineList_Pointer</a> at <a href="55644.html">Model_ShellBurst_Lines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44210"></span>44210</td>
+<td class="instruction">LD (65026),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44213"></span>44213</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44215"></span>44215</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44217"></span>44217</td>
+<td class="instruction">CALL <a href="32860.html">Draw_Lines</a></td>
+<td class="comment-1" rowspan="1">Draw the burst.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44220"></span>44220</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44221"></span>44221</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44223"></span>44223</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41250.html">41250</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43613">Map</a></td>
+<td class="next">
+Next: <a href="44224.html">44224</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/AA5D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

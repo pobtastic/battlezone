@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at AA5D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at AA5D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at AA5D" />
+<meta property="og:description" content="Battlezone: Routine at AA5D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/AA5D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/AA5D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at AA5D",
+"name": "Battlezone: Routine at AA5D",
+"description": "Battlezone: Routine at AA5D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/AA5D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AA5D"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/AA5D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A122.html">A122</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#aa5d">Map</a></td>
+<td class="next">
+Next: <a href="ACC0.html">ACC0</a>
+</td>
+</tr>
+</table>
+<div class="description">AA5D: Draw Explosions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A122.html">Play_Game_Shells</a>.
+</div>
+<div class="paragraph">
+Moves and draws the wreckage of whatever the player hit. It's made of four pieces, which spread out and spin as they rise and then fall.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The explosions from *<a href="FE6C.html">Active_Explosions</a></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aa5d"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">A tank which has just been hit</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="explosion" src="../images/scr/explosion.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions</td>
+<td class="address-2"><span id="aa5d"></span>AA5D</td>
+<td class="instruction">AND %00001100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2 and 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa5f"></span>AA5F</td>
+<td class="instruction">CALL NZ,<a href="AA5D.html#ac22">Draw_ShellBurst</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AA5D.html#ac22">Draw_ShellBurst</a> if a shell has burst.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa62"></span>AA62</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa64"></span>AA64</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa66"></span>AA66</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="3">Return if there's no wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa69"></span>AA69</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa6a"></span>AA6A</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aa6b"></span>
+<div class="comments">
+<div class="paragraph">
+Spread the pieces out. Each one moves in a different direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa6b"></span>AA6B</td>
+<td class="instruction">LD DE,$0050</td>
+<td class="comment-1" rowspan="1">Fetch the faster of the two speeds.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa6e"></span>AA6E</td>
+<td class="instruction">LD HL,($FEC6)</td>
+<td class="comment-1" rowspan="3">Move the third piece away from the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa71"></span>AA71</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa72"></span>AA72</td>
+<td class="instruction">LD ($FEC6),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa75"></span>AA75</td>
+<td class="instruction">LD HL,($FEC8)</td>
+<td class="comment-1" rowspan="3">Move the fourth piece to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa78"></span>AA78</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa79"></span>AA79</td>
+<td class="instruction">LD ($FEC8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7c"></span>AA7C</td>
+<td class="instruction">LD DE,$001E</td>
+<td class="comment-1" rowspan="1">Fetch the slower speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7f"></span>AA7F</td>
+<td class="instruction">LD HL,($FECA)</td>
+<td class="comment-1" rowspan="3">Move the fourth piece away from the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa82"></span>AA82</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa83"></span>AA83</td>
+<td class="instruction">LD ($FECA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa86"></span>AA86</td>
+<td class="instruction">LD HL,($FEBC)</td>
+<td class="comment-1" rowspan="3">Move the first piece to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa89"></span>AA89</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa8a"></span>AA8A</td>
+<td class="instruction">LD ($FEBC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa8d"></span>AA8D</td>
+<td class="instruction">LD DE,$FFB0</td>
+<td class="comment-1" rowspan="1">Fetch the faster speed, in the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa90"></span>AA90</td>
+<td class="instruction">LD HL,($FEBE)</td>
+<td class="comment-1" rowspan="3">Move the first piece towards the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa93"></span>AA93</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa94"></span>AA94</td>
+<td class="instruction">LD ($FEBE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa97"></span>AA97</td>
+<td class="instruction">LD HL,($FEC0)</td>
+<td class="comment-1" rowspan="3">Move the second piece to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa9a"></span>AA9A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa9b"></span>AA9B</td>
+<td class="instruction">LD ($FEC0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa9e"></span>AA9E</td>
+<td class="instruction">LD DE,$FFE2</td>
+<td class="comment-1" rowspan="1">Fetch the slower speed, in the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaa1"></span>AAA1</td>
+<td class="instruction">LD HL,($FEC2)</td>
+<td class="comment-1" rowspan="3">Move the second piece towards the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaa4"></span>AAA4</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaa5"></span>AAA5</td>
+<td class="instruction">LD ($FEC2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaa8"></span>AAA8</td>
+<td class="instruction">LD HL,($FEC4)</td>
+<td class="comment-1" rowspan="3">Move the third piece to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaab"></span>AAAB</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaac"></span>AAAC</td>
+<td class="instruction">LD ($FEC4),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aaaf"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the wreckage, using the lists for whichever enemy was hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaaf"></span>AAAF</td>
+<td class="instruction">LD HL,($FEDE)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FEDE.html">Wreckage_ForwardsPointer</a> to *<a href="FE42.html">Model_ForwardsPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aab2"></span>AAB2</td>
+<td class="instruction">LD ($FE42),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aab5"></span>AAB5</td>
+<td class="instruction">LD HL,($FEE0)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FEE0.html">Wreckage_SidewaysPointer</a> to *<a href="FE46.html">Model_SidewaysPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aab8"></span>AAB8</td>
+<td class="instruction">LD ($FE46),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aabb"></span>AABB</td>
+<td class="instruction">LD HL,$DD6E</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE32.html">SidewaysPositions_Pointer</a> at <a href="DCD2.html">DD6E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aabe"></span>AABE</td>
+<td class="instruction">LD ($FE32),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aac1"></span>AAC1</td>
+<td class="instruction">LD HL,$DE1E</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE36.html">Distances_Pointer</a> at <a href="DD82.html">DE1E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aac4"></span>AAC4</td>
+<td class="instruction">LD ($FE36),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aac7"></span>AAC7</td>
+<td class="instruction">LD A,($FED6)</td>
+<td class="comment-1" rowspan="4">Count down, and jump to <a href="AA5D.html#ac01">Draw_Explosions_Finished</a> if the explosion is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaca"></span>AACA</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aacb"></span>AACB</td>
+<td class="instruction">LD ($FED6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aace"></span>AACE</td>
+<td class="instruction">JP Z,<a href="AA5D.html#ac01">Draw_Explosions_Finished</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aad1"></span>AAD1</td>
+<td class="instruction">LD HL,($FED4)</td>
+<td class="comment-1" rowspan="4">Spin the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aad4"></span>AAD4</td>
+<td class="instruction">LD DE,$0034</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aad7"></span>AAD7</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aad8"></span>AAD8</td>
+<td class="instruction">LD ($FED4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aadb"></span>AADB</td>
+<td class="instruction">LD DE,($FED8)</td>
+<td class="comment-1" rowspan="4">Add up the number of points in all four pieces.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aadf"></span>AADF</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aae0"></span>AAE0</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aae1"></span>AAE1</td>
+<td class="instruction">LD DE,($FEDA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aae5"></span>AAE5</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="2">Include the last two pieces.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aae6"></span>AAE6</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aae7"></span>AAE7</td>
+<td class="instruction">LD HL,($FECC)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FECC.html">Wreckage_Sideways</a> to *<a href="FE4A.html">Object_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaea"></span>AAEA</td>
+<td class="instruction">LD ($FE4A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaed"></span>AAED</td>
+<td class="instruction">LD HL,($FED0)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FED0.html">Wreckage_Distance</a> to *<a href="FE4C.html">Object_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf0"></span>AAF0</td>
+<td class="instruction">LD ($FE4C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf3"></span>AAF3</td>
+<td class="instruction">LD HL,($FED4)</td>
+<td class="comment-1" rowspan="5">Turn the points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf6"></span>AAF6</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf8"></span>AAF8</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aafa"></span>AAFA</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aafc"></span>AAFC</td>
+<td class="instruction">CALL <a href="88EA.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaff"></span>AAFF</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab02"></span>AB02</td>
+<td class="instruction">AND %11010000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AA5D.html#ab13">Draw_Explosions_SetPointers</a> if there's an enemy, as that keeps the radar moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab04"></span>AB04</td>
+<td class="instruction">JP NZ,<a href="AA5D.html#ab13">Draw_Explosions_SetPointers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab07"></span>AB07</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="3">Move the radar's sweep, with just the player at the centre.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab0a"></span>AB0A</td>
+<td class="instruction">LD DE,$0400</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab0d"></span>AB0D</td>
+<td class="instruction">CALL <a href="90BA.html">Update_Radar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab10"></span>AB10</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab11"></span>AB11</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab13"></span>
+<div class="comments">
+<div class="paragraph">
+The four pieces are turned as one object, and then pulled apart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_SetPointers</td>
+<td class="address-2"><span id="ab13"></span>AB13</td>
+<td class="instruction">LD HL,$DEC8</td>
+<td class="comment-1" rowspan="4">Set where the screen positions go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab16"></span>AB16</td>
+<td class="instruction">LD ($FE38),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab19"></span>AB19</td>
+<td class="instruction">LD HL,$DF00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab1c"></span>AB1C</td>
+<td class="instruction">LD ($FE3A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab1f"></span>AB1F</td>
+<td class="instruction">LD ($FE00),SP</td>
+<td class="comment-1" rowspan="2">Point <span class="register">SP</span> at the end of the sideways positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab23"></span>AB23</td>
+<td class="instruction">LD SP,$DD6E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab26"></span>
+<div class="comments">
+<div class="paragraph">
+Move each piece away from the centre, starting with the sideways positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab26"></span>AB26</td>
+<td class="instruction">LD DE,($FEBC)</td>
+<td class="comment-1" rowspan="4">Fetch how far the first piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab2a"></span>AB2A</td>
+<td class="instruction">LD BC,($FED8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab2e"></span>AB2E</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab2f"></span>AB2F</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FirstSideways_Loop</td>
+<td class="address-2"><span id="ab30"></span>AB30</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the first piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab31"></span>AB31</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab32"></span>AB32</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab33"></span>AB33</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab34"></span>AB34</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab35"></span>AB35</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab30">Draw_Explosions_FirstSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab37"></span>AB37</td>
+<td class="instruction">LD DE,($FEC0)</td>
+<td class="comment-1" rowspan="2">Fetch how far the second piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3b"></span>AB3B</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_SecondSideways_Loop</td>
+<td class="address-2"><span id="ab3c"></span>AB3C</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the second piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3d"></span>AB3D</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3e"></span>AB3E</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3f"></span>AB3F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab40"></span>AB40</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab41"></span>AB41</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab3c">Draw_Explosions_SecondSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab43"></span>AB43</td>
+<td class="instruction">LD DE,($FEC4)</td>
+<td class="comment-1" rowspan="4">Fetch how far the third piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab47"></span>AB47</td>
+<td class="instruction">LD BC,($FEDA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4b"></span>AB4B</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4c"></span>AB4C</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_ThirdSideways_Loop</td>
+<td class="address-2"><span id="ab4d"></span>AB4D</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the third piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4e"></span>AB4E</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4f"></span>AB4F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab50"></span>AB50</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab51"></span>AB51</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab52"></span>AB52</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab4d">Draw_Explosions_ThirdSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab54"></span>AB54</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="2">Fetch how far the fourth piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab55"></span>AB55</td>
+<td class="instruction">LD DE,($FEC8)</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FourthSideways_Loop</td>
+<td class="address-2"><span id="ab59"></span>AB59</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the fourth piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5a"></span>AB5A</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5b"></span>AB5B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5c"></span>AB5C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5d"></span>AB5D</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5e"></span>AB5E</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab59">Draw_Explosions_FourthSideways_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab60"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the distances.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab60"></span>AB60</td>
+<td class="instruction">LD SP,$DE1E</td>
+<td class="comment-1" rowspan="5">Fetch how far the first piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab63"></span>AB63</td>
+<td class="instruction">LD DE,($FEBE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab67"></span>AB67</td>
+<td class="instruction">LD BC,($FED8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6b"></span>AB6B</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6c"></span>AB6C</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FirstDistances_Loop</td>
+<td class="address-2"><span id="ab6d"></span>AB6D</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the first piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6e"></span>AB6E</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6f"></span>AB6F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab70"></span>AB70</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab71"></span>AB71</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab72"></span>AB72</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab6d">Draw_Explosions_FirstDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab74"></span>AB74</td>
+<td class="instruction">LD DE,($FEC2)</td>
+<td class="comment-1" rowspan="2">Fetch how far the second piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab78"></span>AB78</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_SecondDistances_Loop</td>
+<td class="address-2"><span id="ab79"></span>AB79</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the second piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7a"></span>AB7A</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7b"></span>AB7B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7c"></span>AB7C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7d"></span>AB7D</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7e"></span>AB7E</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab79">Draw_Explosions_SecondDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab80"></span>AB80</td>
+<td class="instruction">LD DE,($FEC6)</td>
+<td class="comment-1" rowspan="4">Fetch how far the third piece has moved, and its number of points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab84"></span>AB84</td>
+<td class="instruction">LD BC,($FEDA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab88"></span>AB88</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab89"></span>AB89</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_ThirdDistances_Loop</td>
+<td class="address-2"><span id="ab8a"></span>AB8A</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the third piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab8b"></span>AB8B</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab8c"></span>AB8C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab8d"></span>AB8D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab8e"></span>AB8E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab8f"></span>AB8F</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab8a">Draw_Explosions_ThirdDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab91"></span>AB91</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="2">Fetch how far the fourth piece has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab92"></span>AB92</td>
+<td class="instruction">LD DE,($FECA)</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_FourthDistances_Loop</td>
+<td class="address-2"><span id="ab96"></span>AB96</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="6">Move the fourth piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab97"></span>AB97</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab98"></span>AB98</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab99"></span>AB99</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab9a"></span>AB9A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab9b"></span>AB9B</td>
+<td class="instruction">DJNZ <a href="AA5D.html#ab96">Draw_Explosions_FourthDistances_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab9d"></span>
+<div class="comments">
+<div class="paragraph">
+Move the wreckage up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab9d"></span>AB9D</td>
+<td class="instruction">LD HL,($FED2)</td>
+<td class="comment-1" rowspan="4">Gravity slows the wreckage as it rises, and then pulls it back down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aba0"></span>ABA0</td>
+<td class="instruction">LD DE,$0013</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aba3"></span>ABA3</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aba5"></span>ABA5</td>
+<td class="instruction">LD ($FED2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aba8"></span>ABA8</td>
+<td class="instruction">LD DE,($FECE)</td>
+<td class="comment-1" rowspan="3">Change the height by this speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abac"></span>ABAC</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abad"></span>ABAD</td>
+<td class="instruction">LD ($FECE),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abb0"></span>
+<div class="comments">
+<div class="paragraph">
+Every point moves up or down by the same amount.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abb0"></span>ABB0</td>
+<td class="instruction">LD DE,($FECE)</td>
+<td class="comment-1" rowspan="8">Point <span class="register">SP</span> at the end of the heights, and count the points in all four pieces.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abb4"></span>ABB4</td>
+<td class="instruction">LD SP,$DE90</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abb7"></span>ABB7</td>
+<td class="instruction">LD BC,($FED8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abbb"></span>ABBB</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abbc"></span>ABBC</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abbd"></span>ABBD</td>
+<td class="instruction">LD BC,($FEDA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc1"></span>ABC1</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc2"></span>ABC2</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc3"></span>ABC3</td>
+<td class="instruction">LD BC,($FEE2)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the heights of the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc7"></span>ABC7</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Keep the counter in the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc8"></span>ABC8</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_Heights_Loop</td>
+<td class="address-2"><span id="abc9"></span>ABC9</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abca"></span>ABCA</td>
+<td class="instruction">LD A,(BC)</td>
+<td class="comment-1" rowspan="8">Add the height to the next point, and store the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abcb"></span>ABCB</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abcc"></span>ABCC</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abcd"></span>ABCD</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abce"></span>ABCE</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abcf"></span>ABCF</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd0"></span>ABD0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd1"></span>ABD1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd2"></span>ABD2</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd3"></span>ABD3</td>
+<td class="instruction">DJNZ <a href="AA5D.html#abc9">Draw_Explosions_Heights_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="AA5D.html#abc9">Draw_Explosions_Heights_Loop</a> until it reaches zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd5"></span>ABD5</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd6"></span>ABD6</td>
+<td class="instruction">LD ($FE34),SP</td>
+<td class="comment-1" rowspan="2">Remember where the heights ended up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abda"></span>ABDA</td>
+<td class="instruction">LD SP,($FE00)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abde"></span>
+<div class="comments">
+<div class="paragraph">
+The points are ready, so draw them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abde"></span>ABDE</td>
+<td class="instruction">LD HL,($FEDC)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FEDC.html">Wreckage_LinesPointer</a> to *<a href="FE02.html">LineList_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe1"></span>ABE1</td>
+<td class="instruction">LD ($FE02),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe4"></span>ABE4</td>
+<td class="instruction">LD HL,($FED8)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FED8.html">Wreckage_FirstSizes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe7"></span>ABE7</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe9"></span>ABE9</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abeb"></span>ABEB</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="5">Add up the number of points, without the first four.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abec"></span>ABEC</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abed"></span>ABED</td>
+<td class="instruction">LD HL,($FEDA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf0"></span>ABF0</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf1"></span>ABF1</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf2"></span>ABF2</td>
+<td class="instruction">SUB $04</td>
+<td class="comment-1" rowspan="2">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf4"></span>ABF4</td>
+<td class="instruction">CALL <a href="8660.html">Project_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf7"></span>ABF7</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if the wreckage can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf8"></span>ABF8</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf9"></span>ABF9</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfa"></span>ABFA</td>
+<td class="instruction">CALL <a href="805C.html">Draw_Lines</a></td>
+<td class="comment-1" rowspan="1">Draw the wreckage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfd"></span>ABFD</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfe"></span>ABFE</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac00"></span>AC00</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac01"></span>
+<div class="comments">
+<div class="paragraph">
+The explosion is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_Finished</td>
+<td class="address-2"><span id="ac01"></span>AC01</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="FED6.html">Wreckage_Time</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac02"></span>AC02</td>
+<td class="instruction">LD ($FED6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac05"></span>AC05</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AA5D.html#ac12">Draw_Explosions_RestoreEnemy</a> unless it was the saucer which exploded.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac08"></span>AC08</td>
+<td class="instruction">AND %11010000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac0a"></span>AC0A</td>
+<td class="instruction">JP NZ,<a href="AA5D.html#ac12">Draw_Explosions_RestoreEnemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac0d"></span>AC0D</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">The explosions are finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac0e"></span>AC0E</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac11"></span>AC11</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac12"></span>
+<div class="comments">
+<div class="paragraph">
+An enemy has been destroyed, so bring on another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Explosions_RestoreEnemy</td>
+<td class="address-2"><span id="ac12"></span>AC12</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Put the old enemy back, as <a href="956A.html#9644">Create_Enemy</a> needs to know what it was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac13"></span>AC13</td>
+<td class="instruction">LD A,($FE6A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac16"></span>AC16</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac17"></span>AC17</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1a"></span>AC1A</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">The explosions are finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1b"></span>AC1B</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1e"></span>AC1E</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address, as this doesn't go back to the main loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1f"></span>AC1F</td>
+<td class="instruction">JP <a href="956A.html#9644">Create_Enemy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="956A.html#9644">Create_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac22"></span>
+<div class="comments">
+<div class="paragraph">
+A shell has burst.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_ShellBurst</td>
+<td class="address-2"><span id="ac22"></span>AC22</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AA5D.html#ac48">Draw_ShellBurst_EnemyShell</a> if it's the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac24"></span>AC24</td>
+<td class="instruction">JP Z,<a href="AA5D.html#ac48">Draw_ShellBurst_EnemyShell</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac27"></span>AC27</td>
+<td class="instruction">LD A,($FE6A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6A.html">Active_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac2a"></span>AC2A</td>
+<td class="instruction">AND %11110111</td>
+<td class="comment-1" rowspan="2">Remove the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac2c"></span>AC2C</td>
+<td class="instruction">LD ($FE6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac2f"></span>AC2F</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac31"></span>AC31</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac33"></span>AC33</td>
+<td class="instruction">LD HL,($DD1A)</td>
+<td class="comment-1" rowspan="6">Use the position of the player's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac36"></span>AC36</td>
+<td class="instruction">LD ($FEEE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac39"></span>AC39</td>
+<td class="instruction">LD HL,($DDCA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac3c"></span>AC3C</td>
+<td class="instruction">LD ($FEF0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac3f"></span>AC3F</td>
+<td class="instruction">LD HL,($FEB0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac42"></span>AC42</td>
+<td class="instruction">LD ($FEF2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac45"></span>AC45</td>
+<td class="instruction">JP <a href="AA5D.html#ac5a">Draw_ShellBurst_SetPointers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AA5D.html#ac5a">Draw_ShellBurst_SetPointers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac48"></span>
+<div class="comments">
+<div class="paragraph">
+This is the enemy's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_ShellBurst_EnemyShell</td>
+<td class="address-2"><span id="ac48"></span>AC48</td>
+<td class="instruction">LD HL,($DD22)</td>
+<td class="comment-1" rowspan="6">Use the position of the enemy's shell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac4b"></span>AC4B</td>
+<td class="instruction">LD ($FEEE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac4e"></span>AC4E</td>
+<td class="instruction">LD HL,($DDD2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac51"></span>AC51</td>
+<td class="instruction">LD ($FEF0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac54"></span>AC54</td>
+<td class="instruction">LD HL,($FEB8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac57"></span>AC57</td>
+<td class="instruction">LD ($FEF2),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac5a"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the burst, which is the same for both shells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_ShellBurst_SetPointers</td>
+<td class="address-2"><span id="ac5a"></span>AC5A</td>
+<td class="instruction">LD HL,$DA6A</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE42.html">Model_ForwardsPointer</a> at <a href="DA6A.html">Model_ShellBurst_Forwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac5d"></span>AC5D</td>
+<td class="instruction">LD ($FE42),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac60"></span>AC60</td>
+<td class="instruction">LD A,($FE6C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="FE6C.html">Active_Explosions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac63"></span>AC63</td>
+<td class="instruction">AND %11110000</td>
+<td class="comment-1" rowspan="2">The burst only lasts for one picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac65"></span>AC65</td>
+<td class="instruction">LD ($FE6C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac68"></span>AC68</td>
+<td class="instruction">LD HL,$DB5E</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE46.html">Model_SidewaysPointer</a> at <a href="DB5E.html">Model_ShellBurst_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac6b"></span>AC6B</td>
+<td class="instruction">LD ($FE46),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac6e"></span>AC6E</td>
+<td class="instruction">LD HL,$DD82</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE32.html">SidewaysPositions_Pointer</a> at <a href="DD82.html">Workspace_Distances</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac71"></span>AC71</td>
+<td class="instruction">LD ($FE32),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac74"></span>AC74</td>
+<td class="instruction">LD HL,$DE32</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE36.html">Distances_Pointer</a> at <a href="DE32.html">Workspace_MovingPoints</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac77"></span>AC77</td>
+<td class="instruction">LD ($FE36),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac7a"></span>AC7A</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="1">The burst has 0A points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac7c"></span>AC7C</td>
+<td class="instruction">LD HL,($FEEE)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FEEE.html">ShellBurst_Sideways</a> to *<a href="FE4A.html">Object_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac7f"></span>AC7F</td>
+<td class="instruction">LD ($FE4A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac82"></span>AC82</td>
+<td class="instruction">LD HL,($FEF0)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="FEF0.html">ShellBurst_Distance</a> to *<a href="FE4C.html">Object_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac85"></span>AC85</td>
+<td class="instruction">LD ($FE4C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac88"></span>AC88</td>
+<td class="instruction">LD HL,($FEF2)</td>
+<td class="comment-1" rowspan="4">Turn the points to face the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8b"></span>AC8B</td>
+<td class="instruction">SRL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8d"></span>AC8D</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8f"></span>AC8F</td>
+<td class="instruction">CALL <a href="88EA.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac92"></span>AC92</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac93"></span>AC93</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac95"></span>AC95</td>
+<td class="instruction">LD HL,$DEA4</td>
+<td class="comment-1" rowspan="7">Set where the heights are, and where the screen positions go. <span class="register">A</span> holds the number of points after the first four.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac98"></span>AC98</td>
+<td class="instruction">LD ($FE38),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac9b"></span>AC9B</td>
+<td class="instruction">LD HL,$DEDC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac9e"></span>AC9E</td>
+<td class="instruction">LD ($FE3A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aca1"></span>ACA1</td>
+<td class="instruction">LD A,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aca3"></span>ACA3</td>
+<td class="instruction">LD HL,$DC52</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aca6"></span>ACA6</td>
+<td class="instruction">LD ($FE34),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aca9"></span>
+<div class="comments">
+<div class="paragraph">
+The burst is only drawn if the player can see it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aca9"></span>ACA9</td>
+<td class="instruction">CALL <a href="8660.html">Project_Points</a></td>
+<td class="comment-1" rowspan="1">Work out where the points appear on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acac"></span>ACAC</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if the burst can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acad"></span>ACAD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acae"></span>ACAE</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acaf"></span>ACAF</td>
+<td class="instruction">LD HL,$D95C</td>
+<td class="comment-1" rowspan="2">Point *<a href="FE02.html">LineList_Pointer</a> at <a href="D95C.html">Model_ShellBurst_Lines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb2"></span>ACB2</td>
+<td class="instruction">LD ($FE02),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb5"></span>ACB5</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK, and turn the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb7"></span>ACB7</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb9"></span>ACB9</td>
+<td class="instruction">CALL <a href="805C.html">Draw_Lines</a></td>
+<td class="comment-1" rowspan="1">Draw the burst.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acbc"></span>ACBC</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acbd"></span>ACBD</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acbf"></span>ACBF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A122.html">A122</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#aa5d">Map</a></td>
+<td class="next">
+Next: <a href="ACC0.html">ACC0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/43613.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

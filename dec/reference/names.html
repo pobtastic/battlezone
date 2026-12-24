@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Original Names</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Original Names. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Original Names" />
+<meta property="og:description" content="Battlezone: Original Names. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/reference/names.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/reference/names.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Original Names",
+"name": "Battlezone: Original Names",
+"description": "Battlezone: Original Names. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/reference/names.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Original Names"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/reference/names.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="OriginalNames">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Original Names</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#routines">Routines</a></li>
+<li><a href="#variables">Variables</a></li>
+<li><a href="#tables">Tables</a></li>
+<li><a href="#models">Models</a></li>
+<li><a href="#workspaces">Workspaces</a></li>
+</ul>
+<div><span id="routines"></span></div>
+<div class="box box-1">
+<div class="box-title">Routines</div>
+<div class="paragraph">
+These are the names which the author's design notes use for the routines. Some
+of them are now part of a larger routine.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Original Name</th>
+<th colspan="1" rowspan="1">This Disassembly</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SCNTAB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/32768.html">Create_LookupTables</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LNPLT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/32860.html">Draw_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">PERSP</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/34400.html">Project_Points</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MATMLT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/35050.html">Rotate_Points</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">RADAR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/37050.html">Update_Radar</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">KEYIN</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/37170.html">Read_Keyboard</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">ROTAT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/37350.html">Turn_Object</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">POLCO</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/37770.html">Find_Bearing</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MESPR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/37970.html">Draw_PanelImage</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MESER</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38006.html">Clear_PanelImage</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">NUMBA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38028.html">Print_Digit</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SCOPR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38060.html">Add_Score</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">WAVE</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38250.html#38468">Create_Enemy</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSET</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38250.html#38702">Create_Missile</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAUC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38782.html#40205">Play_Game_Saucer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISSILES</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38782.html#40509">Play_Game_Missile</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BULLT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/41250.html">Play_Game_Shells</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBJ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/41250.html#41851">Play_Game_Obstacles</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXPLO</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/43613.html">Draw_Explosions</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">KEMPS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/44350.html">Read_Joystick</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">CRASH</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/44500.html">Destroy_Player</a></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="variables"></span></div>
+<div class="box box-2">
+<div class="box-title">Variables</div>
+<div class="paragraph">
+X is sideways, Y is up and down, and Z is the distance from the player. "HIS" is
+the enemy, so "HBUL" is the enemy's bullet, and "MBUL" is "my bullet".
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Original Name</th>
+<th colspan="1" rowspan="1">This Disassembly</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SP1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65024.html">Stored_StackPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LINCD</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65026.html">LineList_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LNCNT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65028.html">Lines_Remaining</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">X1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65032.html">Line_StartColumn</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">X2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65034.html">Line_EndColumn</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XD</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65036.html">Line_Width</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Y1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65038.html">Line_StartRow</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Y2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65040.html">Line_EndRow</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">YD</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65042.html">Line_Height</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MAX1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65052.html">Enemy_RightEdge</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MIN1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65054.html">Enemy_LeftEdge</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MAX2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65056.html">Obstacle_RightEdge</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MIN2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65058.html">Obstacle_LeftEdge</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LIM1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65060.html">ClearSections_Sides</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LIM2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65062.html">ClearSections_Middle</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LIM3</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65064.html">ObjectSections_Second</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LIM4</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65066.html">ObjectSections_First</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HLCNT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65068.html">Landscape_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SHCNT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65070.html">Landscape_ColumnPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">LIM</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65072.html">ObjectSections_Current</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65074.html">SidewaysPositions_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">YLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65076.html">Heights_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">ZLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65078.html">Distances_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XPERS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65080.html">ScreenColumns_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">YPERS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65082.html">ScreenRows_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XMAX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65084.html">Model_RightEdge</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XMIN</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65086.html">Model_LeftEdge</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">DVCNT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65088.html">Points_ToProject</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XTAB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65090.html">Model_ForwardsPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">ZTAB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65094.html">Model_SidewaysPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MMAT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65096.html">Sine_Pointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XDIS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65098.html">Object_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">ZDIS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65100.html">Object_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MLCNT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65102.html">Counter</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXBLP</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65104.html">Radar_BlipAddress</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXSCN</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65106.html">Radar_SweepPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TRIGA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65108.html">Fire_Pressed</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">KMOV</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65110.html">Player_Movement</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SIGHT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65112.html">Enemy_InGunsight</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SP2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65114.html">Projection_StackPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TURN</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65116.html">Turn_Routine</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65118.html">Tank_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65120.html">Tank_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65122.html">Tank_Direction</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKDIR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65124.html">Tank_Bearing</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKSTR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65126.html">Tank_Move</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKMCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65128.html">Tank_MoveTime</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXST1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65130.html">Active_Objects</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXST2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65132.html">Active_Explosions</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">PRSTA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65134.html">Visible_Objects</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FRAME</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65136.html">Enemy_Timer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">PHASE</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65138.html">Enemy_Count</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">RBEEP</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65140.html">Radar_Sound</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SCORE</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65142.html">Score</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65144.html">Missile_Count</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSMCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65146.html">Missile_Delay</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65148.html">Missile_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISY</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65150.html">Missile_Height</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65152.html">Missile_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">ZIG</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65154.html">Missile_Zigzags</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSTRJ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65156.html">Missile_State</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65158.html">Missile_Direction</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAUX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65166.html">Saucer_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAUZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65168.html">Saucer_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAUOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65170.html">Saucer_Frame</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAMCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65172.html">Saucer_Timer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAVCX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65174.html">Saucer_Speed</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB1X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65176.html">FirstObstacle_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB1Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65178.html">FirstObstacle_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB2X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65180.html">SecondObstacle_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB2Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65182.html">SecondObstacle_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB3X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65184.html">ThirdObstacle_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB3Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65186.html">ThirdObstacle_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB4X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65188.html">FourthObstacle_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB4Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65190.html">FourthObstacle_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65192.html">Obstacle_Direction</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBULX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65196.html">PlayerShell_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBULZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65198.html">PlayerShell_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBLOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65200.html">PlayerShell_Direction</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MYBCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65202.html">PlayerShell_Time</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HBULX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65204.html">EnemyShell_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HBULZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65206.html">EnemyShell_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HBLOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65208.html">EnemyShell_Direction</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HBLCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65210.html">EnemyShell_Time</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG1X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65212.html">FirstPiece_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG1Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65214.html">FirstPiece_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG2X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65216.html">SecondPiece_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG2Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65218.html">SecondPiece_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG3X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65220.html">ThirdPiece_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG3Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65222.html">ThirdPiece_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG4X</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65224.html">FourthPiece_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEG4Z</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65226.html">FourthPiece_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEGX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65228.html">Wreckage_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEGY</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65230.html">Wreckage_Height</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEGZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65232.html">Wreckage_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEGYD</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65234.html">Wreckage_Speed</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEGOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65236.html">Wreckage_Direction</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SEGCT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65238.html">Wreckage_Time</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXDT1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65240.html">Wreckage_FirstSizes</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXDT2</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65242.html">Wreckage_LastSizes</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXDT3</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65244.html">Wreckage_LinesPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXDT4</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65246.html">Wreckage_ForwardsPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXDT5</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65248.html">Wreckage_SidewaysPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXDT6</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65250.html">Wreckage_HeightsPointer</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SHIPS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65252.html">Lives</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">NMAN</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65254.html">ExtraTank_Score</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65256.html">NearestObstacle_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65258.html">NearestObstacle_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">JOYST</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65260.html">Demo_Mode</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXBLX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65262.html">ShellBurst_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXBLZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65264.html">ShellBurst_Distance</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXBOR</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/65266.html">ShellBurst_Direction</a></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="tables"></span></div>
+<div class="box box-1">
+<div class="box-title">Tables</div>
+<div class="paragraph">
+The tables which the drawing uses.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Original Name</th>
+<th colspan="1" rowspan="1">This Disassembly</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">RADARDATA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/25344.html">Graphics_RadarSweep</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HILLDATA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/26880.html">Graphics_Landscape</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TANDATA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/31488.html">Table_Arctangent</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MATDATA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/31744.html">Table_SineCosine</a></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="models"></span></div>
+<div class="box box-2">
+<div class="box-title">Models</div>
+<div class="paragraph">
+"VU" is short for "view". Each view is a list of the lines which can be seen
+from one side. The tanks, the missile and the shells all point along the X axis
+before they're turned, so their X positions are called "Forwards" here.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Original Name</th>
+<th colspan="1" rowspan="1">This Disassembly</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TANK VUA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53248.html">Model_Tank_Lines_Right</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TANK VUB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53330.html">Model_Tank_Lines_FrontRight</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TANK VUC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53468.html">Model_Tank_Lines_Front</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TANK VUD</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53558.html">Model_Tank_Lines_FrontLeft</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TANK VUE</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53696.html">Model_Tank_Lines_Left</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">STNK VUB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53778.html">Model_SuperTank_Lines_Right</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">STNK VUC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53876.html">Model_SuperTank_Lines_Front</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">STNK VUD</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/53974.html">Model_SuperTank_Lines_Left</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAUVU</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54072.html">Model_Saucer_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISS VUA</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54162.html">Model_Missile_Lines_Right</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISS VUB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54236.html">Model_Missile_Lines_Front</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MISS VUC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54334.html">Model_Missile_Lines_Left</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBLVU</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54408.html">Model_Shell_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB1VU, OB2VU</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54434.html">Model_Cube_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB3VU</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54612.html">Model_Pyramid_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OB4VU</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54774.html">Model_LowBlock_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKEXV</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54968.html">Model_TankWreckage_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAEXV</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55244.html">Model_SaucerWreckage_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSEXV</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55472.html">Model_MissileWreckage_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBEXV</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55644.html">Model_ShellBurst_Lines</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TXTAB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55690.html">Model_Tank_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">STXTB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55722.html">Model_SuperTank_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSXTB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55746.html">Model_Missile_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BULXT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55760.html">Model_Shell_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBXTB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55768.html">Model_Obstacle_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKEXX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55782.html">Model_TankWreckage_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAEXX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55838.html">Model_SaucerWreckage_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSEXX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55878.html">Model_MissileWreckage_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BLEXX</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55914.html">Model_ShellBurst_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TZTAB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55934.html">Model_Tank_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">STZTB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55966.html">Model_SuperTank_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSZTB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55990.html">Model_Missile_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BULZT</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56004.html">Model_Shell_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBZTB</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56012.html">Model_Obstacle_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKEXZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56026.html">Model_TankWreckage_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAEXZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56082.html">Model_SaucerWreckage_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSEXZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56122.html">Model_MissileWreckage_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BLEXZ</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56158.html">Model_ShellBurst_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKYLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56178.html">Model_Tank_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">STYLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56210.html">Model_SuperTank_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSYLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56234.html">Model_Missile_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BULYL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56248.html">Model_Shell_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBYLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56256.html">Model_Obstacle_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TKEXYL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56270.html">Model_TankWreckage_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SAEXYL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56326.html">Model_SaucerWreckage_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSEXYL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56366.html">Model_MissileWreckage_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BLEXYL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56402.html">Model_ShellBurst_Heights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SXLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56422.html">Model_Saucer_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SZLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56470.html">Model_Saucer_Forwards</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SYLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56518.html">Model_Saucer_Heights</a></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="workspaces"></span></div>
+<div class="box box-1">
+<div class="box-title">Workspaces</div>
+<div class="paragraph">
+Where the points are kept while they're being drawn.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Original Name</th>
+<th colspan="1" rowspan="1">This Disassembly</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TXLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html">Workspace_Sideways</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSXLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html#56586">Workspace_Sideways_Missile</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBLXL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html#56600">Workspace_Sideways_PlayerShell</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HBLXL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html#56608">Workspace_Sideways_EnemyShell</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBXLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html#56616">Workspace_Sideways_Obstacle</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXXLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html#56630">Workspace_Sideways_Wreckage</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXBXL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56530.html#56686">Workspace_Sideways_ShellBurst</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">TZLOC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html">Workspace_Distances</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MSZLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html#56762">Workspace_Distances_Missile</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MBLZL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html#56776">Workspace_Distances_PlayerShell</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">HBLZL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html#56784">Workspace_Distances_EnemyShell</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">OBZLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html#56792">Workspace_Distances_Obstacle</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXZLC</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html#56806">Workspace_Distances_Wreckage</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EXBZL</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56706.html#56862">Workspace_Distances_ShellBurst</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SXLC1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56882.html">Workspace_MovingPoints</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SZLC1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56882.html#56894">Workspace_MovingPoints_SaucerDistances</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">MYLC1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56882.html#56906">Workspace_MovingPoints_MissileHeights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">SGYL1</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56882.html#56920">Workspace_MovingPoints_WreckageHeights</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">XPERS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/56976.html">Workspace_ScreenColumns</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">YPERS</td>
+<td class="" colspan="1" rowspan="1"><a href="../asm/57032.html">Workspace_ScreenRows</a></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../reference/names.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

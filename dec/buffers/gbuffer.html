@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Battlezone: Game status buffer</title>
+<title>Battlezone: Game Status Buffer</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Battlezone: Game status buffer. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Battlezone: Game status buffer" />
-<meta property="og:description" content="Battlezone: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Battlezone: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Game Status Buffer" />
+<meta property="og:description" content="Battlezone: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/buffers/gbuffer.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Battlezone: Game status buffer",
-"name": "Battlezone: Game status buffer",
-"description": "Battlezone: Game status buffer. Complete ZX Spectrum RAM disassembly.",
+"headline": "Battlezone: Game Status Buffer",
+"name": "Battlezone: Game Status Buffer",
+"description": "Battlezone: Game Status Buffer. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer"
+"name": "Game Status Buffer"
 ,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/buffers/gbuffer.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <div class="map-intro"></div>
@@ -90,11 +90,458 @@
 <th>Description</th>
 </tr>
 <tr>
-<td class="map-g"><span id="65074"></span><a href="../asm/65074.html">65074</a></td>
+<td class="map-g"><span id="56530"></span><a href="../asm/56530.html">56530</a></td>
+<td class="map-length">176</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56530.html">Sideways Positions</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the sideways position of every point which is being drawn. Each kind of object has its own part of this, and some of the positions are kept for the next time around the main loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="56706"></span><a href="../asm/56706.html">56706</a></td>
+<td class="map-length">176</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56706.html">Distances</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the distance of every point which is being drawn, in the same layout as <a href="../asm/56530.html">Workspace_Sideways</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="56882"></span><a href="../asm/56882.html">56882</a></td>
+<td class="map-length">94</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56882.html">Moving Points</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the positions and distances of the saucer, and the heights of the missile and of any wreckage. These all move without being turned.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="56976"></span><a href="../asm/56976.html">56976</a></td>
+<td class="map-length">56</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56976.html">Screen Columns</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the horizontal screen position of each point, for <a href="../asm/32860.html">Draw_Lines</a> to draw lines between.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="57032"></span><a href="../asm/57032.html">57032</a></td>
+<td class="map-length">56</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/57032.html">Screen Rows</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the vertical screen position of each point, for <a href="../asm/32860.html">Draw_Lines</a> to draw lines between.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63232"></span><a href="../asm/63232.html">63232</a></td>
+<td class="map-length">16</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63232.html">High Scores</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The 8 best scores, in thousands of points. These are decimal.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63248"></span><a href="../asm/63248.html">63248</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63248.html">High Scores Overflow</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the score which drops off the bottom of the table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63250"></span><a href="../asm/63250.html">63250</a></td>
+<td class="map-length">16</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63250.html">High Score Initials</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The initials for each of the high scores. Each letter is five bits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63266"></span><a href="../asm/63266.html">63266</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63266.html">Initials Overflow</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the initials which drop off the bottom of the table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63282"></span><a href="../asm/63282.html">63282</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63282.html">Joystick Missing</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 243 once <a href="../asm/44350.html">Read_Joystick</a> has found that there's no joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63488"></span><a href="../asm/63488.html">63488</a></td>
+<td class="map-length">384</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63488.html">Row Addresses</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The buffer address for each of the 192 rows. Created by <a href="../asm/32768.html">Create_LookupTables</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="64000"></span><a href="../asm/64000.html">64000</a></td>
+<td class="map-length">512</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/64000.html">Columns (Rightwards)</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column and the pixel for each of the 256 positions across the screen. Created by <a href="../asm/32768.html">Create_LookupTables</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="64512"></span><a href="../asm/64512.html">64512</a></td>
+<td class="map-length">512</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/64512.html">Columns (Leftwards)</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The same as <a href="../asm/64000.html">Table_Columns_Right</a>, but with each pair of bytes swapped. Created by <a href="../asm/32768.html">Create_LookupTables</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65024"></span><a href="../asm/65024.html">65024</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65024.html">Stored Stack Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Keeps the stack pointer safe while it's being used to read or write data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65026"></span><a href="../asm/65026.html">65026</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65026.html">Line List Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the next line for <a href="../asm/32860.html">Draw_Lines</a> to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65028"></span><a href="../asm/65028.html">65028</a></td>
 <td class="map-length">4</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65074.html">Game status buffer entry at FE32</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65028.html">Lines Remaining</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of lines which are left to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65032"></span><a href="../asm/65032.html">65032</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65032.html">Line Start Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The horizontal position of the top of the line which is being drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65034"></span><a href="../asm/65034.html">65034</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65034.html">Line End Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The horizontal position of the bottom of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65036"></span><a href="../asm/65036.html">65036</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65036.html">Line Width</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65038"></span><a href="../asm/65038.html">65038</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65038.html">Line Start Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The vertical position of the top of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65040"></span><a href="../asm/65040.html">65040</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65040.html">Line End Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The vertical position of the bottom of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65042"></span><a href="../asm/65042.html">65042</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65042.html">Line Height</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The height of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65044"></span><a href="../asm/65044.html">65044</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65044.html">Temporary Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used at the end of a game, for the blood and the high scores.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65046"></span><a href="../asm/65046.html">65046</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65046.html">Current Initial</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The letter being shown, and then which of the three initials it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65048"></span><a href="../asm/65048.html">65048</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65048.html">Entered Initials</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The initials which have been entered so far.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65052"></span><a href="../asm/65052.html">65052</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65052.html">Enemy Right Edge</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The right edge of the enemy on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65054"></span><a href="../asm/65054.html">65054</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65054.html">Enemy Left Edge</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The left edge of the enemy on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65056"></span><a href="../asm/65056.html">65056</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65056.html">Obstacle Right Edge</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The right edge of the nearest obstacle on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65058"></span><a href="../asm/65058.html">65058</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65058.html">Obstacle Left Edge</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The left edge of the nearest obstacle on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65060"></span><a href="../asm/65060.html">65060</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65060.html">Clear Side Sections</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of clear columns on the left of the view, and then on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65062"></span><a href="../asm/65062.html">65062</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65062.html">Clear Middle Section</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width of the clear section between two objects, and then the column it starts at.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65064"></span><a href="../asm/65064.html">65064</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65064.html">Second Object Section</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width of the second section which is behind an object, and then the column it starts at.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65066"></span><a href="../asm/65066.html">65066</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65066.html">First Object Section</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width of the first section which is behind an object, and then the column it starts at.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65068"></span><a href="../asm/65068.html">65068</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65068.html">Landscape Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the column of <a href="../asm/26880.html">Graphics_Landscape</a> which is at the left of the view.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65070"></span><a href="../asm/65070.html">65070</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65070.html">Landscape Column Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the column which <a href="../asm/36691.html">Draw_Landscape_BehindObjects</a> is drawing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65072"></span><a href="../asm/65072.html">65072</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65072.html">Current Object Section</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The section which <a href="../asm/36691.html">Draw_Landscape_BehindObjects</a> is drawing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65074"></span><a href="../asm/65074.html">65074</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65074.html">Sideways Positions Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the sideways positions of the points of a model.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65076"></span><a href="../asm/65076.html">65076</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65076.html">Heights Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the heights of the points of a model.
+</div>
 </div>
 </td>
 </tr>
@@ -102,17 +549,59 @@
 <td class="map-g"><span id="65078"></span><a href="../asm/65078.html">65078</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65078.html">Game status buffer entry at FE36</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65078.html">Distances Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the distances of the points of a model.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65080"></span><a href="../asm/65080.html">65080</a></td>
-<td class="map-length">8</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65080.html">Game status buffer entry at FE38</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65080.html">Screen Columns Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to where <a href="../asm/34400.html">Project_Points</a> stores its horizontal screen positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65082"></span><a href="../asm/65082.html">65082</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65082.html">Screen Rows Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to where <a href="../asm/34400.html">Project_Points</a> stores its vertical screen positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65084"></span><a href="../asm/65084.html">65084</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65084.html">Model Right Edge</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The right edge of the last model on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65086"></span><a href="../asm/65086.html">65086</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65086.html">Model Left Edge</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The left edge of the last model on the screen.
+</div>
 </div>
 </td>
 </tr>
@@ -120,8 +609,11 @@
 <td class="map-g"><span id="65088"></span><a href="../asm/65088.html">65088</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65088.html">Game status buffer entry at FE40</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65088.html">Points To Project</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of points for <a href="../asm/34400.html">Project_Points</a>, not counting the first four.
+</div>
 </div>
 </td>
 </tr>
@@ -129,35 +621,155 @@
 <td class="map-g"><span id="65090"></span><a href="../asm/65090.html">65090</a></td>
 <td class="map-length">4</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65090.html">Game status buffer entry at FE42</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65090.html">Model Forwards Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the first list of positions for a model.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65094"></span><a href="../asm/65094.html">65094</a></td>
-<td class="map-length">8</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65094.html">Game status buffer entry at FE46</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65094.html">Model Sideways Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the second list of positions for a model.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65096"></span><a href="../asm/65096.html">65096</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65096.html">Sine Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the sine in <a href="../asm/31744.html">Table_SineCosine</a> which <a href="../asm/35050.html">Rotate_Points</a> is using.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65098"></span><a href="../asm/65098.html">65098</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65098.html">Object Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the object which is being turned.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65100"></span><a href="../asm/65100.html">65100</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65100.html">Object Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the object which is being turned.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65102"></span><a href="../asm/65102.html">65102</a></td>
-<td class="map-length">12</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65102.html">Game status buffer entry at FE4E</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65102.html">Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts points, notes or movements.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65104"></span><a href="../asm/65104.html">65104</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65104.html">Radar Blip Address</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The screen address where the enemy was last plotted on the radar.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65106"></span><a href="../asm/65106.html">65106</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65106.html">Radar Sweep Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the current frame in <a href="../asm/25344.html">Graphics_RadarSweep</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65108"></span><a href="../asm/65108.html">65108</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65108.html">Fire Pressed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the player presses fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65110"></span><a href="../asm/65110.html">65110</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65110.html">Player Movement</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The player's movement, from <a href="../asm/37170.html">Read_Keyboard</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65112"></span><a href="../asm/65112.html">65112</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65112.html">Enemy In Gunsight</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when an enemy is in the gunsight.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65114"></span><a href="../asm/65114.html">65114</a></td>
-<td class="map-length">4</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65114.html">Game status buffer entry at FE5A</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65114.html">Projection Stack Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Keeps the position in the list of screen positions when a model can't be seen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65116"></span><a href="../asm/65116.html">65116</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65116.html">Turn Routine</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The address of the routine for <a href="../asm/37350.html">Turn_Object</a> to use.
+</div>
 </div>
 </td>
 </tr>
@@ -165,8 +777,11 @@
 <td class="map-g"><span id="65118"></span><a href="../asm/65118.html">65118</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65118.html">Game status buffer entry at FE5E</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65118.html">Tank Sideways</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the tank, or of the super tank.
+</div>
 </div>
 </td>
 </tr>
@@ -174,26 +789,119 @@
 <td class="map-g"><span id="65120"></span><a href="../asm/65120.html">65120</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65120.html">Game status buffer entry at FE60</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65120.html">Tank Distance</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The distance to the tank.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65122"></span><a href="../asm/65122.html">65122</a></td>
-<td class="map-length">6</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65122.html">Game status buffer entry at FE62</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65122.html">Tank Direction</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The direction the tank is facing. A complete turn is 512.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65124"></span><a href="../asm/65124.html">65124</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65124.html">Tank Bearing</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction from the player to the tank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65126"></span><a href="../asm/65126.html">65126</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65126.html">Tank Move</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+What the tank is doing. Bit 7 is set if it's coming for the player, bit 6 for driving straight ahead, bit 5 for reversing, and bits 3 and 4 for turning.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65128"></span><a href="../asm/65128.html">65128</a></td>
-<td class="map-length">12</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65128.html">Game status buffer entry at FE68</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65128.html">Tank Move Time</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How long is left before the tank picks another move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65130"></span><a href="../asm/65130.html">65130</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65130.html">Active Objects</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Bit 7 is set if there's a tank, bit 6 for a super tank, bit 5 for a saucer, bit 4 for a missile, bit 3 for the player's shell, and bit 2 for the enemy's shell. Bits 0 and 1 are the kind of obstacle which is in view.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65132"></span><a href="../asm/65132.html">65132</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65132.html">Active Explosions</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The objects which are exploding, using the same bits as <a href="../asm/65130.html">Active_Objects</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65134"></span><a href="../asm/65134.html">65134</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65134.html">Visible Objects</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The objects which can be seen, using the same bits as <a href="../asm/65130.html">Active_Objects</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65136"></span><a href="../asm/65136.html">65136</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65136.html">Enemy Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many frames the current enemy has been around for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65138"></span><a href="../asm/65138.html">65138</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65138.html">Enemy Count</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts the enemies, up to 25, and then starts again from zero. The higher this is, the quicker the enemies are to pick their next move.
+</div>
 </div>
 </td>
 </tr>
@@ -201,42 +909,738 @@
 <td class="map-g"><span id="65140"></span><a href="../asm/65140.html">65140</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65140.html">Game status buffer entry at FE74</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65140.html">Radar Sound</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The value to send to the speaker, which makes a sound when the radar's sweep passes over an enemy.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65142"></span><a href="../asm/65142.html">65142</a></td>
-<td class="map-length">110</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65142.html">Game status buffer entry at FE76</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65142.html">Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The player's score in thousands of points. This is decimal.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65144"></span><a href="../asm/65144.html">65144</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65144.html">Missile Count</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of missiles so far.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65146"></span><a href="../asm/65146.html">65146</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65146.html">Missile Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left before the missile can change direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65148"></span><a href="../asm/65148.html">65148</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65148.html">Missile Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the missile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65150"></span><a href="../asm/65150.html">65150</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65150.html">Missile Height</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The height of the missile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65152"></span><a href="../asm/65152.html">65152</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65152.html">Missile Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the missile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65154"></span><a href="../asm/65154.html">65154</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65154.html">Missile Zigzags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One less than the number of times the missile can still zigzag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65156"></span><a href="../asm/65156.html">65156</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65156.html">Missile State</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+What the missile is doing. Bit 7 is set when it's falling, and bit 2 when it's climbing. Bits 3 to 6 are for the steps of a zigzag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65158"></span><a href="../asm/65158.html">65158</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65158.html">Missile Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction the missile is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65160"></span><a href="../asm/65160.html">65160</a></td>
+<td class="map-length">6</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65160.html">Missile Flicker</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Swaps between two values, to make the missile flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65166"></span><a href="../asm/65166.html">65166</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65166.html">Saucer Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the saucer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65168"></span><a href="../asm/65168.html">65168</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65168.html">Saucer Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the saucer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65170"></span><a href="../asm/65170.html">65170</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65170.html">Saucer Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The frame of the saucer's animation. This is also the angle of the second word in the game's title.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65172"></span><a href="../asm/65172.html">65172</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65172.html">Saucer Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left before the saucer changes its speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65174"></span><a href="../asm/65174.html">65174</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65174.html">Saucer Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the saucer moves sideways each time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65176"></span><a href="../asm/65176.html">65176</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65176.html">First Obstacle Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the first obstacle, which is a cube.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65178"></span><a href="../asm/65178.html">65178</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65178.html">First Obstacle Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the first obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65180"></span><a href="../asm/65180.html">65180</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65180.html">Second Obstacle Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the second obstacle, which is also a cube.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65182"></span><a href="../asm/65182.html">65182</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65182.html">Second Obstacle Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the second obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65184"></span><a href="../asm/65184.html">65184</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65184.html">Third Obstacle Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the third obstacle, which is a pyramid.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65186"></span><a href="../asm/65186.html">65186</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65186.html">Third Obstacle Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the third obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65188"></span><a href="../asm/65188.html">65188</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65188.html">Fourth Obstacle Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the fourth obstacle, which is the low block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65190"></span><a href="../asm/65190.html">65190</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65190.html">Fourth Obstacle Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the fourth obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65192"></span><a href="../asm/65192.html">65192</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65192.html">Obstacle Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction which all of the obstacles are facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65196"></span><a href="../asm/65196.html">65196</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65196.html">Player Shell Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the player's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65198"></span><a href="../asm/65198.html">65198</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65198.html">Player Shell Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the player's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65200"></span><a href="../asm/65200.html">65200</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65200.html">Player Shell Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction the player's shell is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65202"></span><a href="../asm/65202.html">65202</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65202.html">Player Shell Time</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left before the player's shell bursts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65204"></span><a href="../asm/65204.html">65204</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65204.html">Enemy Shell Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the enemy's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65206"></span><a href="../asm/65206.html">65206</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65206.html">Enemy Shell Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the enemy's shell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65208"></span><a href="../asm/65208.html">65208</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65208.html">Enemy Shell Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction the enemy's shell is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65210"></span><a href="../asm/65210.html">65210</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65210.html">Enemy Shell Time</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left before the enemy's shell bursts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65212"></span><a href="../asm/65212.html">65212</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65212.html">First Piece Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the first piece of wreckage has moved sideways.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65214"></span><a href="../asm/65214.html">65214</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65214.html">First Piece Forwards</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the first piece of wreckage has moved forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65216"></span><a href="../asm/65216.html">65216</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65216.html">Second Piece Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the second piece of wreckage has moved sideways.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65218"></span><a href="../asm/65218.html">65218</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65218.html">Second Piece Forwards</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the second piece of wreckage has moved forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65220"></span><a href="../asm/65220.html">65220</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65220.html">Third Piece Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the third piece of wreckage has moved sideways.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65222"></span><a href="../asm/65222.html">65222</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65222.html">Third Piece Forwards</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the third piece of wreckage has moved forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65224"></span><a href="../asm/65224.html">65224</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65224.html">Fourth Piece Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the fourth piece of wreckage has moved sideways.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65226"></span><a href="../asm/65226.html">65226</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65226.html">Fourth Piece Forwards</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the fourth piece of wreckage has moved forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65228"></span><a href="../asm/65228.html">65228</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65228.html">Wreckage Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the centre of the wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65230"></span><a href="../asm/65230.html">65230</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65230.html">Wreckage Height</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The height of the wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65232"></span><a href="../asm/65232.html">65232</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65232.html">Wreckage Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the centre of the wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65234"></span><a href="../asm/65234.html">65234</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65234.html">Wreckage Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How fast the wreckage is moving up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65236"></span><a href="../asm/65236.html">65236</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65236.html">Wreckage Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction the wreckage is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65238"></span><a href="../asm/65238.html">65238</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65238.html">Wreckage Time</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left before the wreckage disappears.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65240"></span><a href="../asm/65240.html">65240</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65240.html">First Wreckage Sizes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of points in each of the first two pieces of wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65242"></span><a href="../asm/65242.html">65242</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65242.html">Last Wreckage Sizes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of points in each of the last two pieces of wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65244"></span><a href="../asm/65244.html">65244</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65244.html">Wreckage Lines Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the lines of the wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65246"></span><a href="../asm/65246.html">65246</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65246.html">Wreckage Forwards Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the first list of positions for the wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65248"></span><a href="../asm/65248.html">65248</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65248.html">Wreckage Sideways Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the second list of positions for the wreckage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65250"></span><a href="../asm/65250.html">65250</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65250.html">Wreckage Heights Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the heights of the wreckage.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="65252"></span><a href="../asm/65252.html">65252</a></td>
-<td class="map-length">1</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65252.html">Lives</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of tanks the player has left.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="map-g"><span id="65253"></span><a href="../asm/65253.html">65253</a></td>
-<td class="map-length">66</td>
+<td class="map-g"><span id="65254"></span><a href="../asm/65254.html">65254</a></td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65253.html">Game status buffer entry at FEE5</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65254.html">Extra Tank Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The score which the player needs for the next extra tank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65256"></span><a href="../asm/65256.html">65256</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65256.html">Nearest Obstacle Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of the nearest obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65258"></span><a href="../asm/65258.html">65258</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65258.html">Nearest Obstacle Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to the nearest obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65260"></span><a href="../asm/65260.html">65260</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65260.html">Demo Mode</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The top bit is set while the demo is running.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65262"></span><a href="../asm/65262.html">65262</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65262.html">Shell Burst Sideways</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sideways position of a shell which has just burst.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65264"></span><a href="../asm/65264.html">65264</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65264.html">Shell Burst Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance to a shell which has just burst.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65266"></span><a href="../asm/65266.html">65266</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65266.html">Shell Burst Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction which the shell was facing.
+</div>
 </div>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../../buffers/gbuffer.html">Switch to hexadecimal</a>.</div>

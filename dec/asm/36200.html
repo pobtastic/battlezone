@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 36200</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 36200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 36200" />
+<meta property="og:description" content="Battlezone: Routine at 36200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/36200.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/36200.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 36200",
+"name": "Battlezone: Routine at 36200",
+"description": "Battlezone: Routine at 36200. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/36200.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36200"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/36200.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36036.html">36036</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36200">Map</a></td>
+<td class="next">
+Next: <a href="36360.html">36360</a>
+</td>
+</tr>
+</table>
+<div class="description">36200: Find Clear Sections</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="41250.html">Play_Game_Shells</a> and <a href="44500.html">Destroy_Player</a>.
+</div>
+<div class="paragraph">
+The landscape can be copied quickly where there's nothing in front of it. This finds the columns which are to the left of, between, and to the right of the enemy and the nearest obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections</td>
+<td class="address-2"><span id="36200"></span>36200</td>
+<td class="instruction">LD HL,(65052)</td>
+<td class="comment-1" rowspan="3">Fetch the right edge of the enemy, relative to the left of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36203"></span>36203</td>
+<td class="instruction">LD DE,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36206"></span>36206</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36207"></span>36207</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="9">Convert this to a column in <span class="register">B</span>, and jump to <a href="36200.html#36226">Find_ClearSections_EnemyLeft</a> if it's on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36208"></span>36208</td>
+<td class="instruction">AND %11111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36210"></span>36210</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36211"></span>36211</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36212"></span>36212</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36213"></span>36213</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36214"></span>36214</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36215"></span>36215</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36216"></span>36216</td>
+<td class="instruction">JP Z,<a href="36200.html#36226">Find_ClearSections_EnemyLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36219"></span>
+<div class="comments">
+<div class="paragraph">
+Use an impossible column if the edge is outside of the view.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36219"></span>36219</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36200.html#36226">Find_ClearSections_EnemyLeft</a> if the edge is off the right of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36221"></span>36221</td>
+<td class="instruction">JP P,<a href="36200.html#36226">Find_ClearSections_EnemyLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36224"></span>36224</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">The edge is off the left of the view.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36226"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the left edge of the enemy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_EnemyLeft</td>
+<td class="address-2"><span id="36226"></span>36226</td>
+<td class="instruction">LD HL,(65054)</td>
+<td class="comment-1" rowspan="11">Convert the left edge to a column in <span class="register">C</span>, and jump to <a href="36200.html#36249">Find_ClearSections_ObstacleRight</a> if it's on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36229"></span>36229</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36230"></span>36230</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36231"></span>36231</td>
+<td class="instruction">AND %11111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36233"></span>36233</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36234"></span>36234</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36235"></span>36235</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36236"></span>36236</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36237"></span>36237</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36238"></span>36238</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36239"></span>36239</td>
+<td class="instruction">JP Z,<a href="36200.html#36249">Find_ClearSections_ObstacleRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36242"></span>36242</td>
+<td class="instruction">LD C,32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36200.html#36249">Find_ClearSections_ObstacleRight</a> if the edge is off the right of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36244"></span>36244</td>
+<td class="instruction">JP P,<a href="36200.html#36249">Find_ClearSections_ObstacleRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36247"></span>36247</td>
+<td class="instruction">LD C,255</td>
+<td class="comment-1" rowspan="1">The edge is off the left of the view.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36249"></span>
+<div class="comments">
+<div class="paragraph">
+Next is the right edge of the obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_ObstacleRight</td>
+<td class="address-2"><span id="36249"></span>36249</td>
+<td class="instruction">LD HL,(65056)</td>
+<td class="comment-1" rowspan="11">Convert the right edge to a column in <span class="register">L</span>, and jump to <a href="36200.html#36272">Find_ClearSections_ObstacleLeft</a> if it's on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36252"></span>36252</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36253"></span>36253</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36254"></span>36254</td>
+<td class="instruction">AND %11111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36256"></span>36256</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36257"></span>36257</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36258"></span>36258</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36259"></span>36259</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36260"></span>36260</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36261"></span>36261</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36262"></span>36262</td>
+<td class="instruction">JP Z,<a href="36200.html#36272">Find_ClearSections_ObstacleLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36265"></span>36265</td>
+<td class="instruction">LD L,32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36200.html#36272">Find_ClearSections_ObstacleLeft</a> if the edge is off the right of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36267"></span>36267</td>
+<td class="instruction">JP P,<a href="36200.html#36272">Find_ClearSections_ObstacleLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36270"></span>36270</td>
+<td class="instruction">LD L,255</td>
+<td class="comment-1" rowspan="1">The edge is off the left of the view.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36272"></span>
+<div class="comments">
+<div class="paragraph">
+Last is the left edge of the obstacle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_ObstacleLeft</td>
+<td class="address-2"><span id="36272"></span>36272</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="13">Convert the left edge to a column in <span class="register">E</span>, with the right edge in <span class="register">D</span>, and jump to <a href="36200.html#36297">Find_ClearSections_SortObjects</a> if it's on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36273"></span>36273</td>
+<td class="instruction">LD HL,(65058)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36276"></span>36276</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36277"></span>36277</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36278"></span>36278</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36279"></span>36279</td>
+<td class="instruction">AND %11111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36281"></span>36281</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36282"></span>36282</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36283"></span>36283</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36284"></span>36284</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36285"></span>36285</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36286"></span>36286</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36287"></span>36287</td>
+<td class="instruction">JP Z,<a href="36200.html#36297">Find_ClearSections_SortObjects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36290"></span>36290</td>
+<td class="instruction">LD E,32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36200.html#36297">Find_ClearSections_SortObjects</a> if the edge is off the right of the view.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36292"></span>36292</td>
+<td class="instruction">JP P,<a href="36200.html#36297">Find_ClearSections_SortObjects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36295"></span>36295</td>
+<td class="instruction">LD E,255</td>
+<td class="comment-1" rowspan="1">The edge is off the left of the view.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36297"></span>
+<div class="comments">
+<div class="paragraph">
+Put whichever object is furthest left into <span class="register">BC</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_SortObjects</td>
+<td class="address-2"><span id="36297"></span>36297</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="36200.html#36307">Find_ClearSections_FirstWidth</a> if they're already in order.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36298"></span>36298</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36299"></span>36299</td>
+<td class="instruction">JP P,<a href="36200.html#36307">Find_ClearSections_FirstWidth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36302"></span>36302</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="5">Swap the two objects over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36303"></span>36303</td>
+<td class="instruction">LD D,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36304"></span>36304</td>
+<td class="instruction">LD E,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36305"></span>36305</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36306"></span>36306</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36307"></span>
+<div class="comments">
+<div class="paragraph">
+Everything to the left of the first object is clear.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_FirstWidth</td>
+<td class="address-2"><span id="36307"></span>36307</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Make sure that the first width isn't negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36308"></span>36308</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36309"></span>36309</td>
+<td class="instruction">JP P,<a href="36200.html#36313">Find_ClearSections_TestOverlap</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36312"></span>36312</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_TestOverlap</td>
+<td class="address-2"><span id="36313"></span>36313</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="36200.html#36331">Find_ClearSections_SeparateObjects</a> if the second object finishes further right than the first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36314"></span>36314</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36315"></span>36315</td>
+<td class="instruction">JP P,<a href="36200.html#36331">Find_ClearSections_SeparateObjects</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36318"></span>
+<div class="comments">
+<div class="paragraph">
+The second object is hidden within the first, so there's no gap between them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36318"></span>36318</td>
+<td class="instruction">LD A,31</td>
+<td class="comment-1" rowspan="5">Find the clear width to the right of the first object, and jump to <a href="36200.html#36351">Find_ClearSections_Store</a> if it's valid.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36320"></span>36320</td>
+<td class="instruction">LD E,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36322"></span>36322</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36323"></span>36323</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36324"></span>36324</td>
+<td class="instruction">JP P,<a href="36200.html#36351">Find_ClearSections_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36327"></span>36327</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Make the width zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36328"></span>36328</td>
+<td class="instruction">JP <a href="36200.html#36351">Find_ClearSections_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36200.html#36351">Find_ClearSections_Store</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36331"></span>
+<div class="comments">
+<div class="paragraph">
+There are two separate objects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_SeparateObjects</td>
+<td class="address-2"><span id="36331"></span>36331</td>
+<td class="instruction">LD A,31</td>
+<td class="comment-1" rowspan="5">Find the clear width to the right of the second object, and don't let it be negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36333"></span>36333</td>
+<td class="instruction">SUB D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36334"></span>36334</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36335"></span>36335</td>
+<td class="instruction">JP P,<a href="36200.html#36339">Find_ClearSections_GapWidth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36338"></span>36338</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_GapWidth</td>
+<td class="address-2"><span id="36339"></span>36339</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="5">Find the width of the gap between the objects, and don't let it be negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36340"></span>36340</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36341"></span>36341</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36342"></span>36342</td>
+<td class="instruction">JP P,<a href="36200.html#36346">Find_ClearSections_GapStart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36345"></span>36345</td>
+<td class="instruction">SUB A</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_GapStart</td>
+<td class="address-2"><span id="36346"></span>36346</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="5">Set where the gap starts, and put the widths into the right registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36347"></span>36347</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36348"></span>36348</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36349"></span>36349</td>
+<td class="instruction">LD B,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36350"></span>36350</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36351"></span>
+<div class="comments">
+<div class="paragraph">
+All of the clear sections are known, so keep them for <a href="36360.html">Find_Landscape_BehindObjects</a> and <a href="36408.html">Draw_Landscape</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ClearSections_Store</td>
+<td class="address-2"><span id="36351"></span>36351</td>
+<td class="instruction">LD (65060),BC</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="65060.html">ClearSections_Sides</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36355"></span>36355</td>
+<td class="instruction">LD (65062),DE</td>
+<td class="comment-1" rowspan="1">Store the result at *<a href="65062.html">ClearSections_Middle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36359"></span>36359</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36036.html">36036</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36200">Map</a></td>
+<td class="next">
+Next: <a href="36360.html">36360</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../../asm/8D68.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

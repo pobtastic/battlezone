@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Battlezone: Routine at 8E38</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Battlezone: Routine at 8E38. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Battlezone: Routine at 8E38" />
+<meta property="og:description" content="Battlezone: Routine at 8E38. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/battlezone/asm/8E38.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/battlezone/asm/8E38.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Battlezone: Routine at 8E38",
+"name": "Battlezone: Routine at 8E38",
+"description": "Battlezone: Routine at 8E38. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Battlezone",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/8E38.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Battlezone"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8E38"
+,"item": "https://skoolkit.arcadegeek.co.uk/battlezone/asm/8E38.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8E08.html">8E08</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8e38">Map</a></td>
+<td class="next">
+Next: <a href="8F53.html">8F53</a>
+</td>
+</tr>
+</table>
+<div class="description">8E38: Draw Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A122.html">Play_Game_Shells</a> and <a href="ADD4.html">Destroy_Player</a>.
+</div>
+<div class="paragraph">
+Copies the landscape for the clear sections found by <a href="8D68.html">Find_ClearSections</a>, and then draws the horizon beneath it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e38"></span>
+<div class="comments">
+<div class="paragraph">
+The stack pointer is used to read the landscape, two bytes at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape</td>
+<td class="address-2"><span id="8e38"></span>8E38</td>
+<td class="instruction">LD ($FE00),SP</td>
+<td class="comment-1" rowspan="2">Point <span class="register">SP</span> at the landscape, starting from the direction which the player is facing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3c"></span>8E3C</td>
+<td class="instruction">LD SP,($FE2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e40"></span>8E40</td>
+<td class="instruction">LD BC,($FE24)</td>
+<td class="comment-1" rowspan="2">Fetch the width of the clear section on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e44"></span>8E44</td>
+<td class="instruction">INC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e45"></span>8E45</td>
+<td class="instruction">LD L,$40</td>
+<td class="comment-1" rowspan="1">Start at the left of the view.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e47"></span>
+<div class="comments">
+<div class="paragraph">
+Each column is two tiles, one above the other.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_Left</td>
+<td class="address-2"><span id="8e47"></span>8E47</td>
+<td class="instruction">RES 5,L</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the top of the column in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e49"></span>8E49</td>
+<td class="instruction">LD H,$E7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4b"></span>8E4B</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E38.html#8e7d">Draw_Landscape_StartRight</a> if the section is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4c"></span>8E4C</td>
+<td class="instruction">JP M,<a href="8E38.html#8e7d">Draw_Landscape_StartRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e4f"></span>
+<div class="comments">
+<div class="paragraph">
+The buffer's rows are 0100 bytes apart, so each tile is copied straight down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4f"></span>8E4F</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="19">Copy the top tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e50"></span>8E50</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e51"></span>8E51</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e52"></span>8E52</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e53"></span>8E53</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e54"></span>8E54</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e55"></span>8E55</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e56"></span>8E56</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e57"></span>8E57</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e58"></span>8E58</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e59"></span>8E59</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5a"></span>8E5A</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5b"></span>8E5B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5c"></span>8E5C</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5d"></span>8E5D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5e"></span>8E5E</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5f"></span>8E5F</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e60"></span>8E60</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e61"></span>8E61</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e62"></span>8E62</td>
+<td class="instruction">LD H,$E7</td>
+<td class="comment-1" rowspan="2">Move down to the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e64"></span>8E64</td>
+<td class="instruction">SET 5,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e66"></span>8E66</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="19">Copy the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e67"></span>8E67</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e68"></span>8E68</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e69"></span>8E69</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6a"></span>8E6A</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6b"></span>8E6B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6c"></span>8E6C</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6d"></span>8E6D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6e"></span>8E6E</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6f"></span>8E6F</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e70"></span>8E70</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e71"></span>8E71</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e72"></span>8E72</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e73"></span>8E73</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e74"></span>8E74</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e75"></span>8E75</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e76"></span>8E76</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e77"></span>8E77</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e78"></span>8E78</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e79"></span>8E79</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move on to the next column, and jump back to <a href="8E38.html#8e47">Draw_Landscape_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7a"></span>8E7A</td>
+<td class="instruction">JP <a href="8E38.html#8e47">Draw_Landscape_Left</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e7d"></span>
+<div class="comments">
+<div class="paragraph">
+In each of these pictures, the part which has just been drawn is YELLOW.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">The clear section on the left</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-left" src="../images/scr/landscape-left.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Next is the clear section on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_StartRight</td>
+<td class="address-2"><span id="8e7d"></span>8E7D</td>
+<td class="instruction">LD HL,($FE2C)</td>
+<td class="comment-1" rowspan="16">Point <span class="register">SP</span> at the landscape for this section. There are 10 bytes in each column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e80"></span>8E80</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e81"></span>8E81</td>
+<td class="instruction">LD A,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e83"></span>8E83</td>
+<td class="instruction">LD C,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e84"></span>8E84</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e85"></span>8E85</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e86"></span>8E86</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e87"></span>8E87</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e88"></span>8E88</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e89"></span>8E89</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8a"></span>8E8A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8b"></span>8E8B</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8d"></span>8E8D</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8f"></span>8E8F</td>
+<td class="instruction">RES 0,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e91"></span>8E91</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e92"></span>8E92</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e93"></span>
+<div class="comments">
+<div class="paragraph">
+Go through the columns from left to right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e93"></span>8E93</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="2">Point <span class="register">L</span> at the first column of this section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e94"></span>8E94</td>
+<td class="instruction">SET 6,L</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_Right</td>
+<td class="address-2"><span id="8e96"></span>8E96</td>
+<td class="instruction">RES 5,L</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the top of the column in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e98"></span>8E98</td>
+<td class="instruction">LD H,$E7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9a"></span>8E9A</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E38.html#8ecc">Draw_Landscape_StartMiddle</a> if the section is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9b"></span>8E9B</td>
+<td class="instruction">JP M,<a href="8E38.html#8ecc">Draw_Landscape_StartMiddle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9e"></span>8E9E</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="19">Copy the top tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9f"></span>8E9F</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea0"></span>8EA0</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea1"></span>8EA1</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea2"></span>8EA2</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea3"></span>8EA3</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea4"></span>8EA4</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea5"></span>8EA5</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea6"></span>8EA6</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea7"></span>8EA7</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea8"></span>8EA8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea9"></span>8EA9</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eaa"></span>8EAA</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eab"></span>8EAB</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eac"></span>8EAC</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ead"></span>8EAD</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eae"></span>8EAE</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eaf"></span>8EAF</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb0"></span>8EB0</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb1"></span>8EB1</td>
+<td class="instruction">LD H,$E7</td>
+<td class="comment-1" rowspan="2">Move down to the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb3"></span>8EB3</td>
+<td class="instruction">SET 5,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb5"></span>8EB5</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="19">Copy the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb6"></span>8EB6</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb7"></span>8EB7</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb8"></span>8EB8</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb9"></span>8EB9</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eba"></span>8EBA</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebb"></span>8EBB</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebc"></span>8EBC</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebd"></span>8EBD</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebe"></span>8EBE</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebf"></span>8EBF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec0"></span>8EC0</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec1"></span>8EC1</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec2"></span>8EC2</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec3"></span>8EC3</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec4"></span>8EC4</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec5"></span>8EC5</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec6"></span>8EC6</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec7"></span>8EC7</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec8"></span>8EC8</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move on to the next column, and jump back to <a href="8E38.html#8e96">Draw_Landscape_Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec9"></span>8EC9</td>
+<td class="instruction">JP <a href="8E38.html#8e96">Draw_Landscape_Right</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ecc"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">The clear section on the right</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-right" src="../images/scr/landscape-right.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Last is the gap in the middle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_StartMiddle</td>
+<td class="address-2"><span id="8ecc"></span>8ECC</td>
+<td class="instruction">LD BC,($FE26)</td>
+<td class="comment-1" rowspan="14">Point <span class="register">SP</span> at the landscape for this section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed0"></span>8ED0</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed1"></span>8ED1</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed2"></span>8ED2</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed3"></span>8ED3</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed4"></span>8ED4</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed5"></span>8ED5</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed6"></span>8ED6</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed8"></span>8ED8</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eda"></span>8EDA</td>
+<td class="instruction">RES 0,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8edc"></span>8EDC</td>
+<td class="instruction">LD HL,($FE2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8edf"></span>8EDF</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee0"></span>8EE0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee1"></span>8EE1</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ee2"></span>
+<div class="comments">
+<div class="paragraph">
+Go through the columns from left to right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee2"></span>8EE2</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="2">Point <span class="register">L</span> at the first column of this section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee3"></span>8EE3</td>
+<td class="instruction">SET 6,L</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Landscape_Middle</td>
+<td class="address-2"><span id="8ee5"></span>8EE5</td>
+<td class="instruction">RES 5,L</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the top of the column in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee7"></span>8EE7</td>
+<td class="instruction">LD H,$E7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee9"></span>8EE9</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E38.html#8f1b">Draw_Horizon</a> if the section is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eea"></span>8EEA</td>
+<td class="instruction">JP M,<a href="8E38.html#8f1b">Draw_Horizon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eed"></span>8EED</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="19">Copy the top tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eee"></span>8EEE</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eef"></span>8EEF</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef0"></span>8EF0</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef1"></span>8EF1</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef2"></span>8EF2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef3"></span>8EF3</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef4"></span>8EF4</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef5"></span>8EF5</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef6"></span>8EF6</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef7"></span>8EF7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef8"></span>8EF8</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef9"></span>8EF9</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efa"></span>8EFA</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efb"></span>8EFB</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efc"></span>8EFC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efd"></span>8EFD</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efe"></span>8EFE</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eff"></span>8EFF</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f00"></span>8F00</td>
+<td class="instruction">LD H,$E7</td>
+<td class="comment-1" rowspan="2">Move down to the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f02"></span>8F02</td>
+<td class="instruction">SET 5,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f04"></span>8F04</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="19">Copy the bottom tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f05"></span>8F05</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f06"></span>8F06</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f07"></span>8F07</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f08"></span>8F08</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f09"></span>8F09</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0a"></span>8F0A</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0b"></span>8F0B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0c"></span>8F0C</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0d"></span>8F0D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0e"></span>8F0E</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0f"></span>8F0F</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f10"></span>8F10</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f11"></span>8F11</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f12"></span>8F12</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f13"></span>8F13</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f14"></span>8F14</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f15"></span>8F15</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f16"></span>8F16</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f17"></span>8F17</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move on to the next column, and jump back to <a href="8E38.html#8ee5">Draw_Landscape_Middle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f18"></span>8F18</td>
+<td class="instruction">JP <a href="8E38.html#8ee5">Draw_Landscape_Middle</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f1b"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">The gap in the middle</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-middle" src="../images/scr/landscape-middle.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Draw the horizon as a dotted line, but only in the clear sections.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon</td>
+<td class="address-2"><span id="8f1b"></span>8F1B</td>
+<td class="instruction">LD BC,($FE24)</td>
+<td class="comment-1" rowspan="8">Jump to <a href="8E38.html#8f2e">Draw_Horizon_Right</a> if there's nothing clear on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1f"></span>8F1F</td>
+<td class="instruction">LD DE,$E8A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f22"></span>8F22</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f23"></span>8F23</td>
+<td class="instruction">LD L,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f24"></span>8F24</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f25"></span>8F25</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f26"></span>8F26</td>
+<td class="instruction">LD A,$AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f28"></span>8F28</td>
+<td class="instruction">JR Z,<a href="8E38.html#8f2e">Draw_Horizon_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon_Left_Loop</td>
+<td class="address-2"><span id="8f2a"></span>8F2A</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Draw the horizon from the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2b"></span>8F2B</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2c"></span>8F2C</td>
+<td class="instruction">DJNZ <a href="8E38.html#8f2a">Draw_Horizon_Left_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon_Right</td>
+<td class="address-2"><span id="8f2e"></span>8F2E</td>
+<td class="instruction">LD B,L</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8E38.html#8f3a">Draw_Horizon_Middle</a> if there's nothing clear on the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2f"></span>8F2F</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f30"></span>8F30</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f31"></span>8F31</td>
+<td class="instruction">JR Z,<a href="8E38.html#8f3a">Draw_Horizon_Middle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f33"></span>8F33</td>
+<td class="instruction">LD DE,$E8BF</td>
+<td class="comment-1" rowspan="4">Draw the horizon from the right, moving backwards.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon_Right_Loop</td>
+<td class="address-2"><span id="8f36"></span>8F36</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f37"></span>8F37</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f38"></span>8F38</td>
+<td class="instruction">DJNZ <a href="8E38.html#8f36">Draw_Horizon_Right_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f3a"></span>
+<div class="comments">
+<div class="paragraph">
+The horizon also has to fill the gap in the middle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon_Middle</td>
+<td class="address-2"><span id="8f3a"></span>8F3A</td>
+<td class="instruction">LD BC,($FE26)</td>
+<td class="comment-1" rowspan="9">Point <span class="register">HL</span> at the start of the gap, and jump to <a href="8E38.html#8f4e">Draw_Horizon_Finish</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3e"></span>8F3E</td>
+<td class="instruction">LD HL,$E8A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f41"></span>8F41</td>
+<td class="instruction">LD E,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f42"></span>8F42</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f43"></span>8F43</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f45"></span>8F45</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f46"></span>8F46</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f47"></span>8F47</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f48"></span>8F48</td>
+<td class="instruction">JR Z,<a href="8E38.html#8f4e">Draw_Horizon_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon_Middle_Loop</td>
+<td class="address-2"><span id="8f4a"></span>8F4A</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Draw the horizon in the gap.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4b"></span>8F4B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4c"></span>8F4C</td>
+<td class="instruction">DJNZ <a href="8E38.html#8f4a">Draw_Horizon_Middle_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f4e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">The horizon</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="landscape-horizon" src="../images/scr/landscape-horizon.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The landscape is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Horizon_Finish</td>
+<td class="address-2"><span id="8f4e"></span>8F4E</td>
+<td class="instruction">LD SP,($FE00)</td>
+<td class="comment-1" rowspan="1">Restore the real stack pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f52"></span>8F52</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8E08.html">8E08</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8e38">Map</a></td>
+<td class="next">
+Next: <a href="8F53.html">8F53</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
+<div><a href="../dec/asm/36408.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

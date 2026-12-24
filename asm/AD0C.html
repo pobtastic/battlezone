@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="977E.html">977E</a>
+Prev: <a href="ACC0.html">ACC0</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#ad0c">Map</a></td>
 <td class="next">
@@ -93,49 +93,58 @@ Next: <a href="AD1B.html">AD1B</a>
 </td>
 </tr>
 </table>
-<div class="description">AD0C: Routine at AD0C</div>
+<div class="description">AD0C: Initialise Game</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="B77A.html">GameEntryPoint</a>.
+Used by the routine at <a href="B77A.html">Enter_Game</a>.
+</div>
+<div class="paragraph">
+Copies the default high scores into place, and then goes to the title screen.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Initialise_Game</td>
 <td class="address-2"><span id="ad0c"></span>AD0C</td>
 <td class="instruction">DI</td>
 <td class="comment-1" rowspan="1">Disable interrupts.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="ad0d"></span>AD0D</td>
 <td class="instruction">LD HL,$8CA0</td>
-<td class="comment-1" rowspan="4">Copy 0024 bytes from <a href="8CA0.html">8CA0</a> to <a href="F700.html">F700</a>.</td>
+<td class="comment-1" rowspan="4">Copy 0024 bytes from <a href="8CA0.html">Default_HighScores</a> to <a href="F700.html">HighScores</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="ad10"></span>AD10</td>
 <td class="instruction">LD DE,$F700</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="ad13"></span>AD13</td>
 <td class="instruction">LD BC,$0024</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="ad16"></span>AD16</td>
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="ad18"></span>AD18</td>
-<td class="instruction">JP <a href="B1F4.html">$B1F4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B1F4.html">B1F4</a>.</td>
+<td class="instruction">JP <a href="B1F4.html">Display_TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B1F4.html">Display_TitleScreen</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="977E.html">977E</a>
+Prev: <a href="ACC0.html">ACC0</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#ad0c">Map</a></td>
 <td class="next">
@@ -144,8 +153,8 @@ Next: <a href="AD1B.html">AD1B</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Quicksilva Ltd, Atari<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Battlezone RAM disassembly (work in progress) 20261224</div>
+<div class="copyright">&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/battlezone/">Source code</a>.</div>
 <div><a href="../dec/asm/44300.html">Switch to decimal</a>.</div>
