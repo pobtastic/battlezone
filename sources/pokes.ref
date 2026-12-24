@@ -1,16 +1,20 @@
 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
-[Poke:Infinite Lives]
-<div>
-  <code>POKE #R$AE61,#N$00</code>
-</div>
+[Poke:infinite_lives:Infinite Lives]
+<code>
+  <div>POKE #R$AE61(#N$AE61),#N$00</div>
+</code>
 
-Removes the instruction which would otherwise decrease #R$FEE4.
+Removes the <code>DEC #REGa</code> which would otherwise decrease #R$FEE4 each
+time the player is hit. This is part of #R$ADD4, just after the view has
+finished cracking:
+
 <table>
   <tbody>
     <tr>
       <td class="address-1">#R$AE5E(#N$AE5E)</td>
       <td class="instruction">LD #REGa,(#R$FEE4(#N$FEE4))</td>
+      <td class="comment-2" rowspan="3">Take one tank away.</td>
     </tr>
     <tr>
       <td class="address-1">#R$AE61(#N$AE61)</td>
@@ -20,5 +24,144 @@ Removes the instruction which would otherwise decrease #R$FEE4.
       <td class="address-1">#R$AE62(#N$AE62)</td>
       <td class="instruction">LD (#R$FEE4(#N$FEE4)),#REGa</td>
     </tr>
+    <tr>
+      <td class="address-1">#R$AE65(#N$AE65)</td>
+      <td class="instruction">JP Z,#R$AE90(#N$AE90)</td>
+      <td class="comment-2">Jump to #R$AE90 if there aren't any left.</td>
+    </tr>
   </tbody>
 </table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AE61(#N$AE61)</td>
+      <td class="instruction">NOP</td>
+    </tr>
+  </tbody>
+</table>
+
+The same number is now written straight back. The <code>JP Z</code> was relying
+on the <code>DEC #REGa</code> to set the zero flag, so it now sees whatever
+#R$90BA left behind instead. The last thing that does to the flags is merge the
+enemy's pixel onto the radar, which is never zero, so the game is never over.
+
+The spare tanks stay in the panel too. The code after this works out which one
+to remove from the number of tanks, and as that hasn't gone down, it blanks the
+space after the last one.
+
+[Poke:immunity:Immunity]
+<code>
+  <div>POKE #R$A007(#N$A007),#N$3A</div>
+  <div>POKE #R$A2BF(#N$A2BF),#N$3A</div>
+</code>
+
+Nothing can destroy the player. There are only two places which jump to
+#R$ADD4, one for a missile and one for the enemy's shell:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A007(#N$A007)</td>
+      <td class="instruction">JP C,#R$ADD4(#N$ADD4)</td>
+      <td class="comment-2">Jump to #R$ADD4 if the missile has hit the player.</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A2BF(#N$A2BF)</td>
+      <td class="instruction">JP C,#R$ADD4(#N$ADD4)</td>
+      <td class="comment-2">Jump to #R$ADD4 if the shell has hit the player.</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A007(#N$A007)</td>
+      <td class="instruction">LD #REGa,(#R$ADD4(#N$ADD4))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A2BF(#N$A2BF)</td>
+      <td class="instruction">LD #REGa,(#R$ADD4(#N$ADD4))</td>
+    </tr>
+  </tbody>
+</table>
+
+This turns each jump into an instruction which loads #REGa instead. The value
+isn't used, as #REGa is always overwritten before it's needed again.
+
+Everything else carries on as normal. A missile goes straight past the player
+and disappears into the distance, and then the next enemy arrives. A shell keeps
+going until the end of its flight.
+
+[Poke:no_missiles:No Missiles]
+<code>
+  <div>POKE #R$96C0(#N$96C0),#N$3A</div>
+  <div>POKE #R$96CB(#N$96CB),#N$3A</div>
+  <div>POKE #R$96E0(#N$96E0),#N$3A</div>
+  <div>POKE #R$97A1(#N$97A1),#N$3A</div>
+</code>
+
+Missiles are never sent. These are all of the jumps to #R$972E. The first three
+are where #R$9644 picks the next enemy, and the last is in #R$977E:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$96C0(#N$96C0)</td>
+      <td class="instruction">JP NC,#R$972E(#N$972E)</td>
+      <td class="comment-2">Send another missile.</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$96CB(#N$96CB)</td>
+      <td class="instruction">JP C,#R$972E(#N$972E)</td>
+      <td class="comment-2">Send a missile after a tank.</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$96E0(#N$96E0)</td>
+      <td class="instruction">JP C,#R$972E(#N$972E)</td>
+      <td class="comment-2">Send a missile to a good player.</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$97A1(#N$97A1)</td>
+      <td class="instruction">JP #R$972E(#N$972E)</td>
+      <td class="comment-2">Send a missile if the player is too slow.</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$96C0(#N$96C0)</td>
+      <td class="instruction">LD #REGa,(#R$972E(#N$972E))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$96CB(#N$96CB)</td>
+      <td class="instruction">LD #REGa,(#R$972E(#N$972E))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$96E0(#N$96E0)</td>
+      <td class="instruction">LD #REGa,(#R$972E(#N$972E))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$97A1(#N$97A1)</td>
+      <td class="instruction">LD #REGa,(#R$972E(#N$972E))</td>
+    </tr>
+  </tbody>
+</table>
+
+As with #LINK(Pokes#immunity)(Immunity), each jump becomes an instruction
+which loads #REGa with a value which isn't used.
+
+The first three now carry on to the code straight after them, which picks an
+ordinary tank. Super tanks still appear as often as before.
+
+The last one is for when the player takes too long to find an enemy. Without the
+missile the same enemy just carries on, so there's no longer a time limit.

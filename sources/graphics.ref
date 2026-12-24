@@ -1,0 +1,275 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; Most of the animations are made by running the game's own code with #SIM. The
+; others, and all of the stills, are drawn by the control file.
+
+[Graphics:gameplay:Gameplay]
+This is the game's own code playing a few seconds of a new game. The player
+turns to the right, fires, and hits the tank. The pieces fall, and then the next
+enemy arrives.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$FEEC,$00;$4000,$00,$1800;$5800,$44,$0300
+#SIM(start=$B0D7,stop=$A675,sp=$FF00,r=$28)#SCR$02(*gameplay-1)
+#FOR$02,$07||@@|#SIM(start=$A692,stop=$A675,a=$10)#SCR$02(*gameplay-@@)||
+#POKES$FE54,$01
+#FOR$08,$25||@@|#SIM(start=$A692,stop=$A675,a=$00)#SCR$02(*gameplay-@@)||
+#FOR$26,$35||@@|#SIM(start=$A692,stop=$A675,a=$10)#SCR$02(*gameplay-@@)||
+#ANIMATE$08,$35,$64(gameplay)#POPS
+} UDGTABLE#
+
+[Graphics:logo:Quicksilva Logo]
+The logo at #R$C91A, which #R$B1F4 spins towards the player.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#SIM(start=$B239,stop=$B24D,sp=$FF00)
+#FOR$01,$30||@@|#SIM(start=$B24D,stop=$B2B8)#VIEW$05,$13(*logo-spin-@@)
+#SIM(start=$B2B8,stop=$B2C2)||
+#ANIMATE$06,$30,$C8(logo-spin)#POPS
+} UDGTABLE#
+
+This is the author's drawing of it, from the design notes. The scale down the
+side has the same heights as the finished logo at #R$CA28.
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-logo,design-logo)
+} UDGTABLE#
+
+[Graphics:title:Game Title]
+The two words of the title, which are moved separately by #R$B2F5. They start so
+close to the player that nothing can be seen, so the first few frames have been
+left out.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$4000,$00,$1800;$5800,$44,$0300
+#SIM(start=$B3FB,stop=$B436,sp=$FF00)
+#FOR$02,$09||@@|#SIM(start=$B436,stop=$B436)||
+#FOR$0A,$18||@@|#SIM(start=$B436,stop=$B436)#SCR$02,$00,$05,$20,$13(*title-#EVAL(@@-$09))||
+#SIM(start=$B436,stop=$B43B)
+#FOR$19,$20||@@|#SIM(start=#IF(@@==$19)($B43B,$B44C),stop=$B44C)#SCR$02,$00,$05,$20,$13(*title-#EVAL(@@-$09))||
+#SIM(start=$B44C,stop=$B451)
+#FOR$21,$30||@@|#SIM(start=#IF(@@==$21)($B451,$B477),stop=$B477)#SCR$02,$00,$05,$20,$13(*title-#EVAL(@@-$09))||
+#ANIMATE$06,$27,$C8(title)#POPS
+} UDGTABLE#
+
+This is the author's drawing of it, from the design notes. The number of points
+and lines is written next to each word, and they're still the same in the
+finished game: 26 points and 30 lines for "BATTLE", and 23 of each for "ZONE".
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-title,design-title)
+} UDGTABLE#
+
+[Graphics:tank:Tank]
+The ordinary tank is worth 1000 points. It has #N$10 points at #R$D98A, and is
+drawn by #R$9B48.
+
+The back of a tank is never seen. For half of each turn #R$9B86 uses the mirror
+image instead, so the tank looks as if it's turning back again.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$FE5E,$00,$02;$FE60,$00;$FE61,$12;$FE6A,$80
+#FOR$01,$20||@@|#POKES($FE62,(@@*$10)&$FF);($FE63,(@@*$10/$100)&$01)
+#SIM(start=$9B48,stop=$9D0D,sp=$FF00)
+#VIEW$08,$0B,$08,$10(*tank-spin-@@)#SIM(start=$8C5E,stop=$8C84)||
+#ANIMATE$08,$20(tank-spin)#POPS
+} UDGTABLE#
+
+There are five lists of lines, and the game picks the one which hides whatever
+shouldn't be seen.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #IMG(scr/tank-right,tank-right)
+| #IMG(scr/tank-front-right,tank-front-right)
+| #IMG(scr/tank-front,tank-front) }
+{ #IMG(scr/tank-front-left,tank-front-left)
+| #IMG(scr/tank-left,tank-left) }
+UDGTABLE#
+
+This is one of the author's drawings of the tank, from above and from the side.
+It has the same 16 numbered points as the finished tank, but the front was made
+much wider later on.
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-tank,design-tank)
+} UDGTABLE#
+
+[Graphics:super-tank:Super Tank]
+The super tank is worth 3000 points. It only has #N$0C points, at #R$D9AA, and
+turns twice as fast as the ordinary tank.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$FE5E,$00,$02;$FE60,$00;$FE61,$19;$FE6A,$40
+#FOR$01,$20||@@|#POKES($FE62,(@@*$10)&$FF);($FE63,(@@*$10/$100)&$01)
+#SIM(start=$9B48,stop=$9D0D,sp=$FF00)
+#VIEW$08,$0B,$08,$10(*super-tank-spin-@@)#SIM(start=$8C5E,stop=$8C84)||
+#ANIMATE$08,$20(super-tank-spin)#POPS
+} UDGTABLE#
+
+#UDGTABLE(default,centre,centre,centre)
+{ #IMG(scr/super-tank-right,super-tank-right)
+| #IMG(scr/super-tank-front,super-tank-front)
+| #IMG(scr/super-tank-left,super-tank-left) }
+UDGTABLE#
+
+The drawing at the bottom of this page of the design notes is the super tank
+from the side, and the one at the top right shows it from the end. The 12 points
+have the same numbers and positions as they do in the finished game.
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-super-tank,design-super-tank)
+} UDGTABLE#
+
+[Graphics:saucer:Saucer]
+The saucer at #R$DC66 is worth 5000 points. It doesn't have to be turned, as
+each of its four frames has its own set of points.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #SAUCER$00(saucer-1*)
+| #SAUCER$01(saucer-2*)
+| #SAUCER$02(saucer-3*)
+| #SAUCER$03(saucer-4*)
+| #ANIMATE$08,$04(saucer) }
+UDGTABLE#
+
+In the design notes the saucer has six corners when it's seen from above. The
+finished saucer only has four of them, along with the points for the top and the
+bottom, and "1 2 3 4 7 8" is written in the corner of the drawing.
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-saucer,design-saucer)
+} UDGTABLE#
+
+[Graphics:missile:Missile]
+The missile at #R$D9C2 is worth 2000 points. This one is being flown by
+#R$9E3D. It drops out of the sky, and then zigzags towards the player.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$FE52,$00;$FE53,$63;$FE78,$03;$FEE9,$60;$FEEB,$60
+#SIM(start=$972E,stop=$977E,r=$23,sp=$FF00)
+#FOR$01,$2D||@@|#SIM(start=$9E3D,stop=$A122)#VIEW$05,$13(*missile-attack-@@)#SIM(start=$8C5E,stop=$8C84)||
+#ANIMATE$08,$2D(missile-attack)#POPS
+} UDGTABLE#
+
+#UDGTABLE(default,centre,centre,centre)
+{ #IMG(scr/missile-right,missile-right)
+| #IMG(scr/missile-front,missile-front)
+| #IMG(scr/missile-left,missile-left) }
+UDGTABLE#
+
+This is the author's drawing of the missile from the side. The length of 1056
+which is written underneath is the same in the finished game.
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-missile,design-missile)
+} UDGTABLE#
+
+[Graphics:shell:Shell]
+The shell at #R$D9D0, and the burst at #R$DA6A.
+
+#UDGTABLE(default,centre,centre)
+{ #IMG(scr/shell,shell)
+| #IMG(scr/shell-burst,shell-burst) }
+UDGTABLE#
+
+[Graphics:obstacles:Obstacles]
+The cube, the pyramid and the low block. Each has three lists of lines, one for
+each view.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #IMG(scr/cube-1,cube-1)
+| #IMG(scr/cube-2,cube-2)
+| #IMG(scr/cube-3,cube-3) }
+{ #IMG(scr/pyramid-1,pyramid-1)
+| #IMG(scr/pyramid-2,pyramid-2)
+| #IMG(scr/pyramid-3,pyramid-3) }
+{ #IMG(scr/low-block-1,low-block-1)
+| #IMG(scr/low-block-2,low-block-2)
+| #IMG(scr/low-block-3,low-block-3) }
+UDGTABLE#
+
+[Graphics:wreckage:Wreckage]
+The four pieces of a tank, a saucer and a missile after they've been hit. These
+are moved by #R$AA5D.
+
+#UDGTABLE(default,centre)
+{ #IMG(udgs/tank-wreckage-animation,tank-wreckage-animation) }
+{ #IMG(udgs/saucer-wreckage-animation,saucer-wreckage-animation) }
+{ #IMG(udgs/missile-wreckage-animation,missile-wreckage-animation) }
+UDGTABLE#
+
+[Graphics:landscape:Landscape]
+The mountains at #R$6900, as they look while the player makes a complete turn.
+The volcano is part of the same picture.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$FE1C,$D0;$FE1D,$84;$FE1E,$CF;$FE1F,$84
+#POKES$FE20,$D0;$FE21,$84;$FE22,$CF;$FE23,$84
+#FOR$01,$80||@@|#POKES($FE2C,((@@-$01)*$20)&$FF);($FE2D,$69+(@@-$01)*$20/$100)
+#SIM(start=$A5AE,stop=$A5BA,sp=$FF00)#VIEW$0A,$04(*landscape-pan-@@)#SIM(start=$8C5E,stop=$8C84)||
+#ANIMATE$08,$80(landscape-pan)#POPS
+} UDGTABLE#
+
+[Graphics:radar:Radar]
+The #N$18 frames of the radar's sweep at #R$6300.
+
+#UDGTABLE(default,centre) {
+#IMG(udgs/radar-animation,radar-animation)
+} UDGTABLE#
+
+[Graphics:panel:Panel]
+The images which are shown above the view.
+
+#UDGTABLE(default,centre)
+{ #IMG(scr/panel,panel) }
+{ #IMG(scr/panel-messages,panel-messages) }
+UDGTABLE#
+
+Each of the separate images:
+
+#UDGTABLE(default,centre,centre)
+{ #IMG(udgs/high-score,high-score)
+| #IMG(udgs/score,score) }
+{ #IMG(udgs/enemy-in-range,enemy-in-range)
+| #IMG(udgs/motion-obstructed,motion-obstructed) }
+{ #IMG(udgs/enemy-to-right,enemy-to-right)
+| #IMG(udgs/enemy-to-left,enemy-to-left) }
+{ #IMG(udgs/enemy-to-rear,enemy-to-rear) }
+UDGTABLE#
+
+[Graphics:cracks:Cracks]
+The view cracks in three stages when the player has been hit (see #R$ADD4).
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$FE02,$9C;$FE03,$CC
+#SIM(start=$ADEE,stop=$ADF1,sp=$FF00)#VIEW$05,$13(*cracked-1)
+#SIM(start=$AE0B,stop=$AE17,sp=$FF00)#VIEW$05,$13(*cracked-2)
+#SIM(start=$AE2E,stop=$AE3D,sp=$FF00)#VIEW$05,$13(*cracked-3)
+#ANIMATE$1E,$03,$64(cracked)#POPS
+} UDGTABLE#
+
+[Graphics:blood:Blood]
+Blood drips down the screen at the end of a game (see #R$AE90). Each of the
+#N$20 drips has its own speed, from #R$CC7C.
+
+#UDGTABLE(default,centre) {
+#PUSHS #SIM(start=$8000,stop=$805B)
+#POKES$4000,$00,$1800;$5800,$44,$0300
+#SIM(start=$AE9D,stop=$AF34,sp=$FF00)
+#FOR$01,$3D||@@|#SCR$02(*blood-@@)#SIM(start=$AF3F,stop=$AF34)||
+#ANIMATE$06,$3D,$C8(blood)#POPS
+} UDGTABLE#
+
+This is the author's sketch of the idea, from the design notes.
+
+#UDGTABLE(default,centre) {
+#IMG(notes/design-blood,design-blood)
+} UDGTABLE#

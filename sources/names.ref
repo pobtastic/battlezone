@@ -1,0 +1,250 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The names come from the author's design notes, and are used with permission:
+; https://github.com/pobtastic/zx-battlezone
+
+[OriginalNames:routines:Routines]
+These are the names which the author's design notes use for the routines. Some
+of them are now part of a larger routine.
+
+#TABLE(default,centre)
+{ =h Original Name | =h This Disassembly }
+{ SCNTAB | #R$8000 }
+{ LNPLT | #R$805C }
+{ PERSP | #R$8660 }
+{ MATMLT | #R$88EA }
+{ RADAR | #R$90BA }
+{ KEYIN | #R$9132 }
+{ ROTAT | #R$91E6 }
+{ POLCO | #R$938A }
+{ MESPR | #R$9452 }
+{ MESER | #R$9476 }
+{ NUMBA | #R$948C }
+{ SCOPR | #R$94AC }
+{ WAVE | #R$9644 }
+{ MSET | #R$972E }
+{ SAUC | #R$9D0D }
+{ MISSILES | #R$9E3D }
+{ BULLT | #R$A122 }
+{ OBJ | #R$A37B }
+{ EXPLO | #R$AA5D }
+{ KEMPS | #R$AD3E }
+{ CRASH | #R$ADD4 }
+TABLE#
+
+[OriginalNames:variables:Variables]
+X is sideways, Y is up and down, and Z is the distance from the player. "HIS" is
+the enemy, so "HBUL" is the enemy's bullet, and "MBUL" is "my bullet".
+
+#TABLE(default,centre)
+{ =h Original Name | =h This Disassembly }
+{ SP1 | #R$FE00 }
+{ LINCD | #R$FE02 }
+{ LNCNT | #R$FE04 }
+{ X1 | #R$FE08 }
+{ X2 | #R$FE0A }
+{ XD | #R$FE0C }
+{ Y1 | #R$FE0E }
+{ Y2 | #R$FE10 }
+{ YD | #R$FE12 }
+{ MAX1 | #R$FE1C }
+{ MIN1 | #R$FE1E }
+{ MAX2 | #R$FE20 }
+{ MIN2 | #R$FE22 }
+{ LIM1 | #R$FE24 }
+{ LIM2 | #R$FE26 }
+{ LIM3 | #R$FE28 }
+{ LIM4 | #R$FE2A }
+{ HLCNT | #R$FE2C }
+{ SHCNT | #R$FE2E }
+{ LIM | #R$FE30 }
+{ XLOC | #R$FE32 }
+{ YLOC | #R$FE34 }
+{ ZLOC | #R$FE36 }
+{ XPERS | #R$FE38 }
+{ YPERS | #R$FE3A }
+{ XMAX | #R$FE3C }
+{ XMIN | #R$FE3E }
+{ DVCNT | #R$FE40 }
+{ XTAB | #R$FE42 }
+{ ZTAB | #R$FE46 }
+{ MMAT | #R$FE48 }
+{ XDIS | #R$FE4A }
+{ ZDIS | #R$FE4C }
+{ MLCNT | #R$FE4E }
+{ EXBLP | #R$FE50 }
+{ EXSCN | #R$FE52 }
+{ TRIGA | #R$FE54 }
+{ KMOV | #R$FE56 }
+{ SIGHT | #R$FE58 }
+{ SP2 | #R$FE5A }
+{ TURN | #R$FE5C }
+{ TKX | #R$FE5E }
+{ TKZ | #R$FE60 }
+{ TKOR | #R$FE62 }
+{ TKDIR | #R$FE64 }
+{ TKSTR | #R$FE66 }
+{ TKMCT | #R$FE68 }
+{ EXST1 | #R$FE6A }
+{ EXST2 | #R$FE6C }
+{ PRSTA | #R$FE6E }
+{ FRAME | #R$FE70 }
+{ PHASE | #R$FE72 }
+{ RBEEP | #R$FE74 }
+{ SCORE | #R$FE76 }
+{ MISCT | #R$FE78 }
+{ MSMCT | #R$FE7A }
+{ MISX | #R$FE7C }
+{ MISY | #R$FE7E }
+{ MISZ | #R$FE80 }
+{ ZIG | #R$FE82 }
+{ MSTRJ | #R$FE84 }
+{ MSOR | #R$FE86 }
+{ SAUX | #R$FE8E }
+{ SAUZ | #R$FE90 }
+{ SAUOR | #R$FE92 }
+{ SAMCT | #R$FE94 }
+{ SAVCX | #R$FE96 }
+{ OB1X | #R$FE98 }
+{ OB1Z | #R$FE9A }
+{ OB2X | #R$FE9C }
+{ OB2Z | #R$FE9E }
+{ OB3X | #R$FEA0 }
+{ OB3Z | #R$FEA2 }
+{ OB4X | #R$FEA4 }
+{ OB4Z | #R$FEA6 }
+{ OBOR | #R$FEA8 }
+{ MBULX | #R$FEAC }
+{ MBULZ | #R$FEAE }
+{ MBLOR | #R$FEB0 }
+{ MYBCT | #R$FEB2 }
+{ HBULX | #R$FEB4 }
+{ HBULZ | #R$FEB6 }
+{ HBLOR | #R$FEB8 }
+{ HBLCT | #R$FEBA }
+{ SEG1X | #R$FEBC }
+{ SEG1Z | #R$FEBE }
+{ SEG2X | #R$FEC0 }
+{ SEG2Z | #R$FEC2 }
+{ SEG3X | #R$FEC4 }
+{ SEG3Z | #R$FEC6 }
+{ SEG4X | #R$FEC8 }
+{ SEG4Z | #R$FECA }
+{ SEGX | #R$FECC }
+{ SEGY | #R$FECE }
+{ SEGZ | #R$FED0 }
+{ SEGYD | #R$FED2 }
+{ SEGOR | #R$FED4 }
+{ SEGCT | #R$FED6 }
+{ EXDT1 | #R$FED8 }
+{ EXDT2 | #R$FEDA }
+{ EXDT3 | #R$FEDC }
+{ EXDT4 | #R$FEDE }
+{ EXDT5 | #R$FEE0 }
+{ EXDT6 | #R$FEE2 }
+{ SHIPS | #R$FEE4 }
+{ NMAN | #R$FEE6 }
+{ OBX | #R$FEE8 }
+{ OBZ | #R$FEEA }
+{ JOYST | #R$FEEC }
+{ EXBLX | #R$FEEE }
+{ EXBLZ | #R$FEF0 }
+{ EXBOR | #R$FEF2 }
+TABLE#
+
+[OriginalNames:tables:Tables]
+The tables which the drawing uses.
+
+#TABLE(default,centre)
+{ =h Original Name | =h This Disassembly }
+{ RADARDATA | #R$6300 }
+{ HILLDATA | #R$6900 }
+{ TANDATA | #R$7B00 }
+{ MATDATA | #R$7C00 }
+TABLE#
+
+[OriginalNames:models:Models]
+"VU" is short for "view". Each view is a list of the lines which can be seen
+from one side. The tanks, the missile and the shells all point along the X axis
+before they're turned, so their X positions are called "Forwards" here.
+
+#TABLE(default,centre)
+{ =h Original Name | =h This Disassembly }
+{ TANK VUA | #R$D000 }
+{ TANK VUB | #R$D052 }
+{ TANK VUC | #R$D0DC }
+{ TANK VUD | #R$D136 }
+{ TANK VUE | #R$D1C0 }
+{ STNK VUB | #R$D212 }
+{ STNK VUC | #R$D274 }
+{ STNK VUD | #R$D2D6 }
+{ SAUVU | #R$D338 }
+{ MISS VUA | #R$D392 }
+{ MISS VUB | #R$D3DC }
+{ MISS VUC | #R$D43E }
+{ MBLVU | #R$D488 }
+{ OB1VU, OB2VU | #R$D4A2 }
+{ OB3VU | #R$D554 }
+{ OB4VU | #R$D5F6 }
+{ TKEXV | #R$D6B8 }
+{ SAEXV | #R$D7CC }
+{ MSEXV | #R$D8B0 }
+{ MBEXV | #R$D95C }
+{ TXTAB | #R$D98A }
+{ STXTB | #R$D9AA }
+{ MSXTB | #R$D9C2 }
+{ BULXT | #R$D9D0 }
+{ OBXTB | #R$D9D8 }
+{ TKEXX | #R$D9E6 }
+{ SAEXX | #R$DA1E }
+{ MSEXX | #R$DA46 }
+{ BLEXX | #R$DA6A }
+{ TZTAB | #R$DA7E }
+{ STZTB | #R$DA9E }
+{ MSZTB | #R$DAB6 }
+{ BULZT | #R$DAC4 }
+{ OBZTB | #R$DACC }
+{ TKEXZ | #R$DADA }
+{ SAEXZ | #R$DB12 }
+{ MSEXZ | #R$DB3A }
+{ BLEXZ | #R$DB5E }
+{ TKYLC | #R$DB72 }
+{ STYLC | #R$DB92 }
+{ MSYLC | #R$DBAA }
+{ BULYL | #R$DBB8 }
+{ OBYLC | #R$DBC0 }
+{ TKEXYL | #R$DBCE }
+{ SAEXYL | #R$DC06 }
+{ MSEXYL | #R$DC2E }
+{ BLEXYL | #R$DC52 }
+{ SXLOC | #R$DC66 }
+{ SZLOC | #R$DC96 }
+{ SYLOC | #R$DCC6 }
+TABLE#
+
+[OriginalNames:workspaces:Workspaces]
+Where the points are kept while they're being drawn.
+
+#TABLE(default,centre)
+{ =h Original Name | =h This Disassembly }
+{ TXLOC | #R$DCD2 }
+{ MSXLC | #R$DD0A }
+{ MBLXL | #R$DD18 }
+{ HBLXL | #R$DD20 }
+{ OBXLC | #R$DD28 }
+{ EXXLC | #R$DD36 }
+{ EXBXL | #R$DD6E }
+{ TZLOC | #R$DD82 }
+{ MSZLC | #R$DDBA }
+{ MBLZL | #R$DDC8 }
+{ HBLZL | #R$DDD0 }
+{ OBZLC | #R$DDD8 }
+{ EXZLC | #R$DDE6 }
+{ EXBZL | #R$DE1E }
+{ SXLC1 | #R$DE32 }
+{ SZLC1 | #R$DE3E }
+{ MYLC1 | #R$DE4A }
+{ SGYL1 | #R$DE58 }
+{ XPERS | #R$DE90 }
+{ YPERS | #R$DEC8 }
+TABLE#

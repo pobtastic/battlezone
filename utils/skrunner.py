@@ -4,7 +4,7 @@ import sys
 import os
 
 BATTLEZONE_HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BATTLEZONE_SKOOL = '{}/sources/battlezone.skool'.format(BATTLEZONE_HOME)
+BZ_SKOOL = '{}/sources/bz.skool'.format(BATTLEZONE_HOME)
 
 SKOOLKIT_HOME = os.environ.get('SKOOLKIT_HOME')
 SKOOLKIT_TOOLS = "{}/tools".format(SKOOLKIT_HOME)
@@ -24,12 +24,12 @@ else:
 sys.stderr.write("Found SkoolKit in {}\n".format(skool2html.PACKAGE_DIR))
 
 def run_skool2asm():
-    skool2asm.main(sys.argv[1:] + [BATTLEZONE_SKOOL])
+    skool2asm.main(['-H'] + sys.argv[1:] + [BZ_SKOOL])
 
 def run_skool2html():
     options = "-c Config/InitModule={}:publish -d {}/build/html".format(SKOOLKIT_TOOLS, BATTLEZONE_HOME)
     art.tprint("Battlezone")
     hex = '-H --ini ListRefs=2 -c Config/GameDir=battlezone --var pub=2'
     dec = '-D --ini ListRefs=2 -c Config/GameDir=battlezone/dec --var pub=4'
-    skool2html.main(options.split() + hex.split() + sys.argv[1:] + [BATTLEZONE_SKOOL])
-    skool2html.main(options.split() + dec.split() + sys.argv[1:] + [BATTLEZONE_SKOOL])
+    skool2html.main(options.split() + hex.split() + sys.argv[1:] + [BZ_SKOOL])
+    skool2html.main(options.split() + dec.split() + sys.argv[1:] + [BZ_SKOOL])

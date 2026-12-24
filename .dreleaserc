@@ -1,5 +1,7 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
-GAME=battlezone
-SRCFILES=$(echo battlezone.skool {battlezone,analytics,bases,changelog,pokes}.ref {dark,wide}.css)
-SKOOL2BINOPTS="-i 65319"
-WAVCONVERT=""
+GAME=bz
+SRCFILES=$(echo {loader,bz}.skool {bz,analytics,bases,changelog,data,facts,graphics,names,pokes,sounds}.ref design-{blood,logo,missile,saucer,super-tank,tank,title}.png bz.py COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 25344"
+WAVCONVERT="firing.wav gameplay.wav radar.wav saucer.wav tune.wav"

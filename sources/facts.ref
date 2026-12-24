@@ -1,0 +1,148 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:designNotes:The Design Notes]
+The game's author kept the original design notes, which were written between
+1982 and 1984, and has kindly given permission for them to be used here. The
+author was 17 or 18 at the time, and Battlezone was the first big program they'd
+ever written.
+
+Most of the code was written out by hand in a red exercise book, tested on
+paper, and only then typed into an assembler. Some of the simpler parts were
+typed straight in, so they were never written down.
+
+The models were drawn on squared paper, from the front, the side and above, with
+a number next to each point. Some of these drawings are on the
+#LINK(Graphics)(Graphics) page. The names which were used for the routines, the
+variables and the models are all listed on the
+#LINK(OriginalNames)(Original Names) page.
+
+The author hadn't expected anybody to read the notes again, "let alone put them
+on public display!" The scanned pages are
+#HTML(<a rel="noopener nofollow" href="https://github.com/pobtastic/zx-battlezone">available on GitHub</a>).
+
+[Fact:howItWorks:How It Works]
+The author has also written down how the game works, from memory, 40 years
+later. The game is entirely machine code, and the interrupts are turned off so
+that the stack pointer can be used to step through tables quickly.
+
+Every model is a list of points. These are turned to face the right way (see
+#R$88EA), moved to their place in the world, and then divided by their distance
+to find where they appear on the screen (see #R$8660). Only the
+lines which can be seen from that side are drawn, which hides the back of the
+model and saves time as well.
+
+The author wasn't sure about the order in which everything happens. This is what
+the finished game does for each picture:
+
+#LIST
+{ Checks whether it's time for a missile or a saucer (see #R$977E). }
+{ Fires any new shells, for the player and for the enemy. }
+{ Moves and draws the enemy tank, the saucer and the missile. }
+{ Moves and draws the shells (see #R$A122). }
+{ Draws the nearest obstacle. Only one is ever drawn. }
+{ Draws the landscape, around everything which is in front of it (see #R$8E38
+and #R$8F53). }
+{ Draws any explosions (see #R$AA5D). }
+{ Copies the finished picture to the screen, and clears the buffer (see
+#R$8C3C). }
+{ Draws the gunsight, ready for the next picture. }
+{ Reads the joystick and the keyboard (see #R$AD3E and #R$9132). }
+{ Moves and turns the whole world around the player (see #R$91E6). }
+LIST#
+
+[Fact:lookingBack:Looking Back]
+The author has a few regrets about how the picture gets to the screen (see
+#R$8C3C). They used <code>LDIR</code> to copy the buffer, and didn't know at the
+time that there are faster ways to do it, or that clearing the buffer "could be
+done far quicker" too.
+
+They call this "really annoying", as they think that it takes up most of the
+time. That outweighs all of the work which went into speeding up the rest of the
+game, "at great cost to intelligibility and development time".
+
+The multiplying and dividing were "massive overkill" as well, as they're far
+more precise than the game needs.
+
+[Fact:spectrums:Five Spectrums]
+One page of the design notes has a table which the author describes as "a
+history of my Spectrum ownership". They got through five of them between 1982
+and 1984, and two of those broke down on the day they arrived.
+
+#TABLE(default,centre,centre,centre,centre,centre)
+{ =h No. | =h Ordered | =h Received | =h Broke Down | =h Sent Back }
+{ 1 | 25 April 1982 | 2 July 1982 | 2 July 1982 | 8 July 1982 }
+{ 2 | 25 April 1982 | 15 September 1982 | 10 July 1983 | 6 December 1983 }
+{ 3 | 20 July 1983 | 15 August 1983 | - | About 10 March 1984 }
+{ 4 | - | 12 February 1984 | 12 February 1984 | 25 February 1984 }
+{ 5 | - | 25 February 1984 | 8 September 1984 | - }
+TABLE#
+
+[Fact:centre:The Centre Of The World]
+The player never goes anywhere. They're always at the centre of the world,
+looking straight ahead, and it's everything else which moves and turns around
+them (see #R$91E6).
+
+Positions are only ever adjusted from where they were before, so small errors
+build up. The author points out that this "can lead to surprises" in a long
+game.
+
+[Fact:nextEnemy:Picking The Next Enemy]
+The next enemy depends on the score, and sometimes on what the last enemy was
+(see #R$9644).
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Score | =h Tank | =h Super Tank | =h Missile }
+{ Less than 5000 | Always | Never | Never }
+{ 5000 to 24000, after a missile | 1 in 4 | Never | 3 in 4 }
+{ 5000 to 24000, after anything else | 3 in 4 | Never | 1 in 4 }
+{ 25000 or more | 2 in 8 | 3 in 8 | 3 in 8 }
+TABLE#
+
+The design notes have a page about this called "Existences". Its numbers are the
+same until the last row, which was going to be 1 in 8 for a tank, 4 in 8 for a
+super tank, and 3 in 8 for a missile.
+
+The saucer was also going to wait until the enemy had been around for 256
+frames. In the finished game it can turn up as soon as there's no enemy in view.
+
+[Fact:hiding:Nowhere To Hide]
+It isn't possible to avoid an enemy for ever. Whenever a tank has to pick its
+next move, the longer it's been around the more likely it is to attack. After
+#N($0100,$04,$04) frames an ordinary tank always does.
+
+If no enemy can be seen after #N($0200,$04,$04) frames, then a missile is sent
+instead.
+
+The design notes have a page about how the tanks move, called "Strategems".
+There, the chance of an attack only goes up half as quickly, and any other move
+is half as long as it is in the finished game.
+
+[Fact:zigzag:Zigzagging Missiles]
+The first missile always flies straight. The second can zigzag once, the third
+can zigzag twice, and so on, as #R$972E sets the number of zigzags from the
+number of missiles so far.
+
+The design notes have the same rule, and even the same 3 in 4 chance of starting
+a zigzag, but most of the distances were changed later:
+
+#TABLE(default,,centre,centre)
+{ =h Missile | =h Design Notes | =h Finished Game }
+{ Starting distance | 25600 | 25600 }
+{ Starting height | 2400 | 3600 }
+{ Starting position | Straight ahead | Up to 3840 to one side }
+{ Falls each frame | 160 | 200 }
+{ Flies each frame | 512 | 480 }
+{ Climbs each frame, over an obstacle | 512 | 160 }
+TABLE#
+
+[Fact:lowBlock:One Obstacle Makes Three]
+There are four obstacles: two cubes, a pyramid and a low block. They all share
+the points of the low block. The cubes and the pyramid are made by moving some
+of the points once they're on the screen (see #R$A4E1).
+
+The low block is the only one of them which the player can fire over.
+
+[Fact:gunboatAttack:Gunboat Attack]
+There are some points at #R$C876 which nothing uses. According to the design
+notes these are for the words "GUNBOAT ATTACK". Some of them were replaced by
+the points for the title "BATTLEZONE".

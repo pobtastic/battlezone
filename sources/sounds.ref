@@ -1,0 +1,36 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:tune:Tune]
+The theme from Tchaikovsky's "1812 Overture", which #R$B0EF plays before a game.
+
+#AUDIO0(tune.wav)(#INCLUDE(Tune))
+
+[Audio:firing:Firing]
+Played by #R$A0B0 when the player or an enemy fires a shell. Everything else
+stops until it's finished.
+
+#AUDIO0(firing.wav)(#INCLUDE(Firing))
+
+[Audio:saucer:Saucer]
+Played by #R$A0C3 while the saucer can be seen. It's played twice each time
+around the main loop: once before the saucer is drawn, and once after.
+
+#AUDIO0(saucer.wav)(#INCLUDE(Saucer))
+
+[Audio:radar:Radar]
+The blip when the radar's sweep passes over the enemy. This doesn't have its own
+routine. #R$805C sends *#R$FE74 to the speaker before each line and turns it off
+again afterwards, so this is the sound of the lines being drawn.
+
+#AUDIO0(radar.wav)(#INCLUDE(Radar))
+
+[Audio:gameplay:Gameplay]
+The main loop turns the speaker on and off between some of its steps, which
+makes a rumble whenever nothing else is playing. How fast it is depends on how
+much there is to draw.
+
+This is the sound of the game being played in the first animation on the
+#LINK(Graphics#gameplay)(graphics page), with the shell being fired near the
+start.
+
+#AUDIO0(gameplay.wav)(#INCLUDE(Gameplay))

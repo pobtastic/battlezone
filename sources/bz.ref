@@ -1,0 +1,89 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+;
+; SkoolKit ref file for Battlezone
+;
+; To build the HTML disassembly, run these commands:
+;   tap2sna.py @battlezone.t2s
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bz.ctl Battlezone.z80 > sources/bz.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/loader.ctl Battlezone.z80 > sources/loader.skool
+;   skool2html.py -H sources/bz.skool -T dark -T wide -toOa
+
+[Config]
+Expand=#INCLUDE(Expand)
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;graphics.ref;names.ref;pokes.ref;sounds.ref
+GameDir=battlezone
+HtmlWriterClass=:bz.BattlezoneHtmlWriter
+
+[Game]
+Game=Battlezone
+Logo=#LOGO0,0(logo)
+Release=Battlezone RAM disassembly (work in progress) 20261224
+Copyright=&#169; 1984 Quicksilva Ltd, Atari<br />&#169; 2026 ArcadeGeek LTD.
+Repository=https://github.com/pobtastic/battlezone/
+Canonical=https://skoolkit.arcadegeek.co.uk/battlezone/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/battlezone/
+OgImage=https://skoolkit.arcadegeek.co.uk/battlezone/images/logo.png
+LinkInternalOperands=1
+AddressAnchor={address#IF({base}==16)(:04x)}
+
+[Paths+]
+Graphics=graphics/graphics.html
+OriginalNames=reference/names.html
+Sounds=sound/sounds.html
+
+; Drawings from the author's design notes, which are used with permission
+[Resources]
+design-*.png={ImagePath}/notes
+
+[Titles+]
+GameStatusBuffer=Game Status Buffer
+MemoryMap=Memory Map
+OriginalNames=Original Names
+UnusedMap=Unused Addresses
+loader-Index=Loading Code
+
+[OtherCode:loader]
+
+[Links+]
+Graphics=[Graphics]
+OriginalNames=[Original Names]
+Sounds=[Sounds]
+
+[Page:Graphics]
+SectionPrefix=Graphics
+
+[Page:OriginalNames]
+SectionPrefix=OriginalNames
+
+[Page:Sounds]
+SectionPrefix=Audio
+
+[Index:DataTables:Data Tables And Buffers]
+GameStatusBuffer
+
+[Index:Graphics:Graphics And Sounds]
+Graphics
+Sounds
+
+[Index:MemoryMaps:Memory Maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap
+
+[Index:Reference:Reference]
+Changelog
+Facts
+OriginalNames
+Pokes
+
+[PageHeaders]
+GameIndex=The complete<>RAM disassembly (work in progress)
+
+[Expand]
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+#DEF(#LOGO(dark,trans)(fname)
+  #SCR$02,$09,$00,$0E,$05,$4000,$5800{$08,$08}({ImagePath}/$fname)
+)

@@ -1,0 +1,344 @@
+@start
+@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
+@remote=main:$B77A
+
+@org=$5CCB
+; BASIC Loader
+;
+; The first program on the tape. It starts by itself from line 10, loads
+; the machine code from the next file, and then runs it.
+; #TABLE(default,centre,centre)
+; { =h Line | =h BASIC }
+; { 0 | The copyright message }
+; { 10 | POKE 23693,0: POKE 23624,0: OUT 254,0: CLEAR 25343 }
+; { 20 | LOAD ""CODE }
+; { 30 | POKE 23693,71: POKE 23624,71: CLS }
+; { 40 | PRINT USR 65280 }
+; TABLE#
+;
+; .
+;
+; Line 0 is never run. It's only there to be seen by anyone who lists the
+; program.
+@label=BASIC_Loader
+b$5CCB DEFB $00,$00                                  ; Line number (0).
+ $5CCD DEFW $02A5                                    ; Line length.
+; This moves the text to the top left of the screen, so that it's printed
+; over the line number.
+ $5CCF DEFB $16,$00,$00                              ; AT 0,0.
+ $5CD2 DEFM "                                "
+ $5CF2 DEFM "--------------------------------"
+ $5D12 DEFM "                                "
+ $5D32 DEFM "            BATTLEZONE          "
+ $5D52 DEFM "        ",$7F," QUICKSILVA 1984       "
+ $5D72 DEFM "           ",$7F," ATARI 1984         "
+ $5D92 DEFM "                                "
+ $5DB2 DEFM "      PROGRAM BY BILL WITTS     "
+ $5DD2 DEFM "                                "
+ $5DF2 DEFM "       ALL RIGHTS RESERVED      "
+ $5E12 DEFM "                                "
+ $5E32 DEFM "UNAUTHORISED   COPYING,  HIRING,"
+ $5E52 DEFM "LENDING,  PUBLIC PERFORMANCE AND"
+ $5E72 DEFM "BROADCASTING OF THIS CASSETTE IS"
+ $5E92 DEFM "PROHIBITED.     THE    PUBLISHER"
+ $5EB2 DEFM "ASSUMES  NO  RESPONSIBILITY  FOR"
+ $5ED2 DEFM "ERRORS, NOR LIABILITY FOR DAMAGE"
+ $5EF2 DEFM "ARISING FROM ITS USE.           "
+ $5F12 DEFM "                                "
+ $5F32 DEFM "--------------------------------"
+ $5F52 DEFM "                                "
+ $5F72 DEFM " "
+ $5F73 DEFB $0D                                      ; End of the line.
+; Line 10 sets everything to black on black, so nothing can be seen while
+; the next file loads. This hides its name, which is "HELLO?". It also keeps
+; BASIC below #R$6300@main(Graphics_RadarSweep), where the game goes.
+ $5F74 DEFB $00,$0A                                  ; Line number (10).
+ $5F76 DEFW $004A                                    ; Line length.
+ $5F78 DEFB $F4,$32,$33,$36,$39,$33,$0E,$00          ; {Write #COLOUR$00 to
+ $5F80 DEFB $00,$8D,$5C,$00,$2C,$30,$0E,$00          ; *#SKOOLKID$5C8D(ATTR_P).
+ $5F88 DEFB $00,$00,$00,$00,$3A                      ; }
+ $5F8D DEFB $F4,$32,$33,$36,$32,$34,$0E,$00          ; {Write #COLOUR$00 to
+ $5F95 DEFB $00,$48,$5C,$00,$2C,$30,$0E,$00          ; *#SKOOLKID$5C48(BORDCR).
+ $5F9D DEFB $00,$00,$00,$00,$3A                      ; }
+ $5FA2 DEFB $DF,$32,$35,$34,$0E,$00,$00,$FE          ; {Set the border to
+ $5FAA DEFB $00,$00,$2C,$30,$0E,$00,$00,$00          ; #INK$00.
+ $5FB2 DEFB $00,$00,$3A                              ; }
+ $5FB5 DEFB $FD,$32,$35,$33,$34,$33,$0E,$00          ; {Set the top of BASIC's
+ $5FBD DEFB $00,$FF,$62,$00                          ; memory to #N($62FF), and
+                                                     ; clear the screen.}
+ $5FC1 DEFB $0D                                      ; End of the line.
+; Line 20 loads #N$0300 bytes to #N($FD00), which is the rest of the
+; loader.
+ $5FC2 DEFB $00,$14                                  ; Line number (20).
+ $5FC4 DEFW $0005                                    ; Line length.
+ $5FC6 DEFB $EF,$22,$22,$AF                          ; Load the next file.
+ $5FCA DEFB $0D                                      ; End of the line.
+; Line 30 gets the colours ready for the game.
+ $5FCB DEFB $00,$1E                                  ; Line number (30).
+ $5FCD DEFW $002E                                    ; Line length.
+ $5FCF DEFB $F4,$32,$33,$36,$39,$33,$0E,$00          ; {Write #COLOUR$47 to
+ $5FD7 DEFB $00,$8D,$5C,$00,$2C,$37,$31,$0E          ; *#SKOOLKID$5C8D(ATTR_P).
+ $5FDF DEFB $00,$00,$47,$00,$00,$3A                  ; }
+ $5FE5 DEFB $F4,$32,$33,$36,$32,$34,$0E,$00          ; {Write #COLOUR$47 to
+ $5FED DEFB $00,$48,$5C,$00,$2C,$37,$31,$0E          ; *#SKOOLKID$5C48(BORDCR).
+ $5FF5 DEFB $00,$00,$47,$00,$00,$3A                  ; }
+ $5FFB DEFB $FB                                      ; Clear the screen.
+ $5FFC DEFB $0D                                      ; End of the line.
+; Line 40 never prints anything, as the machine code doesn't return.
+ $5FFD DEFB $00,$28                                  ; Line number (40).
+ $5FFF DEFW $000E                                    ; Line length.
+ $6001 DEFB $F5,$C0,$36,$35,$32,$38,$30,$0E          ; {Run #R$FF00.
+ $6009 DEFB $00,$00,$00,$FF,$00                      ; }
+ $600E DEFB $0D                                      ; End of the line.
+
+i$600F
+
+; Unused Finish Loading
+;
+; An altered copy of #SKOOLKID$053F(SA/LD-RET) from the ROM, which no
+; longer tests for BREAK. It isn't used, as #R$FD56 still finishes with the
+; ROM's own version.
+@label=Unused_FinishLoading
+u$FD3F PUSH AF       ; Stash the result on the stack.
+ $FD40 LD A,($5C48)  ; {Set the border back to the colour held by
+ $FD43 AND %00111000 ; *#SKOOLKID$5C48(BORDCR).
+ $FD45 RRCA          ;
+ $FD46 RRCA          ;
+ $FD47 RRCA          ;
+ $FD48 OUT ($FE),A   ; }
+ $FD4A LD A,$7F      ; {Read from the keyboard, as if to test for BREAK.
+ $FD4C IN A,($FE)    ; }
+ $FD4E RRA           ; Move the result for the BREAK key into the carry flag.
+ $FD4F EI            ; Enable interrupts.
+; The ROM only jumps here if BREAK isn't being pressed, but this always
+; does.
+ $FD50 JR $FD54      ; Jump to #R$FD54.
+; This is where the ROM reports that BREAK was pressed.
+ $FD52 NOP
+ $FD53 NOP
+; Finish without stopping.
+@label=Unused_FinishLoading_Return
+*$FD54 POP AF        ; Restore the result from the stack.
+ $FD55 RET           ; Return.
+
+; Load Block
+;
+; Used by the routine at #R$FF00.
+; .
+; Loads one block from the tape. This is a copy of
+; #SKOOLKID$0556(LD-BYTES) from the ROM, with three changes:
+; #LIST
+; { The border is set to #INK$00 at the start, rather than to #INK$07. }
+; { The border doesn't change while loading, so there aren't any stripes. }
+; { BREAK isn't tested while loading. }
+; LIST#
+;
+;   IX Where to load the block
+;   DE The length of the block
+;   A The expected flag byte
+;   F Carry flag set to load the block, or reset to verify it
+; O:F Carry flag set if the block loaded correctly
+;
+; The shadow zero flag stays reset until the flag byte has been checked.
+@label=Load_Block
+c$FD56 INC D         ; {Reset the zero flag, and keep it with the flag byte in
+ $FD57 EX AF,AF'     ; #REGaf'.
+ $FD58 DEC D         ; }
+ $FD59 DI            ; Disable interrupts.
+ $FD5A LD A,$08      ; {Set the border to #INK$00.
+ $FD5C OUT ($FE),A   ; }
+; Every way out of this routine goes through the ROM, which puts the
+; border back, turns interrupts on again, and stops with an error if BREAK is
+; being pressed. This means that BREAK only works as a block finishes.
+ $FD5E LD HL,$053F   ; {Stash #SKOOLKID$053F(SA/LD-RET) on the stack, as the return
+ $FD61 PUSH HL       ; address.}
+ $FD62 IN A,($FE)    ; {Read the tape input, and move it to bit 5.
+ $FD64 RRA           ; }
+ $FD65 AND %00100000 ; Keep only bit 5.
+ $FD67 OR %00000010  ; Set bit 1, which would be a border of #INK$02 in the
+                     ; ROM.
+ $FD69 LD C,A        ; Store the tape level and the border colour in #REGc.
+ $FD6A CP A          ; Set the zero flag.
+; Start looking for the leader tone again. The ROM returns from here if
+; BREAK is pressed, but the zero flag is always set in this version.
+@label=Load_Block_Restart
+*$FD6B RET NZ        ; Return if the zero flag isn't set.
+; Look for any signal on the tape.
+@label=Load_Block_FindSignal
+*$FD6C CALL $FDE7    ; {Call #R$FDE7 and jump to #R$FD6B if no edge was found.
+ $FD6F JR NC,$FD6B   ; }
+; Wait for about a second, to let the signal settle.
+ $FD71 LD HL,$0415   ; Set the delay counter to #N$0415.
+@label=Load_Block_Wait
+*$FD74 DJNZ $FD74    ; Loop until #REGb is zero.
+ $FD76 DEC HL        ; {Decrease the delay counter by one, and jump to #R$FD74 until it's
+ $FD77 LD A,H        ; zero.
+ $FD78 OR L          ;
+ $FD79 JR NZ,$FD74   ; }
+ $FD7B CALL $FDE3    ; {Call #R$FDE3 and jump to #R$FD6B if two edges weren't
+ $FD7E JR NC,$FD6B   ; found.}
+; Count #N($0100,$04,$04) pairs of edges which are far enough apart to be
+; the leader tone.
+@label=Load_Block_Leader
+*$FD80 LD B,$9C      ; Set the timing constant to #N$9C.
+ $FD82 CALL $FDE3    ; {Call #R$FDE3 and jump to #R$FD6B if two edges weren't
+ $FD85 JR NC,$FD6B   ; found.}
+ $FD87 LD A,$C6      ; {Jump to #R$FD6C if the edges were too close together.
+ $FD89 CP B          ;
+ $FD8A JR NC,$FD6C   ; }
+ $FD8C INC H         ; {Jump to #R$FD80 until all of the pairs have been
+ $FD8D JR NZ,$FD80   ; counted.}
+; The leader tone is followed by two shorter pulses.
+@label=Load_Block_Sync
+*$FD8F LD B,$C9      ; Set the timing constant to #N$C9.
+ $FD91 CALL $FDE7    ; {Call #R$FDE7 and jump to #R$FD6B if no edge was found.
+ $FD94 JR NC,$FD6B   ; }
+ $FD96 LD A,B        ; {Jump to #R$FD8F if this was still part of the leader
+ $FD97 CP $D4        ; tone.
+ $FD99 JR NC,$FD8F   ; }
+ $FD9B CALL $FDE7    ; {Call #R$FDE7 to find the end of the second short pulse, and return
+ $FD9E RET NC        ; if it wasn't found.}
+; The ROM changes the colours of the border here, ready for the data.
+ $FD9F LD A,C        ; Fetch the tape level and the border colour.
+ $FDA0 XOR %00000011 ; Flip bits 0-1.
+ $FDA2 LD C,A        ; Write them back to #REGc.
+ $FDA3 LD H,$00      ; Start with a parity of #N$00.
+ $FDA5 LD B,$B0      ; Set the timing constant for the first bit to #N$B0.
+ $FDA7 JR $FDC8      ; Jump to #R$FDC8.
+; A byte has been loaded, so work out what to do with it.
+@label=Load_Block_Byte
+*$FDA9 EX AF,AF'     ; {Jump to #R$FDB3 if the flag byte hasn't been checked
+ $FDAA JR NZ,$FDB3   ; yet.}
+ $FDAC JR NC,$FDBD   ; Jump to #R$FDBD if this is verifying rather than
+                     ; loading.
+ $FDAE LD (IX+$00),L ; Write the byte to memory.
+ $FDB1 JR $FDC2      ; Jump to #R$FDC2.
+; The first byte is the flag byte, which isn't stored.
+@label=Load_Block_CheckFlag
+*$FDB3 RL C          ; Keep the carry flag in bit 0 of #REGc.
+ $FDB5 XOR L         ; {Return if this isn't the expected flag byte.
+ $FDB6 RET NZ        ; }
+ $FDB7 LD A,C        ; {Restore #REGc and the carry flag.
+ $FDB8 RRA           ;
+ $FDB9 LD C,A        ; }
+ $FDBA INC DE        ; Add one to the length, as the flag byte isn't part of
+                     ; it.
+ $FDBB JR $FDC4      ; Jump to #R$FDC4.
+; Compare the byte with the one in memory. The game never uses this.
+@label=Load_Block_Verify
+*$FDBD LD A,(IX+$00) ; {Return if the byte is different from the one in memory.
+ $FDC0 XOR L         ;
+ $FDC1 RET NZ        ; }
+; Move on to the next byte.
+@label=Load_Block_NextAddress
+*$FDC2 INC IX        ; Move to the next address.
+@label=Load_Block_NextByte
+*$FDC4 DEC DE        ; Decrease the length by one.
+ $FDC5 EX AF,AF'     ; Switch to the shadow #REGaf register.
+ $FDC6 LD B,$B2      ; Set the timing constant for the first bit to #N$B2.
+; Load the eight bits of a byte, starting with the highest.
+@label=Load_Block_StartByte
+*$FDC8 LD L,$01      ; Set a marker bit, which drops out once there are eight
+                     ; bits.
+@label=Load_Block_Bit
+*$FDCA CALL $FDE3    ; {Call #R$FDE3 and return if two edges weren't found.
+ $FDCD RET NC        ; }
+ $FDCE LD A,$CB      ; {Compare the time taken with #N($CB). A longer time is a
+ $FDD0 CP B          ; one.}
+ $FDD1 RL L          ; Rotate the new bit into the byte.
+ $FDD3 LD B,$B0      ; Set the timing constant for the next bit to #N$B0.
+ $FDD5 JP NC,$FDCA   ; Jump to #R$FDCA until the marker bit drops out.
+; The last byte of the block makes the parity zero if it's all correct.
+ $FDD8 LD A,H        ; {Merge the byte into the parity.
+ $FDD9 XOR L         ;
+ $FDDA LD H,A        ; }
+ $FDDB LD A,D        ; {Jump to #R$FDA9 until the length is zero.
+ $FDDC OR E          ;
+ $FDDD JR NZ,$FDA9   ; }
+ $FDDF LD A,H        ; {Set the carry flag if the parity is zero.
+ $FDE0 CP $01        ; }
+ $FDE2 RET           ; Return.
+
+; Find Tape Edges
+;
+; Used by the routine at #R$FD56.
+; .
+; Waits for two edges on the tape, which are where the signal changes
+; level. This is a copy of #SKOOLKID$05E3(LD-EDGE-2) from the ROM.
+;
+;   B Timing constant
+;   C Tape level (bit 5) and border colour (bits 0-2)
+; O:B Time taken, counting up from the timing constant
+; O:F Carry flag set if the edges were found, or reset if time ran out
+@label=Find_TapeEdges
+c$FDE3 CALL $FDE7    ; {Call #R$FDE7 for the first edge, and return if it
+ $FDE6 RET NC        ; wasn't found.}
+; This entry point is used by the routine at #R$FD56.
+; .
+; Wait for one edge.
+@label=Find_TapeEdge
+*$FDE7 LD A,$16      ; Set the delay counter to #N$16.
+@label=Find_TapeEdge_Delay
+*$FDE9 DEC A         ; {Decrease the delay counter by one, and loop until it's
+ $FDEA JR NZ,$FDE9   ; zero.}
+ $FDEC AND A         ; Reset the carry flag.
+; Read the tape until its level changes.
+@label=Find_TapeEdge_Sample
+*$FDED INC B         ; {Add one to the time taken, and return if time has run
+ $FDEE RET Z         ; out.}
+ $FDEF LD A,$7F      ; {Read the tape input, and move it to bit 5. The ROM tests for BREAK
+ $FDF1 IN A,($FE)    ; here too.
+ $FDF3 RRA           ;
+ $FDF4 NOP           ; }
+ $FDF5 XOR C         ; Compare it with the last level.
+ $FDF6 AND %00100000 ; Keep only bit 5.
+ $FDF8 JR Z,$FDED    ; Jump to #R$FDED if the level hasn't changed.
+; Record the new level. The ROM uses this to make the border stripes too.
+ $FDFA LD A,C        ; {Flip the tape level and the border colour.
+ $FDFB CPL           ;
+ $FDFC LD C,A        ; }
+ $FDFD AND %00000111 ; Keep only the border colour (bits 0-2).
+ $FDFF OR %00001000  ; Set bit 3.
+ $FE01 NOP           ; {Do nothing, so that the border stays as it is.
+ $FE02 NOP           ; }
+ $FE03 SCF           ; Set the carry flag, as an edge was found.
+ $FE04 RET           ; Return.
+
+i$FE05
+
+; Load Game
+;
+; Loads the three parts of the game, and then starts it. None of them has
+; a header, so their addresses and lengths are all set here.
+; #TABLE(default,centre,centre,centre)
+; { =h Part | =h Address | =h Length }
+; { Loading screen | #R$4000@main(Loading) | #N$1B00 }
+; { Most of the game | #R$6300@main(Graphics_RadarSweep) | #N$547D }
+; { Messages and models | #R$C2B6@main(Messaging_PressStart) | #N$1A1D }
+; TABLE#
+;
+; .
+;
+; The result from #R$FD56 is never checked, so if a part doesn't load
+; properly, this just carries on with the next one and starts the game anyway.
+@label=Load_Game
+c$FF00 LD IX,$4000   ; {Load #N$1B00 bytes to #R$4000@main(Loading).
+ $FF04 LD DE,$1B00   ;
+ $FF07 LD A,$FF      ;
+ $FF09 SCF           ;
+ $FF0A CALL $FD56    ; }
+ $FF0D LD IX,$6300   ; {Load #N$547D bytes to
+ $FF11 LD DE,$547D   ; #R$6300@main(Graphics_RadarSweep).
+ $FF14 LD A,$FF      ;
+ $FF16 SCF           ;
+ $FF17 CALL $FD56    ; }
+; The memory between the last two parts isn't used, so it's skipped.
+ $FF1A LD IX,$C2B6   ; {Load #N$1A1D bytes to
+ $FF1E LD DE,$1A1D   ; #R$C2B6@main(Messaging_PressStart).
+ $FF21 LD A,$FF      ;
+ $FF23 SCF           ;
+ $FF24 CALL $FD56    ; }
+ $FF27 JP $B77A      ; Jump to #R$B77A@main(Enter_Game).
+
